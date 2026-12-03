@@ -147,7 +147,6 @@ export const te: Record<string, string> = {
   "Start 3-day free trial": "ఉచిత 3-రోజుల ట్రయల్ మొదలుపెట్టండి",
   "See pricing": "ధరలు చూడండి",
   "Typically replies within minutes": "సాధారణంగా నిమిషాల్లో జవాబు",
-  "100+ Projects": "100+ ప్రాజెక్టులు",
   "Business Automation": "బిజినెస్ ఆటోమేషన్",
   "AI Powered": "AI ఆధారితం",
   "24/7 Support": "24/7 సపోర్ట్",

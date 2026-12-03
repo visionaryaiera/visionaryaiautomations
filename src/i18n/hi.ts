@@ -147,7 +147,6 @@ export const hi: Record<string, string> = {
   "Start 3-day free trial": "फ्री 3-दिन का ट्रायल शुरू करें",
   "See pricing": "कीमतें देखें",
   "Typically replies within minutes": "आमतौर पर मिनटों में जवाब",
-  "100+ Projects": "100+ प्रोजेक्ट",
   "Business Automation": "बिज़नेस ऑटोमेशन",
   "AI Powered": "AI से चलने वाला",
   "24/7 Support": "24/7 सपोर्ट",

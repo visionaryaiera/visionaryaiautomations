@@ -35,7 +35,6 @@ import {
   Church,
   Briefcase,
   Rocket,
-  Award,
   Clock,
   BadgeCheck,
   Cpu,
@@ -581,7 +580,7 @@ export default function Landing() {
         <section className="mx-auto max-w-6xl px-6 pb-8">
           <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/5 bg-surface/60 p-4 sm:grid-cols-5">
             {[
-              { icon: Award, label: m("100+ Projects") },
+              { icon: Globe, label: m("Telugu · English · Hindi") },
               { icon: Rocket, label: m("Fast Delivery") },
               { icon: BadgeCheck, label: m("Business Automation") },
               { icon: Cpu, label: m("AI Powered") },
