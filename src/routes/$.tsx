@@ -51,6 +51,8 @@ const REDIRECTS: Record<string, string> = {
   "services/facebook-instagram-ads": "/services",
   "services/branding-logo-design": "/services",
   quote: "/trial",
+  "services/video-editing": "/services/ai-video-ads",
+  "services/social-media-management": "/services",
 };
 
 export const Route = createFileRoute("/$")({
