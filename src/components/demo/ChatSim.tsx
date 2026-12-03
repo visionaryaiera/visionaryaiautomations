@@ -10,26 +10,40 @@ function useChat(b: Industry) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
   const [awaitName, setAwaitName] = useState<string | null>(null); // slot waiting for a name
-  const timer = useRef<number | undefined>(undefined);
+  // Replies are queued (never dropped): each one appears 650 ms after the previous reply.
+  const timers = useRef<number[]>([]);
+  const nextAt = useRef(0);
+  const pending = useRef(0);
 
   useEffect(() => {
     const g = greeting(b);
     setMsgs([{ from: "bot", ...g }]);
     setAwaitName(null);
-    return () => window.clearTimeout(timer.current);
+    setTyping(false);
+    return () => {
+      timers.current.forEach((t) => window.clearTimeout(t));
+      timers.current = [];
+      pending.current = 0;
+      nextAt.current = 0;
+    };
   }, [b]);
 
   const botSay = (r: Pick<Msg, "text" | "quick" | "slots">, note?: string) => {
     setTyping(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => {
-      setTyping(false);
+    pending.current++;
+    const now = Date.now();
+    nextAt.current = Math.max(now, nextAt.current) + 650;
+    const id = window.setTimeout(() => {
+      timers.current = timers.current.filter((t) => t !== id);
+      pending.current = Math.max(0, pending.current - 1);
+      if (!pending.current) setTyping(false);
       setMsgs((m) => [
         ...m,
         { from: "bot", ...r },
         ...(note ? [{ from: "system" as const, text: note }] : []),
       ]);
-    }, 650);
+    }, nextAt.current - now);
+    timers.current.push(id);
   };
 
   const send = (raw: string) => {
