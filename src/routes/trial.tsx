@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { captureAttribution, type Attribution } from "@/lib/demo/attribution";
 import { CheckCircle2, MessageCircle, Clock, Sparkles, ArrowLeft } from "lucide-react";
 
 const API = "https://api.visionaryaiautomations.com/api/trial";
@@ -18,6 +19,13 @@ export const Route = createFileRoute("/trial")({
         content:
           "Try a WhatsApp AI assistant trained on your own business for 3 days, free. Replies in Telugu, English & Hindi, books appointments, 24/7.",
       },
+      { property: "og:title", content: "Start your 3-day free AI trial — Visionary AI Automations" },
+      {
+        property: "og:description",
+        content: "A WhatsApp AI assistant trained on your own business, free for 3 days. No card needed.",
+      },
+      { property: "og:url", content: "https://www.visionaryaiautomations.com/trial" },
+      { property: "og:type", content: "website" },
     ],
     links: [{ rel: "canonical", href: "https://www.visionaryaiautomations.com/trial" }],
   }),
@@ -77,6 +85,10 @@ function TrialPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
+  const [attr, setAttr] = useState<Attribution>({});
+  useEffect(() => {
+    setAttr(captureAttribution());
+  }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -93,7 +105,10 @@ function TrialPage() {
       if (!r.ok || !j.code) throw new Error(j.error || "Something went wrong. Please try again.");
       setResult(j);
       (window as TrackingWindow).fbq?.("track", "Lead", { content_name: "free_trial" });
-      (window as TrackingWindow).gtag?.("event", "generate_lead", { method: "free_trial" });
+      (window as TrackingWindow).gtag?.("event", "generate_lead", {
+        method: "free_trial",
+        source: attr.source || "direct",
+      });
     } catch (err: unknown) {
       setError((err instanceof Error && err.message) || "Something went wrong. Please try again.");
     } finally {
@@ -120,6 +135,14 @@ function TrialPage() {
           Tell us about your business. In minutes you get a WhatsApp demo that answers like your
           best front-desk staff — in Telugu, English & Hindi — and books appointments. You'll get a
           report on Day 1 and Day 2.
+        </p>
+
+        <p className="mt-3 text-sm text-zinc-400">
+          Not ready yet?{" "}
+          <Link to="/demo" className="text-accent-cyan underline-offset-2 hover:underline">
+            Try our free interactive demos first
+          </Link>{" "}
+          — no sign-up needed.
         </p>
 
         <div className="mt-6 grid gap-3 text-sm text-zinc-300 sm:grid-cols-3">
@@ -189,6 +212,9 @@ function TrialPage() {
                   />
                 )}
               </label>
+            ))}
+            {Object.entries(attr).map(([k, v]) => (
+              <input key={k} type="hidden" name={k} value={v} />
             ))}
             <input
               name="website"
