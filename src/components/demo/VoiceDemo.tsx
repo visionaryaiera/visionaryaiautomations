@@ -168,6 +168,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
     if (r.s.lang !== lang) setLangState(r.s.lang);
     if (!r.turn) return; // duplicate final transcript → ignored
     if (r.turn.end) endAfterSpeak.current = true;
+    if (r.turn.slower) {
+      // "speak slowly" → lower the speech rate now (the slider follows)
+      rateRef.current = Math.max(0.8, Math.round((Math.min(rateRef.current, 1) - 0.2) * 10) / 10);
+      setRate(rateRef.current);
+    }
     go("HEARD");
     const { reply } = r.turn;
     const out = reply.slots ? `${reply.text} ${reply.slots.join(", ")}?` : reply.text;

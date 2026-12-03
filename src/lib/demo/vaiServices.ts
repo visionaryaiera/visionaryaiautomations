@@ -495,6 +495,20 @@ const GENERAL: { id: string; words: string[] }[] = [
   { id: "demo", words: ["demo", "sample", "example", "show me", "chupinchu", "dikhao", "see it"] },
   { id: "quote", words: ["quote", "quotation", "estimate", "proposal"] },
   {
+    id: "policy",
+    words: [
+      "how long",
+      "how many days",
+      "timeline",
+      "take time",
+      "takes time",
+      "guarantee",
+      "guaranteed",
+      "warranty",
+      "refund",
+    ],
+  },
+  {
     id: "price",
     words: [
       "price",
@@ -577,6 +591,11 @@ const V = {
     thanks: "You're welcome! 😊 Anything else I can help with?",
     gotIt: "Got it, thank you.",
     monthly: "+ monthly plan, exact amount in your quotation",
+    askDemo: "Would you like to see the live demo?",
+    policy:
+      "That depends on your requirement — timelines, guarantees and support terms are confirmed by our team in your quotation, so I won't guess. Shall I share our WhatsApp link?",
+    later:
+      "Sure, take your time. 🙂 You can try the demos or message us on WhatsApp whenever you're ready. Anything else I can help with?",
     done: (n: string) =>
       `Thanks — that's enough to suggest the right ${n} setup. The best next step is the live demo, or a free 3-day trial.`,
     unknown:
@@ -609,6 +628,11 @@ const V = {
     thanks: "మీకు స్వాగతం! 😊 ఇంకేమైనా సహాయం కావాలా?",
     gotIt: "సరే, ధన్యవాదాలు.",
     monthly: "+ నెలవారీ plan — ఖచ్చితమైన మొత్తం మీ quotation లో",
+    askDemo: "Live demo చూస్తారా?",
+    policy:
+      "అది మీ requirement మీద ఆధారపడి ఉంటుంది — timeline, guarantee, support వివరాలు మా టీమ్ మీ quotation లో confirm చేస్తుంది, నేను ఊహించి చెప్పను. WhatsApp link ఇవ్వమంటారా?",
+    later:
+      "సరే, నెమ్మదిగా ఆలోచించండి. 🙂 Demos try చేయండి, లేదా రెడీ అయినప్పుడు WhatsApp లో message చేయండి. ఇంకేమైనా సహాయం కావాలా?",
     done: (n: string) =>
       `ధన్యవాదాలు — మీకు సరైన ${n} setup చెప్పడానికి ఇది సరిపోతుంది. తర్వాతి step: live demo చూడండి, లేదా 3 రోజుల ఫ్రీ ట్రయల్ మొదలుపెట్టండి.`,
     unknown:
@@ -641,6 +665,11 @@ const V = {
     thanks: "आपका स्वागत है! 😊 और कुछ मदद चाहिए?",
     gotIt: "ठीक है, धन्यवाद।",
     monthly: "+ मासिक plan — सही राशि आपके quotation में",
+    askDemo: "क्या आप live demo देखना चाहेंगे?",
+    policy:
+      "यह आपकी requirement पर निर्भर है — timeline, guarantee और support की बातें हमारी टीम आपके quotation में confirm करती है, मैं अंदाज़ा नहीं लगाऊँगा। क्या WhatsApp link भेज दूँ?",
+    later:
+      "ठीक है, आराम से सोचिए। 🙂 Demos try करें, या जब तैयार हों तब WhatsApp पर message करें। और कुछ मदद चाहिए?",
     done: (n: string) =>
       `धन्यवाद — सही ${n} setup सुझाने के लिए इतना काफ़ी है। अगला step: live demo देखिए, या 3 दिन का फ्री ट्रायल शुरू कीजिए।`,
     unknown:
@@ -712,9 +741,17 @@ export function vaiAnswer(
       return svc
         ? out(t.demo(svc.name[lang]), { link: url(svc.demo), quick: [t.q.price, t.q.trial] })
         : out(t.demoAll, { link: url("/demo"), quick: t.quick.slice(0, 3) });
+    if (svc && offered !== "more")
+      return out(t.demo(svc.name[lang]), { link: url(svc.demo), quick: [t.q.price, t.q.trial] });
     return out(t.askService, { quick: t.quick });
   }
 
+  // 0b. Timeline / guarantee / refund: never invent terms — the team confirms them in the quotation.
+  if (general.has("policy")) {
+    ctx.awaitQ = null;
+    ctx.offer = "link";
+    return out(t.policy, { quick: [t.q.human, t.q.demo] });
+  }
   // 1. Human support: never force more questions.
   if (general.has("human")) {
     ctx.awaitQ = null;
@@ -748,7 +785,11 @@ export function vaiAnswer(
     const body = lines
       ? `${t.pricesOf(svc.name[lang])}\n${lines.join("\n")}${note ? `\n(${note})` : ""}`
       : t.depends(svc.name[lang]);
-    return out(q ? `${body}\n${q}` : body, {
+    if (!q) {
+      ctx.offer = "demo";
+      ctx.awaitQ = null; // a "yes" now means the demo, not an answer to an older question
+    }
+    return out(q ? `${body}\n${q}` : `${body}\n${t.askDemo}`, {
       intent: "price",
       link: svc.page ? url(svc.page) : undefined,
       quick: [t.q.demo, t.q.trial],

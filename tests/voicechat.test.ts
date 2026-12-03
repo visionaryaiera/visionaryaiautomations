@@ -327,3 +327,96 @@ test("echo guard: the assistant's own words coming back through the mic are igno
   assert.ok(!isEcho("how much for braces please", spoken));
   assert.ok(!isEcho("anything", null));
 });
+
+// Helper: run a scripted conversation, return the replies (5 s apart, so no duplicate guard).
+function talk(ind: string, mode: "business" | "vai", lang: "en" | "te" | "hi", lines: string[]) {
+  let s = newSession(mode, lang, true);
+  return lines.map((q, i) => {
+    const r = respond(s, q, getIndustry(ind), 10_000 + i * 5000);
+    s = r.s;
+    return r.turn!;
+  });
+}
+
+test("audit 3 Dec: native service names, 'tell me about', menu, projects, FAQ beats 'available'", () => {
+  const te = talk("clinic", "business", "te", ["మీ క్లినిక్ గురించి చెప్పండి", "రూట్ కెనాల్ ఎంత"]);
+  assert.equal(te[0].reply.intent, "overview");
+  assert.match(te[1].reply.text, /Root canal: from ₹4,500/);
+  const hi = talk("restaurant", "business", "hi", ["मेनू क्या है", "बिरयानी कितने की है"]);
+  assert.equal(hi[0].reply.intent, "price");
+  assert.match(hi[1].reply.text, /Chicken biryani: ₹280/);
+  assert.equal(detectIntent("ధరల గురించి చెప్పండి"), "price", "'about prices' is a price question");
+  const re = getIndustry("realestate");
+  assert.equal(answer("what projects do you have", re).intent, "overview");
+  assert.equal(answer("loan available?", re).intent, "faq");
+  assert.equal(answer("book a site visit", re).intent, "booking");
+});
+
+test("audit 3 Dec: slot time without a slot list, unavailable time, yes after slots", () => {
+  const a = talk("clinic", "business", "te", ["రేపు 4", "సునీత"]);
+  assert.match(a[0].reply.text, /Tomorrow 4:00 PM/);
+  assert.match(a[1].reply.text, /సునీత/);
+  const rp = talk("clinic", "business", "te", ["రూట్ కెనాల్ ఎంత", "రేపు 4", "can you repeat"]);
+  assert.equal(
+    rp[2].reply.text,
+    rp[1].reply.text,
+    "repeat after a slot pick repeats the slot reply",
+  );
+  const b = talk("restaurant", "business", "hi", ["आज 8 बजे"]);
+  assert.equal(b[0].reply.intent, "booking");
+  assert.ok(b[0].reply.slots?.length, "unavailable time → the free slots are listed");
+  assert.equal(matchSlot("sunday 11", getIndustry("realestate").slots), "Sunday 11:00 AM");
+  const c = talk("salon", "business", "en", ["book", "yes", "book"]);
+  assert.ok(c[1].reply.slots?.length && c[2].reply.slots?.length);
+  assert.ok(
+    !/As I said/.test(c[1].reply.text + c[2].reply.text),
+    "slot prompts never say 'As I said'",
+  );
+});
+
+test("audit 3 Dec: repeat, filler, identity, speak slowly, think about it, language request", () => {
+  const r = talk("retail", "business", "en", [
+    "timings",
+    "can you repeat",
+    "um",
+    "what is your name",
+    "speak slowly",
+    "i will think about it",
+    "repeat please",
+  ]);
+  assert.equal(r[1].reply.text, r[0].reply.text, "repeat gives the last reply again");
+  assert.match(r[2].reply.text, /Take your time/);
+  assert.match(r[3].reply.text, /virtual assistant/);
+  assert.ok(r[4].slower);
+  assert.match(r[5].reply.text, /take your time/i);
+  assert.equal(r[6].reply.text, r[5].reply.text, "'repeat please' is not a yes");
+  const l = talk("clinic", "business", "en", ["speak in telugu"]);
+  assert.match(l[0].reply.text, /ధరలు/);
+  const sp = talk("coaching", "business", "en", ["spoken english price"]);
+  assert.match(sp[0].reply.text, /Spoken English/, "a service name is not a language switch");
+  const unk = talk("restaurant", "business", "en", ["asdf", "qwer"]);
+  assert.match(unk[1].reply.text, /veg thali price/, "examples use the business's own service");
+});
+
+test("audit 3 Dec: sales mode — yes means the active service's demo; timelines never invented", () => {
+  const v = talk("clinic", "vai", "en", [
+    "voice agent",
+    "both",
+    "english and telugu",
+    "about 50",
+    "price",
+    "ok",
+    "how long does it take",
+    "yes",
+  ]);
+  assert.match(
+    v[2].reply.text,
+    /Got it/,
+    "'english and telugu' answers the question, no language switch",
+  );
+  assert.match(v[4].reply.text, /live demo\?/);
+  assert.ok(v[5].reply.link?.includes("demo") || /demo/.test(v[5].reply.text));
+  assert.match(v[6].reply.text, /confirmed by our team/);
+  assert.ok(!/\d+\s*(days|weeks)/.test(v[6].reply.text), "no invented timeline");
+  assert.equal(v[7].reply.intent, "human");
+});

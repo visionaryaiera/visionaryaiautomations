@@ -91,6 +91,12 @@ const INTENTS: { intent: Intent; words: string[] }[] = [
       "services",
       "overview",
       "know about",
+      "tell me",
+      "projects",
+      "options",
+      "what do you have",
+      "what do you offer",
+      "what all",
     ],
   },
   { intent: "thanks", words: ["thanks", "thank you", "thx", "ok thanks", "great"] },
@@ -102,16 +108,29 @@ const INTENTS: { intent: Intent; words: string[] }[] = [
 
 export const normalise = (s: string) => norm(s, MAX_INPUT);
 
-/** Highest-scoring intent (number of matched keywords); ties go to the earlier intent. */
+/**
+ * Highest-scoring intent (number of matched keywords); ties go to the earlier intent.
+ * "overview" is weak: "ధరల గురించి చెప్పండి" (tell me about prices) is a price question.
+ */
 export function detectIntent(text: string): Intent {
   const t = canonical(text);
   let best: { intent: Intent; score: number } = { intent: "unknown", score: 0 };
+  let specific: Intent | null = null;
   for (const { intent, words } of INTENTS) {
     const score = words.filter((w) => hasWord(t, w)).length;
     if (score > best.score) best = { intent, score };
+    if (score > 0 && !specific && !["overview", "thanks", "greeting"].includes(intent))
+      specific = intent;
   }
-  return best.intent;
+  return best.intent === "overview" && specific ? specific : best.intent;
 }
+
+/** Booking words that clearly ask to book (not just "is X available?"). */
+const STRONG_BOOKING = ["book", "booking", "appointment", "slot", "schedule"];
+
+/** Example service for "you can ask …" hints: the business's own second service (e.g. "teeth cleaning"). */
+const ex = (b: Industry) =>
+  (b.services[1] ?? b.services[0])?.name.replace(/\s*\([^)]*\)/g, "").toLowerCase() ?? "";
 
 // Fixed reply templates. Business data (names, prices, timings) is inserted as given.
 const T = {
@@ -137,8 +156,16 @@ const T = {
     askBook: "Would you like to book a slot?",
     notListed: (b: Industry) =>
       `Sorry, I don't have that information yet. Our services are ${b.services.map((x) => x.name).join(", ")}. Do you want prices, timings, location or a booking?`,
-    unknown2:
-      "Let me put it simply. You can ask things like “cleaning price”, “are you open on Sunday” or “book tomorrow”. What would you like to know?",
+    unknown2: (b: Industry) =>
+      `Let me put it simply. You can ask things like “${ex(b)} price”, “are you open on Sunday” or “book tomorrow”. What would you like to know?`,
+    slotNA: "Sorry, that time isn't free. These slots are available:",
+    slotsAgain: "Here are the free slots again — which one suits you?",
+    later:
+      "Sure, take your time. 🙂 You can message us on WhatsApp anytime or come back here. Anything else I can help with?",
+    filler: "Take your time 🙂 You can ask about prices, timings, location or a booking.",
+    identity: (b: Industry) =>
+      `I'm the virtual assistant of ${b.business} (a demo AI, not a real person). I can share prices, timings and location, or book a slot. Shall I connect you to our staff instead?`,
+    slow: "Sure, I'll speak slowly. What would you like to know — prices, timings, location or a booking?",
     again: "As I said,",
     which: "Sure! What would you like — prices, timings, location or a booking?",
     noProblem: "No problem. Anything else I can help you with?",
@@ -178,8 +205,16 @@ const T = {
     askBook: "Slot బుక్ చేయమంటారా?",
     notListed: (b: Industry) =>
       `క్షమించండి, ఆ సమాచారం నా దగ్గర లేదు. మా services: ${b.services.map((x) => x.name).join(", ")}. ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ — ఏది కావాలి?`,
-    unknown2:
-      "సులభంగా చెప్తాను. మీరు “cleaning ధర ఎంత”, “ఆదివారం తెరిచి ఉంటారా”, “రేపు బుక్ చేయండి” లాంటివి అడగవచ్చు. ఏమి తెలుసుకోవాలి?",
+    unknown2: (b: Industry) =>
+      `సులభంగా చెప్తాను. మీరు “${ex(b)} ధర ఎంత”, “ఆదివారం తెరిచి ఉంటారా”, “రేపు బుక్ చేయండి” లాంటివి అడగవచ్చు. ఏమి తెలుసుకోవాలి?`,
+    slotNA: "క్షమించండి, ఆ టైమ్ ఖాళీ లేదు. ఈ slots ఖాళీగా ఉన్నాయి:",
+    slotsAgain: "ఖాళీ slots మళ్ళీ ఇవే — ఏది సరిపోతుంది?",
+    later:
+      "సరే, నెమ్మదిగా ఆలోచించండి. 🙂 ఎప్పుడైనా WhatsApp లో message చేయండి లేదా ఇక్కడికి రండి. ఇంకేమైనా సహాయం కావాలా?",
+    filler: "పర్వాలేదు 🙂 ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ గురించి అడగండి.",
+    identity: (b: Industry) =>
+      `నేను ${b.business} virtual assistant ని (demo AI, మనిషిని కాదు). ధరలు, టైమింగ్స్, అడ్రస్ చెప్పగలను, slot బుక్ చేయగలను. స్టాఫ్‌తో కనెక్ట్ చేయమంటారా?`,
+    slow: "సరే, నెమ్మదిగా మాట్లాడతాను. ధరలు, టైమింగ్స్, అడ్రస్, లేదా బుకింగ్ — ఏది కావాలి?",
     again: "ఇందాక చెప్పినట్టు,",
     which: "తప్పకుండా! ధరలు, టైమింగ్స్, అడ్రస్, లేదా బుకింగ్ — ఏది కావాలి?",
     noProblem: "సరే. ఇంకేమైనా సహాయం కావాలా?",
@@ -219,8 +254,16 @@ const T = {
     askBook: "क्या slot बुक करें?",
     notListed: (b: Industry) =>
       `माफ़ कीजिए, यह जानकारी मेरे पास नहीं है। हमारी services: ${b.services.map((x) => x.name).join(", ")}। दाम, समय, पता या बुकिंग — क्या चाहिए?`,
-    unknown2:
-      "आसान तरीके से पूछिए — जैसे “cleaning का दाम”, “रविवार को खुले हैं?” या “कल बुक करो”। क्या जानना है?",
+    unknown2: (b: Industry) =>
+      `आसान तरीके से पूछिए — जैसे “${ex(b)} का दाम”, “रविवार को खुले हैं?” या “कल बुक करो”। क्या जानना है?`,
+    slotNA: "माफ़ कीजिए, वह समय खाली नहीं है। ये slots उपलब्ध हैं:",
+    slotsAgain: "खाली slots फिर से ये हैं — कौन सा ठीक रहेगा?",
+    later:
+      "ठीक है, आराम से सोचिए। 🙂 कभी भी WhatsApp पर message करें या यहाँ वापस आएँ। और कुछ मदद चाहिए?",
+    filler: "कोई बात नहीं 🙂 दाम, समय, पता या बुकिंग के बारे में पूछिए।",
+    identity: (b: Industry) =>
+      `मैं ${b.business} का virtual assistant हूँ (demo AI, इंसान नहीं)। दाम, समय, पता बता सकता हूँ, slot बुक कर सकता हूँ। क्या मैं आपको स्टाफ से जोड़ दूँ?`,
+    slow: "ठीक है, मैं धीरे बोलूँगा। दाम, समय, पता या बुकिंग — क्या चाहिए?",
     again: "जैसा मैंने बताया,",
     which: "ज़रूर! दाम, समय, पता या बुकिंग — क्या चाहिए?",
     noProblem: "ठीक है। और कुछ मदद चाहिए?",
@@ -272,7 +315,8 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
   }
 
   const intent = detectIntent(text);
-  if (best.score > 0 && intent !== "booking" && intent !== "human")
+  const strongBooking = intent === "booking" && STRONG_BOOKING.some((w) => hasWord(text, w));
+  if (best.score > 0 && !strongBooking && intent !== "human")
     return { intent: "faq", text: best.a, quick: [t.q.book, t.q.prices] };
   if (svc && (intent === "price" || intent === "unknown" || intent === "overview"))
     return {
