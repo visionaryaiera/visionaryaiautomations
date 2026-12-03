@@ -62,6 +62,16 @@ test("replies follow the language; facts still come only from business data", ()
   }
 });
 
+test("business FAQs are understood in Telugu / Hindi too", () => {
+  const ask = (id: string, q: string) => answer(q, getIndustry(id), "te");
+  assert.match(ask("clinic", "పార్కింగ్ ఉందా?").text, /parking/i);
+  assert.match(ask("clinic", "बीमा चलता है?").text, /insurance/i);
+  assert.match(ask("clinic", "రూట్ కెనాల్ నొప్పిగా ఉంటుందా").text, /anaesthesia/);
+  assert.equal(ask("realestate", "లోన్ వస్తుందా?").intent, "faq");
+  assert.equal(ask("restaurant", "होम डिलीवरी है?").intent, "faq");
+  assert.equal(ask("retail", "రిటర్న్ చేయవచ్చా?").intent, "faq");
+});
+
 test("session: context, slot by voice, name capture, duplicates, clarification → human", () => {
   let s = newSession("business", "en");
   let r = respond(s, "I want to book", clinic, 1000);
