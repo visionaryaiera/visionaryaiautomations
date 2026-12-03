@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { Check, Minus, Sparkles, ShieldCheck, Gift, Calculator } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { amount, inr } from "@/lib/pricing";
+import { m, useT } from "@/i18n";
 
 type Plan = {
   name: string;
@@ -18,80 +19,86 @@ type Plan = {
 const PLANS: Plan[] = [
   {
     name: "Starter",
-    tag: "Launch",
-    forWho: "Shops, salons, small clinics",
+    tag: m("Launch"),
+    forWho: m("Shops, salons, small clinics"),
     setup: amount("starter"),
     monthly: true,
     perks: [
-      "WhatsApp AI agent, 24/7",
-      "Telugu, English & Hindi replies",
-      "FAQs, prices & menu buttons",
-      "Appointment booking + calendar",
-      "Monthly performance report",
+      m("WhatsApp AI agent, 24/7"),
+      m("Telugu, English & Hindi replies"),
+      m("FAQs, prices & menu buttons"),
+      m("Appointment booking + calendar"),
+      m("Monthly performance report"),
     ],
   },
   {
     name: "Growth",
-    tag: "Most popular",
-    forWho: "Clinics, real estate, coaching",
+    tag: m("Most popular"),
+    forWho: m("Clinics, real estate, coaching"),
     setup: amount("growth"),
     monthly: true,
     featured: true,
     perks: [
-      "Everything in Starter",
-      "CRM dashboard + lead scoring",
-      "Automatic follow-ups",
-      "Instagram + Messenger inbox",
-      "Broadcast templates & Google reviews",
-      "Meta ad lead tracking",
+      m("Everything in Starter"),
+      m("CRM dashboard + lead scoring"),
+      m("Automatic follow-ups"),
+      m("Instagram + Messenger inbox"),
+      m("Broadcast templates & Google reviews"),
+      m("Meta ad lead tracking"),
     ],
   },
   {
     name: "Pro",
-    tag: "Scale",
-    forWho: "Hospitals, builders, multi-branch",
+    tag: m("Scale"),
+    forWho: m("Hospitals, builders, multi-branch"),
     setup: amount("pro"),
     monthly: true,
     perks: [
-      "Everything in Growth",
-      "AI voice agent + 500 call minutes",
-      "3-level sales routing to your team",
-      "Custom integrations (CRM, ERP, sheets)",
-      "Priority support",
+      m("Everything in Growth"),
+      m("AI voice agent + 500 call minutes"),
+      m("3-level sales routing to your team"),
+      m("Custom integrations (CRM, ERP, sheets)"),
+      m("Priority support"),
     ],
   },
   {
     name: "Enterprise",
-    tag: "Bespoke",
-    forWho: "Large & multi-location teams",
+    tag: m("Bespoke"),
+    forWho: m("Large & multi-location teams"),
     setup: null,
     monthly: false,
-    perks: ["Dedicated team & SLAs", "Security review", "Custom AI workflows", "24/7 monitoring"],
+    perks: [
+      m("Dedicated team & SLAs"),
+      m("Security review"),
+      m("Custom AI workflows"),
+      m("24/7 monitoring"),
+    ],
   },
 ];
 
 const ROWS: [string, boolean | string, boolean | string, boolean | string][] = [
-  ["24/7 WhatsApp AI agent", true, true, true],
-  ["Telugu · English · Hindi", true, true, true],
-  ["Appointment booking + calendar", true, true, true],
-  ["CRM dashboard & lead scoring", false, true, true],
-  ["Automatic follow-ups", false, true, true],
-  ["Instagram + Messenger", false, true, true],
-  ["Broadcasts & review requests", false, true, true],
-  ["AI voice agent", false, false, "500 min/mo"],
-  ["Sales routing to human team", false, false, true],
-  ["Custom integrations", false, false, true],
-  ["Support", "WhatsApp", "WhatsApp + call", "Priority"],
+  [m("24/7 WhatsApp AI agent"), true, true, true],
+  [m("Telugu · English · Hindi"), true, true, true],
+  [m("Appointment booking + calendar"), true, true, true],
+  [m("CRM dashboard & lead scoring"), false, true, true],
+  [m("Automatic follow-ups"), false, true, true],
+  [m("Instagram + Messenger"), false, true, true],
+  [m("Broadcasts & review requests"), false, true, true],
+  [m("AI voice agent"), false, false, m("500 min/mo")],
+  [m("Sales routing to human team"), false, false, true],
+  [m("Custom integrations"), false, false, true],
+  [m("Support"), "WhatsApp", m("WhatsApp + call"), m("Priority")],
 ];
 
-
 function Cell({ v }: { v: boolean | string }) {
+  const t = useT();
   if (v === true) return <Check className="mx-auto size-4 text-accent-cyan" />;
   if (v === false) return <Minus className="mx-auto size-4 text-zinc-600" />;
-  return <span className="text-xs text-zinc-300">{v}</span>;
+  return <span className="text-xs text-zinc-300">{t(v)}</span>;
 }
 
 function Roi() {
+  const t = useT();
   const [enquiries, setEnquiries] = useState(20);
   const [missed, setMissed] = useState(30);
   const [value, setValue] = useState(5000);
@@ -100,10 +107,10 @@ function Roi() {
   const lostRevenue = lostLeads * (close / 100) * value;
   const recovered = lostRevenue * 0.6;
   const fields: [string, number, (n: number) => void, number, number, number, string][] = [
-    ["Enquiries per day", enquiries, setEnquiries, 1, 200, 1, ""],
-    ["Enquiries missed or replied late", missed, setMissed, 5, 80, 5, "%"],
-    ["Average customer value", value, setValue, 500, 100000, 500, "₹"],
-    ["Enquiries that become customers", close, setClose, 5, 60, 5, "%"],
+    [m("Enquiries per day"), enquiries, setEnquiries, 1, 200, 1, ""],
+    [m("Enquiries missed or replied late"), missed, setMissed, 5, 80, 5, "%"],
+    [m("Average customer value"), value, setValue, 500, 100000, 500, "₹"],
+    [m("Enquiries that become customers"), close, setClose, 5, 60, 5, "%"],
   ];
   return (
     <div className="mt-16 grid gap-6 rounded-3xl border border-white/5 bg-surface p-6 sm:p-8 lg:grid-cols-2">
@@ -111,15 +118,17 @@ function Roi() {
         <div className="flex items-center gap-2 text-accent-cyan">
           <Calculator className="size-5" />
           <span className="text-[10px] font-medium uppercase tracking-[0.25em]">
-            ROI calculator
+            {t("ROI calculator")}
           </span>
         </div>
-        <h3 className="mt-3 text-2xl font-semibold">How much are slow replies costing you?</h3>
+        <h3 className="mt-3 text-2xl font-semibold">
+          {t("How much are slow replies costing you?")}
+        </h3>
         <div className="mt-6 space-y-5">
           {fields.map(([label, val, set, min, max, step, unit]) => (
             <label key={label} className="block">
               <div className="flex justify-between text-sm text-zinc-400">
-                <span>{label}</span>
+                <span>{t(label)}</span>
                 <span className="font-semibold text-neutral-100">
                   {unit === "₹" ? inr(val) : `${val}${unit}`}
                 </span>
@@ -138,14 +147,16 @@ function Roi() {
         </div>
       </div>
       <div className="flex flex-col justify-center rounded-2xl bg-gradient-to-b from-accent-blue/10 to-transparent p-6">
-        <p className="text-sm text-zinc-400">Leads you lose every month</p>
+        <p className="text-sm text-zinc-400">{t("Leads you lose every month")}</p>
         <p className="text-3xl font-semibold">{Math.round(lostLeads)}</p>
-        <p className="mt-4 text-sm text-zinc-400">Revenue lost every month</p>
+        <p className="mt-4 text-sm text-zinc-400">{t("Revenue lost every month")}</p>
         <p className="text-4xl font-semibold text-rose-400">{inr(lostRevenue)}</p>
-        <p className="mt-4 text-sm text-zinc-400">Revenue an AI agent could recover (est. 60%)</p>
+        <p className="mt-4 text-sm text-zinc-400">
+          {t("Revenue an AI agent could recover (est. 60%)")}
+        </p>
         <p className="text-4xl font-semibold text-[#25D366]">{inr(recovered)}</p>
         <p className="mt-3 text-xs text-zinc-500">
-          Estimate only, based on the numbers you entered.
+          {t("Estimate only, based on the numbers you entered.")}
         </p>
         <div className="mt-6">
           <WhatsAppButton
@@ -162,12 +173,13 @@ function Roi() {
 }
 
 export function Pricing() {
+  const t = useT();
   return (
     <div>
       <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 px-4 py-2 text-sm text-[#25D366]">
           <Gift className="size-4 shrink-0" />
-          Tailored AI Solutions. Exclusive Business Benefits.
+          {t("Tailored AI Solutions. Exclusive Business Benefits.")}
         </div>
       </div>
 
@@ -181,35 +193,38 @@ export function Pricing() {
             >
               {p.featured && (
                 <span className="absolute -top-3 right-6 inline-flex items-center gap-1 rounded-full bg-accent-blue px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-white">
-                  <Sparkles className="size-3" /> Popular
+                  <Sparkles className="size-3" /> {t("Popular")}
                 </span>
               )}
               <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">
-                {p.tag}
+                {t(p.tag)}
               </span>
               <h3 className="mt-3 text-xl font-semibold">{p.name}</h3>
-              <p className="text-xs text-zinc-500">{p.forWho}</p>
+              <p className="text-xs text-zinc-500">{t(p.forWho)}</p>
               {monthly ? (
                 <>
                   <div className="mt-4 text-3xl font-semibold tracking-tight">
                     {inr(p.setup!)}
-                    <span className="text-sm font-normal text-zinc-400"> one-time setup</span>
+                    <span className="text-sm font-normal text-zinc-400">
+                      {" "}
+                      {t("one-time setup")}
+                    </span>
                   </div>
                   <p className="mt-1 text-sm text-zinc-300">
-                    + small monthly support &amp; AI usage plan
+                    {t("+ small monthly support & AI usage plan")}
                     <span className="block text-xs text-zinc-500">
-                      Exact amount in your personalised quotation
+                      {t("Exact amount in your personalised quotation")}
                     </span>
                   </p>
                 </>
               ) : (
-                <div className="mt-4 text-3xl font-semibold tracking-tight">Custom</div>
+                <div className="mt-4 text-3xl font-semibold tracking-tight">{t("Custom")}</div>
               )}
               <ul className="mt-6 flex-1 space-y-2 text-sm text-zinc-400">
                 {p.perks.map((it) => (
                   <li key={it} className="flex items-start gap-2">
                     <Check className="mt-0.5 size-4 shrink-0 text-accent-cyan" />
-                    <span>{it}</span>
+                    <span>{t(it)}</span>
                   </li>
                 ))}
               </ul>
@@ -219,7 +234,7 @@ export function Pricing() {
                     to="/trial"
                     className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition ${p.featured ? "bg-[#25D366] text-white hover:bg-[#20BF5B]" : "border border-white/10 bg-white/5 text-neutral-100 hover:border-[#25D366]/40 hover:bg-white/10"}`}
                   >
-                    Start 3-day free trial
+                    {t("Start 3-day free trial")}
                   </Link>
                 ) : (
                   <WhatsAppButton
@@ -239,19 +254,19 @@ export function Pricing() {
       <div className="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-4">
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-          30-day results guarantee: faster replies, or your first month is refunded.
+          {t("30-day refund promise: faster replies, or your first month is refunded.")}
         </p>
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-          Meta WhatsApp & call charges billed at cost, no markup.
+          {t("Meta WhatsApp & call charges billed at cost, no markup.")}
         </p>
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-          3-day free trial on our demo number with your business details. No card needed.
+          {t("3-day free trial on our demo number with your business details. No card needed.")}
         </p>
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-          No lock-in. Cancel monthly plans anytime.
+          {t("No lock-in. Cancel monthly plans anytime.")}
         </p>
       </div>
 
@@ -259,7 +274,7 @@ export function Pricing() {
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="border-b border-white/5 text-left">
-              <th className="p-4 font-medium text-zinc-400">Compare plans</th>
+              <th className="p-4 font-medium text-zinc-400">{t("Compare plans")}</th>
               {["Starter", "Growth", "Pro"].map((n) => (
                 <th key={n} className="p-4 text-center font-semibold">
                   {n}
@@ -270,7 +285,7 @@ export function Pricing() {
           <tbody>
             {ROWS.map(([label, a, b, c]) => (
               <tr key={label} className="border-b border-white/5 last:border-0">
-                <td className="p-4 text-zinc-300">{label}</td>
+                <td className="p-4 text-zinc-300">{t(label)}</td>
                 <td className="p-4 text-center">
                   <Cell v={a} />
                 </td>

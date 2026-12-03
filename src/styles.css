@@ -182,3 +182,9 @@
     color: var(--color-foreground);
   }
 }
+
+/* Telugu & Hindi scripts need more line height than Latin headings (tight leading clips matras). */
+html[lang="te"] :is(h1, h2, h3),
+html[lang="hi"] :is(h1, h2, h3) {
+  line-height: 1.35;
+}

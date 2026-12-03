@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { GlobalWhatsAppLayer } from "../components/site/WhatsAppButton";
+import { initLang } from "../i18n";
 import { AnalyticsLoader } from "../components/site/AnalyticsLoader";
 
 function NotFoundComponent() {
@@ -170,6 +171,9 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    initLang(); // saved choice or supported browser language (client only, after hydration)
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>

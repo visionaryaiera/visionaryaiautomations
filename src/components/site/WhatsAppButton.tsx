@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ArrowRight, Phone } from "lucide-react";
 import { buildWhatsAppUrl, trackWhatsAppClick, type ServiceKey } from "@/lib/whatsapp";
+import { useT } from "@/i18n";
 
 type Variant = "primary" | "ghost" | "card" | "sticky" | "floating" | "light";
 
@@ -42,6 +43,7 @@ export function WhatsAppButton({
   icon = true,
 }: Props) {
   const href = buildWhatsAppUrl(serviceKey);
+  const t = useT();
 
   return (
     <div
@@ -60,7 +62,7 @@ export function WhatsAppButton({
           <MessageCircle className="size-6" />
         ) : (
           <>
-            <span>{label}</span>
+            <span>{t(label)}</span>
             <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
           </>
         )}
@@ -71,7 +73,7 @@ export function WhatsAppButton({
             <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
             <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
           </span>
-          Typically replies within minutes
+          {t("Typically replies within minutes")}
         </span>
       )}
     </div>
@@ -83,6 +85,7 @@ export function WhatsAppButton({
  * Mounted once in the root layout so it appears on every route.
  */
 export function GlobalWhatsAppLayer() {
+  const t = useT();
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowSticky(window.scrollY > 400);
@@ -107,7 +110,7 @@ export function GlobalWhatsAppLayer() {
         <span className="absolute inset-0 -z-10 animate-ping rounded-full bg-[#25D366] opacity-40" />
         <MessageCircle className="size-6" />
         <span className="pointer-events-none absolute right-full mr-3 hidden whitespace-nowrap rounded-full bg-canvas/90 px-3 py-1.5 text-xs font-medium text-neutral-100 backdrop-blur-md ring-1 ring-white/10 sm:group-hover:inline-block">
-          Chat with us — replies in minutes
+          {t("Chat with us — replies in minutes")}
         </span>
       </a>
 
@@ -136,7 +139,7 @@ export function GlobalWhatsAppLayer() {
           className="group inline-flex items-center gap-2 rounded-full bg-[#25D366] pl-4 pr-2 py-2 text-xs sm:text-sm font-semibold text-white shadow-[0_10px_40px_-10px_rgba(37,211,102,0.8)] ring-1 ring-white/10 hover:bg-[#20BF5B]"
         >
           <MessageCircle className="size-4" />
-          <span>Book Free Consultation</span>
+          <span>{t("Book Free Consultation")}</span>
           <span className="inline-flex size-7 items-center justify-center rounded-full bg-white/15">
             <ArrowRight className="size-3.5" />
           </span>

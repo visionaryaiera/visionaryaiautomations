@@ -60,18 +60,20 @@ import { AIShowcase } from "./AIShowcase";
 import { Pricing } from "./Pricing";
 import { getServiceByKey } from "@/lib/services";
 import { ServiceVisual } from "./ServiceVisual";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { m, useT } from "@/i18n";
 
 const nav = [
-  { label: "Services", href: "#services" },
-  { label: "Showcase", href: "#showcase" },
-  { label: "Industries", href: "#industries" },
-  { label: "Use cases", href: "#portfolio" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Free Trial", href: "/trial" },
-  { label: "Live Demos", href: "/demo" },
-  { label: "About", href: "#about" },
-  { label: "FAQ", href: "#faq" },
-  { label: "Contact", href: "#contact" },
+  { label: m("Services"), href: "#services" },
+  { label: m("Showcase"), href: "#showcase" },
+  { label: m("Industries"), href: "#industries" },
+  { label: m("Use cases"), href: "#portfolio" },
+  { label: m("Pricing"), href: "#pricing" },
+  { label: m("Free Trial"), href: "/trial" },
+  { label: m("Live Demos"), href: "/demo" },
+  { label: m("About"), href: "#about" },
+  { label: m("FAQ"), href: "#faq" },
+  { label: m("Contact"), href: "#contact" },
 ];
 
 const services = [
@@ -81,8 +83,10 @@ const services = [
     color: "text-accent-blue",
     bg: "bg-accent-blue/10",
     border: "hover:border-accent-blue/40",
-    title: "AI Automation",
-    desc: "End-to-end workflow automation with n8n, custom APIs, and CRM orchestration that removes manual busywork.",
+    title: m("AI Automation"),
+    desc: m(
+      "End-to-end workflow automation with n8n, custom APIs, and CRM orchestration that removes manual busywork.",
+    ),
     tags: ["n8n", "CRM", "WhatsApp", "Appointments", "Leads", "Email", "APIs", "Custom"],
   },
   {
@@ -91,8 +95,10 @@ const services = [
     color: "text-accent-cyan",
     bg: "bg-accent-cyan/10",
     border: "hover:border-accent-cyan/40",
-    title: "WhatsApp AI Chatbots",
-    desc: "24/7 sales, support, and booking chatbots that speak your customers' language — fluent, fast, on-brand.",
+    title: m("WhatsApp AI Chatbots"),
+    desc: m(
+      "24/7 sales, support, and booking chatbots that speak your customers' language — fluent, fast, on-brand.",
+    ),
     tags: ["Sales", "Support", "Lead-gen", "FAQ", "Bookings", "Order Tracking", "Multilingual"],
   },
   {
@@ -101,8 +107,10 @@ const services = [
     color: "text-accent-purple",
     bg: "bg-accent-purple/10",
     border: "hover:border-accent-purple/40",
-    title: "AI Voice Agents",
-    desc: "Human-like receptionists and outbound sales callers that never miss a lead — inbound, outbound, follow-ups.",
+    title: m("AI Voice Agents"),
+    desc: m(
+      "Human-like receptionists and outbound sales callers that never miss a lead — inbound, outbound, follow-ups.",
+    ),
     tags: [
       "Receptionist",
       "Sales Calling",
@@ -119,8 +127,10 @@ const services = [
     color: "text-accent-blue",
     bg: "bg-accent-blue/10",
     border: "hover:border-accent-blue/40",
-    title: "AI Business Websites",
-    desc: "SEO-optimized, conversion-focused websites: landing pages, booking sites, portfolios, and full e-commerce.",
+    title: m("AI Business Websites"),
+    desc: m(
+      "SEO-optimized, conversion-focused websites: landing pages, booking sites, portfolios, and full e-commerce.",
+    ),
     tags: ["Business", "Landing", "Booking", "Portfolio", "E-commerce", "SEO"],
   },
   {
@@ -129,24 +139,30 @@ const services = [
     color: "text-accent-purple",
     bg: "bg-accent-purple/10",
     border: "hover:border-accent-purple/40",
-    title: "AI Video Ads",
-    desc: "Cinematic commercial, product, CGI, and UGC-style ads that scroll-stop your audience and lift conversions.",
+    title: m("AI Video Ads"),
+    desc: m(
+      "Cinematic commercial, product, CGI, and UGC-style ads that scroll-stop your audience and lift conversions.",
+    ),
     tags: ["Commercial", "Product", "CGI", "UGC", "Brand", "Motion", "Social", "Explainer"],
   },
 ];
 
 const whyUs = [
-  { icon: Zap, title: "Fast Delivery", desc: "Ship in weeks, not quarters." },
-  { icon: Sparkles, title: "Premium Design", desc: "Award-worthy craft on every pixel." },
-  { icon: Target, title: "Business Focused", desc: "Every build tied to a revenue KPI." },
+  { icon: Zap, title: m("Fast Delivery"), desc: m("Ship in weeks, not quarters.") },
+  { icon: Sparkles, title: m("Premium Design"), desc: m("Award-worthy craft on every pixel.") },
+  { icon: Target, title: m("Business Focused"), desc: m("Every build tied to a revenue KPI.") },
   {
     icon: Lock,
-    title: "Secure by design",
-    desc: "Official WhatsApp API, encrypted data, delete-on-request.",
+    title: m("Secure by design"),
+    desc: m("Official WhatsApp API, encrypted data, delete-on-request."),
   },
-  { icon: Scaling, title: "Scalable Solutions", desc: "Built to grow with your business." },
-  { icon: Headset, title: "Dedicated Support", desc: "A team on call, not a ticket queue." },
-  { icon: ShieldCheck, title: "Latest AI Tech", desc: "GPT-5, Claude, Gemini — always current." },
+  { icon: Scaling, title: m("Scalable Solutions"), desc: m("Built to grow with your business.") },
+  { icon: Headset, title: m("Dedicated Support"), desc: m("A team on call, not a ticket queue.") },
+  {
+    icon: ShieldCheck,
+    title: m("Latest AI Tech"),
+    desc: m("GPT-5, Claude, Gemini — always current."),
+  },
 ];
 
 const process = [
@@ -163,85 +179,85 @@ const process = [
 const industries = [
   {
     icon: Stethoscope,
-    label: "Dental Clinics & Hospitals",
-    problem: "Missed calls and no-shows drain revenue.",
-    solution: "AI receptionist books, reminds, and follows up 24/7.",
-    benefit: "Full appointment book, zero missed calls.",
+    label: m("Dental Clinics & Hospitals"),
+    problem: m("Missed calls and no-shows drain revenue."),
+    solution: m("AI receptionist books, reminds, and follows up 24/7."),
+    benefit: m("Full appointment book, zero missed calls."),
   },
   {
     icon: Building2,
-    label: "Real Estate",
-    problem: "Slow lead response kills conversion.",
-    solution: "WhatsApp AI qualifies buyers in seconds.",
-    benefit: "More site visits, faster closings.",
+    label: m("Real Estate"),
+    problem: m("Slow lead response kills conversion."),
+    solution: m("WhatsApp AI qualifies buyers in seconds."),
+    benefit: m("More site visits, faster closings."),
   },
   {
     icon: GraduationCap,
-    label: "Education",
-    problem: "Admissions teams overwhelmed by enquiries.",
-    solution: "Automated funnels handle enquiry → counseling → enrollment.",
-    benefit: "Higher enrollment, lower cost per lead.",
+    label: m("Education"),
+    problem: m("Admissions teams overwhelmed by enquiries."),
+    solution: m("Automated funnels handle enquiry → counseling → enrollment."),
+    benefit: m("Higher enrollment, lower cost per lead."),
   },
   {
     icon: UtensilsCrossed,
-    label: "Restaurants",
-    problem: "Manual bookings and repeat-order chaos.",
-    solution: "WhatsApp bot for reservations, menus, and reorders.",
-    benefit: "More covers, loyal regulars.",
+    label: m("Restaurants"),
+    problem: m("Manual bookings and repeat-order chaos."),
+    solution: m("WhatsApp bot for reservations, menus, and reorders."),
+    benefit: m("More covers, loyal regulars."),
   },
   {
     icon: ShoppingBag,
-    label: "Retail Stores",
-    problem: "Walk-ins fluctuate, WhatsApp catalogs go stale.",
-    solution: "AI catalog + reorder assistant on WhatsApp.",
-    benefit: "Higher AOV, sticky customers.",
+    label: m("Retail Stores"),
+    problem: m("Walk-ins fluctuate, WhatsApp catalogs go stale."),
+    solution: m("AI catalog + reorder assistant on WhatsApp."),
+    benefit: m("Higher AOV, sticky customers."),
   },
   {
     icon: Briefcase,
-    label: "Service Businesses",
-    problem: "Leads leak between calls, chats, and CRM.",
-    solution: "Unified AI flow captures every enquiry end-to-end.",
-    benefit: "Predictable pipeline, no lost leads.",
+    label: m("Service Businesses"),
+    problem: m("Leads leak between calls, chats, and CRM."),
+    solution: m("Unified AI flow captures every enquiry end-to-end."),
+    benefit: m("Predictable pipeline, no lost leads."),
   },
   {
     icon: ShoppingCart,
-    label: "Local Businesses & SMEs",
-    problem: "Too small to hire a full sales & support team.",
-    solution: "AI runs first-line sales, support, and follow-ups.",
-    benefit: "Enterprise capability at SME cost.",
+    label: m("Local Businesses & SMEs"),
+    problem: m("Too small to hire a full sales & support team."),
+    solution: m("AI runs first-line sales, support, and follow-ups."),
+    benefit: m("Enterprise capability at SME cost."),
   },
 ];
 
 const portfolio = [
   {
-    tag: "Clinic",
-    title: "AI front desk on WhatsApp",
-    metric: "Answers fees & timings, books appointments, sends reminders",
+    tag: m("Clinic"),
+    title: m("AI front desk on WhatsApp"),
+    metric: m("Answers fees & timings, books appointments, sends reminders"),
   },
   {
-    tag: "Real estate",
-    title: "Lead qualifier for Meta ads",
-    metric: "Asks budget, BHK & timeline; books site visits; routes hot buyers",
+    tag: m("Real estate"),
+    title: m("Lead qualifier for Meta ads"),
+    metric: m("Asks budget, BHK & timeline; books site visits; routes hot buyers"),
   },
   {
-    tag: "Coaching",
-    title: "Admissions assistant",
-    metric: "Course & fee answers, demo-class booking, parent follow-ups",
+    tag: m("Coaching"),
+    title: m("Admissions assistant"),
+    metric: m("Course & fee answers, demo-class booking, parent follow-ups"),
   },
   {
-    tag: "Voice agent",
-    title: "Instant lead call-back",
-    metric: "Calls new leads in under 2 minutes in Telugu or English",
+    tag: m("Voice agent"),
+    title: m("Instant lead call-back"),
+    metric: m("Calls new leads in under 2 minutes in Telugu or English"),
   },
   {
-    tag: "Website",
-    title: "Mobile-first site with AI chat",
-    metric: "Local SEO, WhatsApp button, enquiries straight to CRM",
+    tag: m("Website"),
+    title: m("Mobile-first site with AI chat"),
+    metric: m("Local SEO, WhatsApp button, enquiries straight to CRM"),
   },
   {
-    tag: "Video ads",
-    title: "Telugu AI video ads",
-    metric: "Reels & Shorts variants for A/B testing, delivered in 5 days",
+    tag: m("Video ads"),
+    title: m("Telugu AI video ads"),
+    metric: m("Reels & Shorts variants for A/B testing, delivered in 5 days"),
   },
 ];
 
@@ -260,40 +276,57 @@ const techStack = [
 
 const faqs = [
   {
-    q: "How fast can you deliver a project?",
-    a: "Your free 3-day trial is ready in minutes. WhatsApp AI agents and websites go live in 7–14 days; voice agents and custom workflows in 2–4 weeks.",
+    q: m("How fast can you deliver a project?"),
+    a: m(
+      "Your free 3-day trial is ready in minutes. WhatsApp AI agents and websites go live in 7–14 days; voice agents and custom workflows in 2–4 weeks.",
+    ),
   },
   {
-    q: "Do you work with businesses outside Hyderabad?",
-    a: "Yes — we work remotely with businesses across India and abroad over WhatsApp and video calls. Our AI replies in Telugu, English and Hindi (other languages on request).",
+    q: m("Do you work with businesses outside Hyderabad?"),
+    a: m(
+      "Yes — we work remotely with businesses across India and abroad over WhatsApp and video calls. Our AI replies in Telugu, English and Hindi (other languages on request).",
+    ),
   },
   {
-    q: "Which AI models do you use?",
-    a: "We use leading AI models (Google Gemini, Anthropic Claude, OpenAI) and pick the best fit for speed, quality and cost.",
+    q: m("Which AI models do you use?"),
+    a: m(
+      "We use leading AI models (Google Gemini, Anthropic Claude, OpenAI) and pick the best fit for speed, quality and cost.",
+    ),
   },
   {
-    q: "Do you handle hosting and maintenance?",
-    a: "Yes. Hosting, monitoring and updates are included in your monthly support plan. Pro clients get priority support.",
+    q: m("Do you handle hosting and maintenance?"),
+    a: m(
+      "Yes. Hosting, monitoring and updates are included in your monthly support plan. Pro clients get priority support.",
+    ),
   },
   {
-    q: "Is my data secure?",
-    a: "Your data is encrypted in transit, used only to run your assistant, never sold, and deleted on request (see our privacy policy).",
+    q: m("Is my data secure?"),
+    a: m(
+      "Your data is encrypted in transit, used only to run your assistant, never sold, and deleted on request (see our privacy policy).",
+    ),
   },
   {
-    q: "Can you integrate with our existing CRM/tools?",
-    a: "Yes — Google Sheets, Zoho, HubSpot, Google Workspace and most tools with an API, via n8n or direct integrations.",
+    q: m("Can you integrate with our existing CRM/tools?"),
+    a: m(
+      "Yes — Google Sheets, Zoho, HubSpot, Google Workspace and most tools with an API, via n8n or direct integrations.",
+    ),
   },
   {
-    q: "What if I don't know what to automate yet?",
-    a: "That's what the free strategy call is for. We map your workflows and identify the top 3 highest-ROI automations.",
+    q: m("What if I don't know what to automate yet?"),
+    a: m(
+      "That's what the free strategy call is for. We map your workflows and identify the top 3 highest-ROI automations.",
+    ),
   },
   {
-    q: "How do payments work?",
-    a: "One-time setup paid upfront (UPI or bank transfer), then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.",
+    q: m("How do payments work?"),
+    a: m(
+      "One-time setup paid upfront (UPI or bank transfer), then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.",
+    ),
   },
 ];
 
 export default function Landing() {
+  const t = useT();
   const [scrolled, setScrolled] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -334,14 +367,14 @@ export default function Landing() {
   const submitLead = (e: React.FormEvent) => {
     e.preventDefault();
     if (!lead.name || !lead.phone) {
-      toast.error("Please add your name and phone.");
+      toast.error(t("Please add your name and phone."));
       return;
     }
     const msg = `Hello Visionary AI Automations,\n\nI'd like a free consultation.\n\nName: ${lead.name}\nBusiness: ${lead.business}\nPhone: ${lead.phone}\nService: ${lead.service}`;
     const url = `https://wa.me/919491071248?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick("lead-form", lead.service);
     window.open(url, "_blank", "noopener,noreferrer");
-    toast.success("Opening WhatsApp — we reply within minutes.");
+    toast.success(t("Opening WhatsApp — we reply within minutes."));
   };
 
   return (
@@ -387,7 +420,7 @@ export default function Landing() {
                 href={n.href}
                 className="text-xs font-medium text-zinc-400 transition-colors hover:text-white"
               >
-                {n.label}
+                {t(n.label)}
               </a>
             ))}
           </div>
@@ -396,8 +429,9 @@ export default function Landing() {
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-[#25D366]/60 transition-transform hover:scale-[1.02] active:scale-95"
           >
             <MessageCircle className="size-3" />
-            Free 3-day trial
+            {t("Free 3-day trial")}
           </Link>
+          <LanguageSwitcher />
           <button
             className="md:hidden inline-flex size-9 items-center justify-center rounded-full border border-white/10"
             onClick={() => setMenuOpen((v) => !v)}
@@ -416,7 +450,7 @@ export default function Landing() {
                   onClick={() => setMenuOpen(false)}
                   className="rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/5"
                 >
-                  {n.label}
+                  {t(n.label)}
                 </a>
               ))}
               <a
@@ -430,7 +464,7 @@ export default function Landing() {
                 className="mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white"
               >
                 <MessageCircle className="size-4" />
-                Book Free Consultation
+                {t("Book Free Consultation")}
               </a>
             </div>
           </div>
@@ -456,7 +490,7 @@ export default function Landing() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-accent-cyan opacity-75" />
                   <span className="relative inline-block size-1.5 rounded-full bg-accent-cyan" />
                 </span>
-                Hyderabad · Telugu · English · Hindi
+                {t("Hyderabad · Telugu · English · Hindi")}
               </span>
             </motion.div>
 
@@ -466,9 +500,9 @@ export default function Landing() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 text-balance text-center text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
             >
-              Automate. Scale. Grow.{" "}
+              {t("Automate. Scale. Grow.")}{" "}
               <span className="bg-gradient-to-r from-accent-blue via-accent-electric to-accent-cyan bg-clip-text text-transparent">
-                AI Solutions That Work 24/7 For Your Business.
+                {t("AI Solutions That Work 24/7 For Your Business.")}
               </span>
             </motion.h1>
 
@@ -478,9 +512,9 @@ export default function Landing() {
               transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="mx-auto mt-6 max-w-[52ch] text-pretty text-center text-base sm:text-lg text-zinc-400"
             >
-              Your AI assistant replies to every WhatsApp, Instagram and website enquiry in seconds,
-              books appointments and follows up — day and night. Try it free for 3 days, trained on
-              your business.
+              {t(
+                "Your AI assistant replies to every WhatsApp, Instagram and website enquiry in seconds, books appointments and follows up — day and night. Try it free for 3 days, trained on your business.",
+              )}
             </motion.p>
 
             <motion.div
@@ -494,7 +528,7 @@ export default function Landing() {
                   to="/trial"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-[#25D366]/60 transition hover:bg-[#20BF5B] sm:w-auto"
                 >
-                  Start 3-day free trial
+                  {t("Start 3-day free trial")}
                 </Link>
                 <WhatsAppButton
                   serviceKey="general"
@@ -506,7 +540,7 @@ export default function Landing() {
                   href="#pricing"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-200 backdrop-blur-md transition-colors hover:bg-white/10 sm:w-auto"
                 >
-                  See pricing
+                  {t("See pricing")}
                 </a>
               </div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
@@ -514,7 +548,7 @@ export default function Landing() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
                   <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
                 </span>
-                Typically replies within minutes
+                {t("Typically replies within minutes")}
               </span>
             </motion.div>
           </div>
@@ -547,17 +581,19 @@ export default function Landing() {
         <section className="mx-auto max-w-6xl px-6 pb-8">
           <div className="grid grid-cols-2 gap-3 rounded-2xl border border-white/5 bg-surface/60 p-4 sm:grid-cols-5">
             {[
-              { icon: Award, label: "100+ Projects" },
-              { icon: Rocket, label: "Fast Delivery" },
-              { icon: BadgeCheck, label: "Business Automation" },
-              { icon: Cpu, label: "AI Powered" },
-              { icon: Clock, label: "24/7 Support" },
-            ].map((t) => (
-              <div key={t.label} className="flex items-center gap-2.5 rounded-xl px-3 py-2">
+              { icon: Award, label: m("100+ Projects") },
+              { icon: Rocket, label: m("Fast Delivery") },
+              { icon: BadgeCheck, label: m("Business Automation") },
+              { icon: Cpu, label: m("AI Powered") },
+              { icon: Clock, label: m("24/7 Support") },
+            ].map((x) => (
+              <div key={x.label} className="flex items-center gap-2.5 rounded-xl px-3 py-2">
                 <span className="flex size-8 items-center justify-center rounded-lg bg-accent-blue/10 text-accent-cyan">
-                  <t.icon className="size-4" />
+                  <x.icon className="size-4" />
                 </span>
-                <span className="text-xs sm:text-sm font-medium text-neutral-200">{t.label}</span>
+                <span className="text-xs sm:text-sm font-medium text-neutral-200">
+                  {t(x.label)}
+                </span>
               </div>
             ))}
           </div>
@@ -566,10 +602,10 @@ export default function Landing() {
         {/* 20-second explainer video (loads only when played) */}
         <section className="mx-auto max-w-4xl px-6 pb-16">
           <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
-            See it in 20 seconds
+            {t("See it in 20 seconds")}
           </p>
           <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-            From "Hi" to a booked appointment – automatically
+            {t("From “Hi” to a booked appointment – automatically")}
           </h2>
           <div className="overflow-hidden rounded-2xl border border-white/10 bg-surface/60 shadow-2xl">
             <video
@@ -588,13 +624,13 @@ export default function Landing() {
         {/* Tech marquee */}
         <section className="border-y border-white/5 bg-canvas py-12">
           <p className="mb-8 text-center text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
-            Engineered with the world's best
+            {t("Engineered with the world's best")}
           </p>
           <div className="relative overflow-hidden">
             <div className="flex w-max animate-marquee gap-14 whitespace-nowrap px-6 opacity-60">
-              {[...techStack, ...techStack].map((t, i) => (
+              {[...techStack, ...techStack].map((x, i) => (
                 <span key={i} className="text-lg font-semibold tracking-tight text-zinc-400">
-                  {t}
+                  {x}
                 </span>
               ))}
             </div>
@@ -607,16 +643,16 @@ export default function Landing() {
         <section className="mx-auto max-w-6xl px-6 py-20">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {[
-              { v: "~1.3s", l: "Average AI reply time" },
-              { v: "24/7", l: "Always answering" },
-              { v: "3", l: "Languages: Telugu · English · Hindi" },
-              { v: "3 days", l: "Free trial, no card" },
+              { v: "~1.3s", l: m("Average AI reply time") },
+              { v: "24/7", l: m("Always answering") },
+              { v: "3", l: m("Languages: Telugu · English · Hindi") },
+              { v: t("3 days"), l: m("Free trial, no card") },
             ].map((s) => (
               <div key={s.l} className="rounded-2xl border border-white/5 bg-surface p-6">
                 <div className="text-3xl font-semibold tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
                   {s.v}
                 </div>
-                <div className="mt-2 text-xs uppercase tracking-widest text-zinc-500">{s.l}</div>
+                <div className="mt-2 text-xs uppercase tracking-widest text-zinc-500">{t(s.l)}</div>
               </div>
             ))}
           </div>
@@ -632,12 +668,12 @@ export default function Landing() {
           {/* Expanded capabilities strip */}
           <div className="mb-8 rounded-3xl border border-white/5 bg-surface/60 p-5 sm:p-6">
             <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
-              Full service stack
+              {t("Full service stack")}
             </p>
             <div className="mt-4 grid gap-6 md:grid-cols-3">
               {[
                 {
-                  title: "AI & Automation",
+                  title: m("AI & Automation"),
                   color: "text-accent-blue",
                   items: [
                     "AI Automation",
@@ -652,7 +688,7 @@ export default function Landing() {
                   ],
                 },
                 {
-                  title: "Web Development",
+                  title: m("Web Development"),
                   color: "text-accent-cyan",
                   items: [
                     "Website Development",
@@ -662,7 +698,7 @@ export default function Landing() {
                   ],
                 },
                 {
-                  title: "Performance Marketing",
+                  title: m("Performance Marketing"),
                   color: "text-accent-purple",
                   items: [
                     "Google Ads",
@@ -675,7 +711,7 @@ export default function Landing() {
                 },
               ].map((g) => (
                 <div key={g.title}>
-                  <h4 className={`text-sm font-semibold ${g.color}`}>{g.title}</h4>
+                  <h4 className={`text-sm font-semibold ${g.color}`}>{t(g.title)}</h4>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {g.items.map((it) => (
                       <span
@@ -720,10 +756,10 @@ export default function Landing() {
                       <s.icon className="size-5" />
                     </div>
                     <h3 className="mt-6 text-xl font-semibold tracking-tight text-neutral-100 transition-colors group-hover:text-white">
-                      {s.title}
+                      {t(s.title)}
                     </h3>
                     <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-zinc-400">
-                      {s.desc}
+                      {t(s.desc)}
                     </p>
                     <div className="mt-6 flex flex-wrap gap-2">
                       {s.tags.map((t) => (
@@ -748,7 +784,7 @@ export default function Landing() {
                             href={`/services/${getServiceByKey(s.key)!.slug}`}
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-all hover:border-accent-blue/40 hover:bg-white/10 hover:text-white"
                           >
-                            Learn More
+                            {t("Learn More")}
                             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                           </a>
                         ) : null}
@@ -759,7 +795,7 @@ export default function Landing() {
                           onClick={() => trackFormClick(`service-${s.key}`, s.key)}
                           className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 text-sm font-semibold text-zinc-400 transition-colors hover:text-white"
                         >
-                          Submit Requirements
+                          {t("Submit Requirements")}
                         </a>
                       </div>
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
@@ -767,7 +803,7 @@ export default function Landing() {
                           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
                           <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
                         </span>
-                        Typically replies within minutes
+                        {t("Typically replies within minutes")}
                       </span>
                     </div>
                   </div>
@@ -794,8 +830,8 @@ export default function Landing() {
                 <div className="flex size-10 items-center justify-center rounded-lg bg-white/5 text-accent-cyan">
                   <w.icon className="size-4" />
                 </div>
-                <h3 className="mt-5 text-base font-semibold text-neutral-100">{w.title}</h3>
-                <p className="mt-2 text-sm text-zinc-400">{w.desc}</p>
+                <h3 className="mt-5 text-base font-semibold text-neutral-100">{t(w.title)}</h3>
+                <p className="mt-2 text-sm text-zinc-400">{t(w.desc)}</p>
               </div>
             ))}
           </div>
@@ -815,7 +851,7 @@ export default function Landing() {
                 <div className="flex size-8 items-center justify-center rounded-full border border-white/10 bg-canvas text-xs font-semibold text-accent-cyan">
                   {i + 1}
                 </div>
-                <p className="mt-4 text-sm font-medium text-neutral-100">{step}</p>
+                <p className="mt-4 text-sm font-medium text-neutral-100">{t(step)}</p>
               </li>
             ))}
           </ol>
@@ -837,25 +873,25 @@ export default function Landing() {
                 <div className="flex size-11 items-center justify-center rounded-xl bg-accent-blue/10 text-accent-electric">
                   <it.icon className="size-5" />
                 </div>
-                <h3 className="mt-5 text-base font-semibold text-neutral-100">{it.label}</h3>
+                <h3 className="mt-5 text-base font-semibold text-neutral-100">{t(it.label)}</h3>
                 <dl className="mt-4 space-y-3 text-xs">
                   <div>
                     <dt className="font-medium uppercase tracking-widest text-red-400/80">
-                      Problem
+                      {t("Problem")}
                     </dt>
-                    <dd className="mt-1 text-zinc-400">{it.problem}</dd>
+                    <dd className="mt-1 text-zinc-400">{t(it.problem)}</dd>
                   </div>
                   <div>
                     <dt className="font-medium uppercase tracking-widest text-accent-cyan">
-                      Solution
+                      {t("Solution")}
                     </dt>
-                    <dd className="mt-1 text-zinc-400">{it.solution}</dd>
+                    <dd className="mt-1 text-zinc-400">{t(it.solution)}</dd>
                   </div>
                   <div>
                     <dt className="font-medium uppercase tracking-widest text-emerald-400">
-                      Benefit
+                      {t("Benefit")}
                     </dt>
-                    <dd className="mt-1 text-zinc-300">{it.benefit}</dd>
+                    <dd className="mt-1 text-zinc-300">{t(it.benefit)}</dd>
                   </div>
                 </dl>
               </div>
@@ -884,10 +920,10 @@ export default function Landing() {
                 </div>
                 <div className="p-5">
                   <span className="text-[10px] font-medium uppercase tracking-widest text-accent-cyan">
-                    {p.tag}
+                    {t(p.tag)}
                   </span>
-                  <h3 className="mt-2 text-base font-semibold text-neutral-100">{p.title}</h3>
-                  <p className="mt-1 text-xs text-zinc-500">{p.metric}</p>
+                  <h3 className="mt-2 text-base font-semibold text-neutral-100">{t(p.title)}</h3>
+                  <p className="mt-1 text-xs text-zinc-500">{t(p.metric)}</p>
                 </div>
               </div>
             ))}
@@ -903,22 +939,22 @@ export default function Landing() {
           <div className="grid gap-4 md:grid-cols-3">
             {[
               {
-                t: "Start with a live demo",
-                d: "Talk to our AI right here on the website – no sign-up needed.",
+                t: m("Start with a live demo"),
+                d: m("Talk to our AI right here on the website – no sign-up needed."),
               },
               {
-                t: "Try before you pay",
-                d: "3-day free trial on our demo number, trained on your business.",
+                t: m("Try before you pay"),
+                d: m("3-day free trial on our demo number, trained on your business."),
               },
               {
-                t: "30-day refund promise",
-                d: "Faster replies to your customers, or your first month is refunded.",
+                t: m("30-day refund promise"),
+                d: m("Faster replies to your customers, or your first month is refunded."),
               },
             ].map((x) => (
               <div key={x.t} className="rounded-3xl border border-white/5 bg-surface p-6">
                 <Check className="size-5 text-[#25D366]" />
-                <div className="mt-3 text-lg font-semibold text-neutral-100">{x.t}</div>
-                <p className="mt-2 text-sm text-zinc-400">{x.d}</p>
+                <div className="mt-3 text-lg font-semibold text-neutral-100">{t(x.t)}</div>
+                <p className="mt-2 text-sm text-zinc-400">{t(x.d)}</p>
               </div>
             ))}
           </div>
@@ -927,7 +963,7 @@ export default function Landing() {
               to="/trial"
               className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]"
             >
-              Start free trial
+              {t("Start free trial")}
             </Link>
             <a
               href="https://g.page/r/CU7YSR-bsjUJEBM/review"
@@ -935,7 +971,7 @@ export default function Landing() {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 hover:bg-white/10"
             >
-              Read / leave a Google review
+              {t("Read / leave a Google review")}
             </a>
           </div>
         </Section>
@@ -976,9 +1012,9 @@ export default function Landing() {
                   className="border-white/5 px-3 last:border-b-0"
                 >
                   <AccordionTrigger className="text-left text-sm font-medium text-neutral-100 hover:no-underline">
-                    {f.q}
+                    {t(f.q)}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm text-zinc-400">{f.a}</AccordionContent>
+                  <AccordionContent className="text-sm text-zinc-400">{t(f.a)}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -988,7 +1024,7 @@ export default function Landing() {
         {/* Contact — WhatsApp first */}
         <Section
           id="contact"
-          eyebrow="09 — Talk to us"
+          eyebrow="10 — Talk to us"
           title="Chat with us on WhatsApp"
           desc="Skip the forms. One tap opens a real conversation with our team."
         >
@@ -1000,17 +1036,18 @@ export default function Landing() {
                   <MessageCircle className="size-6" />
                 </div>
                 <h3 className="mt-5 text-2xl sm:text-3xl font-semibold tracking-tight">
-                  Start the conversation
+                  {t("Start the conversation")}
                 </h3>
                 <p className="mt-3 max-w-[52ch] text-sm text-zinc-400">
-                  We reply within minutes on WhatsApp. Send us a quick note about your business —
-                  we'll come back with a tailored plan.
+                  {t(
+                    "We reply within minutes on WhatsApp. Send us a quick note about your business — we'll come back with a tailored plan.",
+                  )}
                 </p>
                 <div className="mt-6">
                   <WhatsAppButton
                     serviceKey="general"
                     source="contact-primary"
-                    label={`Chat on WhatsApp · ${WHATSAPP_DISPLAY}`}
+                    label={`${t("Chat on WhatsApp")} · ${WHATSAPP_DISPLAY}`}
                     variant="primary"
                     showReplyNote
                   />
@@ -1018,7 +1055,7 @@ export default function Landing() {
 
                 <div className="mt-10 border-t border-white/5 pt-8">
                   <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
-                    Or pick a service to pre-fill your message
+                    {t("Or pick a service to pre-fill your message")}
                   </p>
                   <div className="mt-4 grid gap-2 sm:grid-cols-2">
                     {services.map((s) => (
@@ -1037,10 +1074,10 @@ export default function Landing() {
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="truncate text-sm font-medium text-neutral-100">
-                            {s.title}
+                            {t(s.title)}
                           </div>
                           <div className="text-[11px] text-zinc-500">
-                            Pre-filled brief · one tap
+                            {t("Pre-filled brief · one tap")}
                           </div>
                         </div>
                         <ArrowRight className="size-4 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:text-[#25D366]" />
@@ -1055,29 +1092,29 @@ export default function Landing() {
               {[
                 {
                   icon: MessageCircle,
-                  label: "WhatsApp",
+                  label: m("WhatsApp"),
                   value: WHATSAPP_DISPLAY,
                   href: buildWhatsAppUrl("general"),
                   track: "contact-tile-whatsapp",
                 },
                 {
                   icon: PhoneIcon,
-                  label: "Phone",
+                  label: m("Phone"),
                   value: WHATSAPP_DISPLAY,
                   href: "tel:+919491071248",
                   track: "contact-tile-phone",
                 },
                 {
                   icon: MapPin,
-                  label: "Office",
+                  label: m("Office"),
                   value: "HMT Nagar, Nacharam, Hyderabad",
                   href: "https://g.page/r/CU7YSR-bsjUJEBM",
                   track: "contact-tile-office",
                 },
                 {
                   icon: MessageCircle,
-                  label: "Availability",
-                  value: "AI 24/7 · Team Mon–Sat 7 AM–7 PM",
+                  label: m("Availability"),
+                  value: m("AI 24/7 · Team Mon–Sat 7 AM–7 PM"),
                   href: buildWhatsAppUrl("general"),
                   track: "contact-tile-availability",
                 },
@@ -1097,9 +1134,9 @@ export default function Landing() {
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="text-[10px] uppercase tracking-widest text-zinc-500">
-                      {c.label}
+                      {t(c.label)}
                     </div>
-                    <div className="truncate text-sm text-neutral-100">{c.value}</div>
+                    <div className="truncate text-sm text-neutral-100">{t(c.value)}</div>
                   </div>
                   <ArrowRight className="size-4 text-zinc-500 transition-transform group-hover:translate-x-0.5" />
                 </a>
@@ -1113,19 +1150,20 @@ export default function Landing() {
           {/* Lead capture */}
           <div className="mx-auto mb-16 max-w-4xl overflow-hidden rounded-3xl border border-accent-blue/20 bg-gradient-to-br from-accent-blue/10 via-surface to-surface p-8 sm:p-12">
             <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">
-              Lead Capture
+              {t("Lead Capture")}
             </p>
             <h2 className="mt-3 text-balance text-3xl sm:text-4xl font-semibold tracking-tight">
-              Ready to automate your business?
+              {t("Ready to automate your business?")}
             </h2>
             <p className="mt-3 max-w-[52ch] text-sm text-zinc-400">
-              Share a few details — we'll open WhatsApp with your enquiry pre-filled and reply
-              within minutes.
+              {t(
+                "Share a few details — we'll open WhatsApp with your enquiry pre-filled and reply within minutes.",
+              )}
             </p>
             <form onSubmit={submitLead} className="mt-8 grid gap-4 sm:grid-cols-2">
               <input
                 type="text"
-                placeholder="Your Name"
+                placeholder={t("Your Name")}
                 value={lead.name}
                 onChange={(e) => setLead({ ...lead, name: e.target.value })}
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none placeholder:text-zinc-500 focus:border-accent-electric/60"
@@ -1133,14 +1171,14 @@ export default function Landing() {
               />
               <input
                 type="text"
-                placeholder="Business Name"
+                placeholder={t("Business Name")}
                 value={lead.business}
                 onChange={(e) => setLead({ ...lead, business: e.target.value })}
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none placeholder:text-zinc-500 focus:border-accent-electric/60"
               />
               <input
                 type="tel"
-                placeholder="Phone Number"
+                placeholder={t("Phone Number")}
                 value={lead.phone}
                 onChange={(e) => setLead({ ...lead, phone: e.target.value })}
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none placeholder:text-zinc-500 focus:border-accent-electric/60"
@@ -1151,12 +1189,12 @@ export default function Landing() {
                 onChange={(e) => setLead({ ...lead, service: e.target.value as ServiceKey })}
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none focus:border-accent-electric/60"
               >
-                <option value="general">Service required…</option>
-                <option value="voice-agent">AI Voice Agent</option>
-                <option value="whatsapp-chatbot">WhatsApp AI Chatbot</option>
-                <option value="ai-automation">AI Automation</option>
-                <option value="website">Business Website / Landing Page</option>
-                <option value="video-ads">AI Video Ads</option>
+                <option value="general">{t("Service required…")}</option>
+                <option value="voice-agent">{t("AI Voice Agent")}</option>
+                <option value="whatsapp-chatbot">{t("WhatsApp AI Chatbot")}</option>
+                <option value="ai-automation">{t("AI Automation")}</option>
+                <option value="website">{t("Business Website / Landing Page")}</option>
+                <option value="video-ads">{t("AI Video Ads")}</option>
               </select>
               <div className="sm:col-span-2 flex flex-col items-stretch gap-3 sm:flex-row">
                 <button
@@ -1164,7 +1202,7 @@ export default function Landing() {
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]"
                 >
                   <MessageCircle className="size-4" />
-                  Book Free Consultation
+                  {t("Book Free Consultation")}
                 </button>
                 <a
                   href={buildWhatsAppUrl("general")}
@@ -1173,7 +1211,7 @@ export default function Landing() {
                   onClick={() => trackWhatsAppClick("lead-form-direct", "general")}
                   className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 hover:bg-white/10"
                 >
-                  Chat on WhatsApp
+                  {t("Chat on WhatsApp")}
                 </a>
               </div>
             </form>
@@ -1182,10 +1220,12 @@ export default function Landing() {
           <div className="mx-auto max-w-6xl overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-zinc-900 via-canvas to-canvas p-10 sm:p-16 text-center">
             <div className="pointer-events-none absolute" />
             <h2 className="text-balance text-3xl sm:text-5xl font-semibold tracking-tight">
-              Ready to automate?
+              {t("Ready to automate?")}
             </h2>
             <p className="mx-auto mt-6 max-w-[46ch] text-pretty text-zinc-400">
-              Try your own AI assistant free for 3 days — trained on your business in minutes.
+              {t(
+                "Try your own AI assistant free for 3 days — trained on your business in minutes.",
+              )}
             </p>
             <div className="mt-10 flex flex-col items-center gap-3">
               <WhatsAppButton
@@ -1213,7 +1253,7 @@ export default function Landing() {
               <span className="text-sm font-semibold">Visionary AI Automations</span>
             </div>
             <p className="mt-4 text-sm text-zinc-500">
-              Architecting the future of autonomous business operations.
+              {t("Architecting the future of autonomous business operations.")}
             </p>
             <address className="mt-4 text-sm not-italic leading-relaxed text-zinc-500">
               HMT Nagar, Nacharam, Hyderabad
@@ -1227,28 +1267,28 @@ export default function Landing() {
             <FooterCol
               title="Agency"
               links={[
-                { l: "Services", h: "#services" },
-                { l: "Showcase", h: "#showcase" },
-                { l: "Portfolio", h: "#portfolio" },
-                { l: "Contact", h: "#contact" },
+                { l: m("Services"), h: "#services" },
+                { l: m("Showcase"), h: "#showcase" },
+                { l: m("Portfolio"), h: "#portfolio" },
+                { l: m("Contact"), h: "#contact" },
               ]}
             />
             <FooterCol
               title="Company"
               links={[
-                { l: "About", h: "#about" },
-                { l: "FAQ", h: "#faq" },
-                { l: "Industries", h: "#industries" },
-                { l: "AI for clinics", h: "/ai-chatbot-for-clinics-hyderabad" },
-                { l: "AI for real estate", h: "/ai-chatbot-for-real-estate-hyderabad" },
-                { l: "Free 3-day trial", h: "/trial" },
+                { l: m("About"), h: "#about" },
+                { l: m("FAQ"), h: "#faq" },
+                { l: m("Industries"), h: "#industries" },
+                { l: m("AI for clinics"), h: "/ai-chatbot-for-clinics-hyderabad" },
+                { l: m("AI for real estate"), h: "/ai-chatbot-for-real-estate-hyderabad" },
+                { l: m("Free 3-day trial"), h: "/trial" },
               ]}
             />
             <FooterCol
               title="Legal"
               links={[
-                { l: "Terms", h: "/terms" },
-                { l: "Privacy", h: "/privacy" },
+                { l: m("Terms"), h: "/terms" },
+                { l: m("Privacy"), h: "/privacy" },
               ]}
             />
           </div>
@@ -1303,11 +1343,13 @@ export default function Landing() {
             <div className="pointer-events-none absolute -right-16 -top-16 size-52 rounded-full bg-accent-blue/20 blur-3xl" />
             <div className="relative">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent-cyan/30 bg-accent-cyan/10 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-cyan">
-                Wait — before you go
+                {t("Wait — before you go")}
               </span>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight">Free 10-min AI call</h3>
+              <h3 className="mt-4 text-2xl font-semibold tracking-tight">
+                {t("Free 10-min AI call")}
+              </h3>
               <p className="mt-3 text-sm text-zinc-400">
-                We'll map your top 3 highest-ROI automations — no obligation, no pitch.
+                {t("We'll map your top 3 highest-ROI automations — no obligation, no pitch.")}
               </p>
               <div className="mt-6 flex flex-col gap-2">
                 <WhatsAppButton
@@ -1321,7 +1363,7 @@ export default function Landing() {
                   onClick={() => setExitOpen(false)}
                   className="text-xs text-zinc-500 hover:text-zinc-300"
                 >
-                  No thanks, I'll keep browsing
+                  {t("No thanks, I'll keep browsing")}
                 </button>
               </div>
             </div>
@@ -1345,16 +1387,17 @@ function Section({
   desc: string;
   children: React.ReactNode;
 }) {
+  const t = useT();
   return (
     <section id={id} className="mx-auto max-w-6xl px-6 py-24 scroll-mt-24">
       <div className="mb-12 max-w-2xl">
         <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">
-          {eyebrow}
+          {t(eyebrow)}
         </p>
         <h2 className="mt-4 text-balance text-3xl sm:text-4xl font-semibold tracking-tight">
-          {title}
+          {t(title)}
         </h2>
-        <p className="mt-4 max-w-[56ch] text-pretty text-zinc-400">{desc}</p>
+        <p className="mt-4 max-w-[56ch] text-pretty text-zinc-400">{t(desc)}</p>
       </div>
       {children}
     </section>
@@ -1362,9 +1405,10 @@ function Section({
 }
 
 function FooterCol({ title, links }: { title: string; links: { l: string; h: string }[] }) {
+  const t = useT();
   return (
     <div>
-      <p className="text-xs font-semibold text-neutral-100">{title}</p>
+      <p className="text-xs font-semibold text-neutral-100">{t(title)}</p>
       <ul className="mt-4 space-y-2">
         {links.map((it) => (
           <li key={it.l}>
@@ -1373,14 +1417,14 @@ function FooterCol({ title, links }: { title: string; links: { l: string; h: str
                 to={it.h}
                 className="text-sm text-zinc-500 transition-colors hover:text-neutral-200"
               >
-                {it.l}
+                {t(it.l)}
               </Link>
             ) : (
               <a
                 href={it.h}
                 className="text-sm text-zinc-500 transition-colors hover:text-neutral-200"
               >
-                {it.l}
+                {t(it.l)}
               </a>
             )}
           </li>
