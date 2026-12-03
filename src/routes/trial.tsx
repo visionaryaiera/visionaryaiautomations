@@ -32,7 +32,7 @@ export const Route = createFileRoute("/trial")({
   component: TrialPage,
 });
 
-type Result = { code: string; link: string; ends_at: string };
+type Result = { code: string; link: string; ends_at: string; existing?: boolean };
 
 const FIELDS: {
   name: string;
@@ -160,7 +160,9 @@ function TrialPage() {
         {result ? (
           <div className="mt-10 rounded-3xl border border-[#25D366]/30 bg-[#25D366]/10 p-6 sm:p-8">
             <CheckCircle2 className="size-10 text-[#25D366]" />
-            <h2 className="mt-4 text-2xl font-semibold">Your demo is ready! 🎉</h2>
+            <h2 className="mt-4 text-2xl font-semibold">
+              {result.existing ? "You already have an active trial 👍" : "Your demo is ready! 🎉"}
+            </h2>
             <p className="mt-2 text-zinc-300">
               Your trial code is{" "}
               <span className="font-mono font-semibold text-neutral-100">{result.code}</span>. Tap
@@ -182,6 +184,10 @@ function TrialPage() {
                 timeStyle: "short",
               })}
               . Send EXIT in the chat to leave the demo.
+            </p>
+            <p className="mt-2 text-xs text-zinc-400">
+              Send the code from the WhatsApp number you entered and we'll reply
+              with a link to your private trial dashboard.
             </p>
           </div>
         ) : (
@@ -223,6 +229,26 @@ function TrialPage() {
               className="hidden"
               aria-hidden="true"
             />
+            <label className="flex items-start gap-3 text-sm text-zinc-300">
+              <input
+                type="checkbox"
+                name="consent"
+                required
+                className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
+              />
+              <span>
+                I agree that Visionary AI Automations may contact me on WhatsApp about this trial.{" "}
+                <span className="text-rose-400">*</span>
+              </span>
+            </label>
+            <label className="flex items-start gap-3 text-sm text-zinc-400">
+              <input
+                type="checkbox"
+                name="consent_marketing"
+                className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
+              />
+              <span>Also send me occasional offers and tips (optional).</span>
+            </label>
             {error && <p className="text-sm text-rose-400">{error}</p>}
             <button
               type="submit"
@@ -232,7 +258,7 @@ function TrialPage() {
               {busy ? "Creating your demo…" : "Start my free 3-day trial"}
             </button>
             <p className="text-xs text-zinc-500">
-              By starting the trial you agree that we may contact you on WhatsApp about it. See our{" "}
+              We only use your details to run this trial. One free trial per business. See our{" "}
               <Link to="/privacy" className="underline">
                 privacy policy
               </Link>

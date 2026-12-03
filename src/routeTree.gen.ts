@@ -13,6 +13,7 @@ import { Route as TrialRouteImport } from './routes/trial'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as MyTrialRouteImport } from './routes/my-trial'
 import { Route as AiChatbotForRealEstateHyderabadRouteImport } from './routes/ai-chatbot-for-real-estate-hyderabad'
 import { Route as AiChatbotForClinicsHyderabadRouteImport } from './routes/ai-chatbot-for-clinics-hyderabad'
 import { Route as SplatRouteImport } from './routes/$'
@@ -47,6 +48,11 @@ const TermsRoute = TermsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MyTrialRoute = MyTrialRouteImport.update({
+  id: '/my-trial',
+  path: '/my-trial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AiChatbotForRealEstateHyderabadRoute =
@@ -133,6 +139,7 @@ export interface FileRoutesByFullPath {
   '/$': typeof SplatRoute
   '/ai-chatbot-for-clinics-hyderabad': typeof AiChatbotForClinicsHyderabadRoute
   '/ai-chatbot-for-real-estate-hyderabad': typeof AiChatbotForRealEstateHyderabadRoute
+  '/my-trial': typeof MyTrialRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/$': typeof SplatRoute
   '/ai-chatbot-for-clinics-hyderabad': typeof AiChatbotForClinicsHyderabadRoute
   '/ai-chatbot-for-real-estate-hyderabad': typeof AiChatbotForRealEstateHyderabadRoute
+  '/my-trial': typeof MyTrialRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/$': typeof SplatRoute
   '/ai-chatbot-for-clinics-hyderabad': typeof AiChatbotForClinicsHyderabadRoute
   '/ai-chatbot-for-real-estate-hyderabad': typeof AiChatbotForRealEstateHyderabadRoute
+  '/my-trial': typeof MyTrialRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/ai-chatbot-for-clinics-hyderabad'
     | '/ai-chatbot-for-real-estate-hyderabad'
+    | '/my-trial'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/ai-chatbot-for-clinics-hyderabad'
     | '/ai-chatbot-for-real-estate-hyderabad'
+    | '/my-trial'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -241,6 +252,7 @@ export interface FileRouteTypes {
     | '/$'
     | '/ai-chatbot-for-clinics-hyderabad'
     | '/ai-chatbot-for-real-estate-hyderabad'
+    | '/my-trial'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -263,6 +275,7 @@ export interface RootRouteChildren {
   SplatRoute: typeof SplatRoute
   AiChatbotForClinicsHyderabadRoute: typeof AiChatbotForClinicsHyderabadRoute
   AiChatbotForRealEstateHyderabadRoute: typeof AiChatbotForRealEstateHyderabadRoute
+  MyTrialRoute: typeof MyTrialRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
@@ -308,6 +321,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-trial': {
+      id: '/my-trial'
+      path: '/my-trial'
+      fullPath: '/my-trial'
+      preLoaderRoute: typeof MyTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ai-chatbot-for-real-estate-hyderabad': {
@@ -423,6 +443,7 @@ const rootRouteChildren: RootRouteChildren = {
   SplatRoute: SplatRoute,
   AiChatbotForClinicsHyderabadRoute: AiChatbotForClinicsHyderabadRoute,
   AiChatbotForRealEstateHyderabadRoute: AiChatbotForRealEstateHyderabadRoute,
+  MyTrialRoute: MyTrialRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
