@@ -71,7 +71,7 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
       {
         q: "How much does it cost?",
-        a: "Setup starts at ₹14,999 one-time (50% off for our first 10 clients), plus a small monthly support plan shared in your personalised quotation.",
+        a: "Setup starts at ₹14,999 one-time, plus a small monthly support plan shared in your personalised quotation.",
       },
     ],
   },
@@ -129,7 +129,7 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
       {
         q: "How much does it cost?",
-        a: "Growth setup is ₹34,999 one-time (50% off for our first 10 clients), plus a small monthly support plan shared in your personalised quotation.",
+        a: "Growth setup is ₹34,999 one-time, plus a small monthly support plan shared in your personalised quotation.",
       },
     ],
   },

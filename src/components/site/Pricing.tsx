@@ -166,7 +166,7 @@ export function Pricing() {
       <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 px-4 py-2 text-sm text-[#25D366]">
           <Gift className="size-4 shrink-0" />
-          Founding offer: 50% off setup for our first 10 clients
+          Tailored AI Solutions. Exclusive Business Benefits.
         </div>
       </div>
 
@@ -199,9 +199,6 @@ export function Pricing() {
                     <span className="block text-xs text-zinc-500">
                       Exact amount in your personalised quotation
                     </span>
-                  </p>
-                  <p className="mt-1 text-xs text-[#25D366]">
-                    Founding offer: {inr(p.setup! / 2)} setup
                   </p>
                 </>
               ) : (

@@ -894,21 +894,24 @@ export default function Landing() {
           </div>
         </Section>
 
-        {/* Founding clients (no invented testimonials) */}
+        {/* Tailored offer (no invented testimonials, no public discounts) */}
         <Section
-          eyebrow="06 — Founding clients"
-          title="Be one of our first 10 clients"
-          desc="We're a new Hyderabad studio. Instead of stock testimonials, here's our promise to early clients."
+          eyebrow="06 — Your plan"
+          title="Tailored AI Solutions. Exclusive Business Benefits."
+          desc="Experience our AI solutions and discover a personalized plan designed around your business requirements."
         >
           <div className="grid gap-4 md:grid-cols-3">
             {[
-              { t: "50% off setup", d: "Founding clients pay half the setup fee on any plan." },
+              {
+                t: "Start with a live demo",
+                d: "Talk to our AI right here on the website – no sign-up needed.",
+              },
               {
                 t: "Try before you pay",
                 d: "3-day free trial on our demo number, trained on your business.",
               },
               {
-                t: "30-day results guarantee",
+                t: "30-day refund promise",
                 d: "Faster replies to your customers, or your first month is refunded.",
               },
             ].map((x) => (

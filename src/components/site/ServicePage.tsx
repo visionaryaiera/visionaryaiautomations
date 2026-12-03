@@ -398,7 +398,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                 Simple, transparent pricing.
               </h2>
               <p className="mt-3 text-sm text-zinc-400">
-                Founding offer: 50% off setup for our first 10 clients. No lock-in.
+                Tailored AI Solutions. Exclusive Business Benefits. No lock-in.
               </p>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
