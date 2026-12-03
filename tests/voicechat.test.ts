@@ -419,4 +419,7 @@ test("audit 3 Dec: sales mode — yes means the active service's demo; timelines
   assert.match(v[6].reply.text, /confirmed by our team/);
   assert.ok(!/\d+\s*(days|weeks)/.test(v[6].reply.text), "no invented timeline");
   assert.equal(v[7].reply.intent, "human");
+  const d = talk("clinic", "vai", "en", ["whatsapp ai", "show me the demo", "yes"]);
+  assert.match(d[2].reply.text, /free 3-day trial/, "yes after a demo moves on to the trial");
+  assert.ok(!/As I said/.test(d[2].reply.text));
 });

@@ -552,7 +552,7 @@ export interface VaiCtx {
   answers: Record<string, string[]>; // requirement notes collected this session (never sent anywhere)
   greeted: boolean;
   unknowns: number;
-  offer: "link" | "demo" | "more" | null; // what our last message offered (for "yes" / "no")
+  offer: "link" | "demo" | "trial" | "more" | null; // what our last message offered (for "yes" / "no")
 }
 export const newVaiCtx = (): VaiCtx => ({
   service: null,
@@ -737,6 +737,10 @@ export function vaiAnswer(
       return out(t.noProblem, { intent: "thanks", quick: t.quick.slice(0, 3) });
     }
     if (offered === "link") return out(t.human, { intent: "human", link: WA_LINK });
+    // After a demo was shown, the next "yes" moves forward to the free trial (no repeated demo).
+    if (offered === "trial")
+      return out(t.trial, { link: url("/trial"), quick: [t.q.demo, t.q.human] });
+    ctx.offer = svc ? "trial" : null;
     if (offered === "demo")
       return svc
         ? out(t.demo(svc.name[lang]), { link: url(svc.demo), quick: [t.q.price, t.q.trial] })
@@ -798,6 +802,7 @@ export function vaiAnswer(
   // 4. Demo / trial actions — immediate.
   if (general.has("demo")) {
     ctx.awaitQ = null;
+    if (svc) ctx.offer = "trial";
     return svc
       ? out(t.demo(svc.name[lang]), { link: url(svc.demo), quick: [t.q.price, t.q.trial] })
       : out(t.demoAll, { link: url("/demo"), quick: t.quick.slice(0, 3) });
