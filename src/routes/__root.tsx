@@ -80,17 +80,43 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad" },
-      { name: "description", content: "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites." },
+      {
+        name: "description",
+        content:
+          "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites.",
+      },
       { name: "author", content: "Visionary AI Automations" },
-      { property: "og:title", content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad" },
-      { property: "og:description", content: "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites." },
+      {
+        property: "og:title",
+        content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad",
+      },
+      {
+        property: "og:description",
+        content:
+          "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Visionary AI Automations" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad" },
-      { name: "twitter:description", content: "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites." },
-      { property: "og:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp" },
-      { name: "twitter:image", content: "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp" },
+      {
+        name: "twitter:title",
+        content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp",
+      },
     ],
     links: [
       {
@@ -102,7 +128,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -121,9 +150,19 @@ function RootShell({ children }: { children: ReactNode }) {
         {children}
         <Scripts />
         {/* Vision AI chat widget (served by api.visionaryaiautomations.com) */}
-        <script src="https://api.visionaryaiautomations.com/widget.js" data-bottom="160" data-right="20" defer />
+        <script
+          src="https://api.visionaryaiautomations.com/widget.js"
+          data-bottom="160"
+          data-right="20"
+          defer
+        />
         {/* First-party, consent-based analytics (Visionary event hub) */}
-        <script src="https://api.visionaryaiautomations.com/track.js" data-tenant="visionary" data-privacy="/privacy" defer />
+        <script
+          src="https://api.visionaryaiautomations.com/track.js"
+          data-tenant="visionary"
+          data-privacy="/privacy"
+          defer
+        />
       </body>
     </html>
   );

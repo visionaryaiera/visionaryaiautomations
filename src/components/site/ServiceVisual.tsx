@@ -17,18 +17,39 @@ export function ServiceVisual({ slug }: { slug?: string }) {
     <div className="w-full shrink-0 md:w-72">
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/30">
         {video ? (
-          <video src={video} poster={shots[0]?.src} autoPlay muted loop playsInline preload="none" width={288} height={512}
-            className="mx-auto aspect-[9/16] max-h-80 w-auto object-cover" aria-label="WhatsApp AI assistant demo" />
+          <video
+            src={video}
+            poster={shots[0]?.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="none"
+            width={288}
+            height={512}
+            className="mx-auto aspect-[9/16] max-h-80 w-auto object-cover"
+            aria-label="WhatsApp AI assistant demo"
+          />
         ) : (
           <div className="relative aspect-[16/10]">
             {shots.map((s, k) => (
-              <img key={s.src} src={s.src} alt={s.title} width={1200} height={750} loading="lazy" decoding="async"
-                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`} />
+              <img
+                key={s.src}
+                src={s.src}
+                alt={s.title}
+                width={1200}
+                height={750}
+                loading="lazy"
+                decoding="async"
+                className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${k === i ? "opacity-100" : "opacity-0"}`}
+              />
             ))}
           </div>
         )}
         {!video && shots[i] ? (
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-white">{shots[i].title}</div>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-white">
+            {shots[i].title}
+          </div>
         ) : null}
       </div>
       {extra.before?.[0] && extra.after?.[0] ? (

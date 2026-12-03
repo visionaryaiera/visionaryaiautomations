@@ -20,8 +20,7 @@ export const Route = createFileRoute("/settings/forms")({
       { title: "Google Form Settings — Visionary AI Automations" },
       {
         name: "description",
-        content:
-          "Manage the Google Form URL for each service without changing code.",
+        content: "Manage the Google Form URL for each service without changing code.",
       },
       { name: "robots", content: "noindex, nofollow" },
     ],
@@ -38,9 +37,10 @@ function FormsSettings() {
   useEffect(() => {
     const overrides = getFormOverrides();
     setValues(
-      Object.fromEntries(
-        SERVICE_KEYS.map((k) => [k, overrides[k] ?? ""]),
-      ) as Record<ServiceKey, string>,
+      Object.fromEntries(SERVICE_KEYS.map((k) => [k, overrides[k] ?? ""])) as Record<
+        ServiceKey,
+        string
+      >,
     );
     setReady(true);
   }, []);
@@ -57,9 +57,7 @@ function FormsSettings() {
 
   const clear = () => {
     clearFormOverrides();
-    setValues(
-      Object.fromEntries(SERVICE_KEYS.map((k) => [k, ""])) as Record<ServiceKey, string>,
-    );
+    setValues(Object.fromEntries(SERVICE_KEYS.map((k) => [k, ""])) as Record<ServiceKey, string>);
     toast.message("Overrides cleared — using code defaults");
   };
 
@@ -70,14 +68,11 @@ function FormsSettings() {
         <Link to="/" className="text-xs uppercase tracking-widest text-accent-cyan">
           ← Back home
         </Link>
-        <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight">
-          Google Form URLs
-        </h1>
+        <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight">Google Form URLs</h1>
         <p className="mt-3 text-sm text-zinc-400">
-          Paste each service's Google Form share link. Every "Submit
-          Requirements" CTA across the site will open the matching form.
-          Saved locally in your browser — clear to fall back to the code
-          defaults.
+          Paste each service's Google Form share link. Every "Submit Requirements" CTA across the
+          site will open the matching form. Saved locally in your browser — clear to fall back to
+          the code defaults.
         </p>
 
         <div className="mt-10 space-y-6">
@@ -107,9 +102,7 @@ function FormsSettings() {
                   autoComplete="off"
                   placeholder="https://docs.google.com/forms/d/e/…/viewform"
                   value={value}
-                  onChange={(e) =>
-                    setValues((v) => ({ ...v, [key]: e.target.value }))
-                  }
+                  onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))}
                   disabled={!ready}
                   className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none placeholder:text-zinc-600 focus:border-accent-cyan/60 focus:bg-white/10"
                 />
@@ -146,8 +139,8 @@ function FormsSettings() {
           </div>
 
           <p className="pt-4 text-xs text-zinc-500">
-            Tip: in each Google Form, add a hidden "Service" pre-fill so
-            submissions arrive tagged. Analytics settings live at{" "}
+            Tip: in each Google Form, add a hidden "Service" pre-fill so submissions arrive tagged.
+            Analytics settings live at{" "}
             <Link to="/settings/analytics" className="text-accent-cyan hover:underline">
               /settings/analytics
             </Link>

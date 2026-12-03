@@ -2,11 +2,7 @@ import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { CheckCircle2, ArrowRight, MessageCircle } from "lucide-react";
 import { z } from "zod";
-import {
-  WHATSAPP_BASE,
-  trackWhatsAppClick,
-  type ServiceKey,
-} from "@/lib/whatsapp";
+import { WHATSAPP_BASE, trackWhatsAppClick, type ServiceKey } from "@/lib/whatsapp";
 import { getServiceByKey, SERVICES } from "@/lib/services";
 
 const searchSchema = z.object({
@@ -20,7 +16,10 @@ export const Route = createFileRoute("/thank-you")({
   head: () => ({
     meta: [
       { title: "Thank you — Visionary AI Automations" },
-      { name: "description", content: "Your request has been received. We'll reply on WhatsApp within minutes." },
+      {
+        name: "description",
+        content: "Your request has been received. We'll reply on WhatsApp within minutes.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
@@ -66,10 +65,14 @@ Please confirm receipt and next steps.`;
         service: service ?? "general",
         ref: referenceId,
       });
-    } catch { /* no-op */ }
+    } catch {
+      /* no-op */
+    }
     try {
       window.fbq?.("track", "Lead", { service: service ?? "general", ref: referenceId });
-    } catch { /* no-op */ }
+    } catch {
+      /* no-op */
+    }
   }, [service, referenceId]);
 
   useEffect(() => {
@@ -89,12 +92,8 @@ Please confirm receipt and next steps.`;
           <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-[#25D366]/15 ring-1 ring-[#25D366]/40">
             <CheckCircle2 className="size-8 text-[#25D366]" />
           </div>
-          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white">
-            Thank you.
-          </h1>
-          <p className="mt-2 text-sm text-zinc-400">
-            Your request has been received.
-          </p>
+          <h1 className="mt-6 text-3xl font-semibold tracking-tight text-white">Thank you.</h1>
+          <p className="mt-2 text-sm text-zinc-400">Your request has been received.</p>
 
           <div className="mt-8 space-y-2 rounded-2xl border border-white/5 bg-white/5 p-5 text-left text-sm">
             <Row label="Service" value={serviceName} />
@@ -102,15 +101,15 @@ Please confirm receipt and next steps.`;
             <Row label="Reference ID" value={referenceId} mono />
           </div>
 
-          <p className="mt-6 text-xs text-zinc-500">
-            Redirecting you to WhatsApp in {countdown}s…
-          </p>
+          <p className="mt-6 text-xs text-zinc-500">Redirecting you to WhatsApp in {countdown}s…</p>
 
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("thank-you-manual", (service as ServiceKey) ?? "general")}
+            onClick={() =>
+              trackWhatsAppClick("thank-you-manual", (service as ServiceKey) ?? "general")
+            }
             className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]"
           >
             <MessageCircle className="size-4" />
@@ -118,17 +117,15 @@ Please confirm receipt and next steps.`;
             <ArrowRight className="size-4" />
           </a>
 
-          <Link
-            to="/"
-            className="mt-3 inline-block text-xs text-zinc-500 hover:text-zinc-300"
-          >
+          <Link to="/" className="mt-3 inline-block text-xs text-zinc-500 hover:text-zinc-300">
             Back to home
           </Link>
         </div>
 
         {SERVICES.length > 0 ? (
           <div className="mt-8 text-center text-xs text-zinc-600">
-            Reference ID <span className="font-mono text-zinc-400">{referenceId}</span> — please keep this for your records.
+            Reference ID <span className="font-mono text-zinc-400">{referenceId}</span> — please
+            keep this for your records.
           </div>
         ) : null}
       </div>

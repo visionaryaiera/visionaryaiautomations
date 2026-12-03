@@ -19,10 +19,14 @@ export const Route = createFileRoute("/trial")({
         content:
           "Try a WhatsApp AI assistant trained on your own business for 3 days, free. Replies in Telugu, English & Hindi, books appointments, 24/7.",
       },
-      { property: "og:title", content: "Start your 3-day free AI trial — Visionary AI Automations" },
+      {
+        property: "og:title",
+        content: "Start your 3-day free AI trial — Visionary AI Automations",
+      },
       {
         property: "og:description",
-        content: "A WhatsApp AI assistant trained on your own business, free for 3 days. No card needed.",
+        content:
+          "A WhatsApp AI assistant trained on your own business, free for 3 days. No card needed.",
       },
       { property: "og:url", content: "https://www.visionaryaiautomations.com/trial" },
       { property: "og:type", content: "website" },
@@ -186,8 +190,8 @@ function TrialPage() {
               . Send EXIT in the chat to leave the demo.
             </p>
             <p className="mt-2 text-xs text-zinc-400">
-              Send the code from the WhatsApp number you entered and we'll reply
-              with a link to your private trial dashboard.
+              Send the code from the WhatsApp number you entered and we'll reply with a link to your
+              private trial dashboard.
             </p>
           </div>
         ) : (

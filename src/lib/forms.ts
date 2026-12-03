@@ -12,12 +12,10 @@ export const GOOGLE_FORMS: Record<ServiceKey, string> = {
     "https://docs.google.com/forms/d/e/1FAIpQLSc_WHATSAPP_CHATBOT_PLACEHOLDER/viewform?usp=sf_link",
   "voice-agent":
     "https://docs.google.com/forms/d/e/1FAIpQLSc_VOICE_AGENT_PLACEHOLDER/viewform?usp=sf_link",
-  website:
-    "https://docs.google.com/forms/d/e/1FAIpQLSc_WEBSITE_PLACEHOLDER/viewform?usp=sf_link",
+  website: "https://docs.google.com/forms/d/e/1FAIpQLSc_WEBSITE_PLACEHOLDER/viewform?usp=sf_link",
   "video-ads":
     "https://docs.google.com/forms/d/e/1FAIpQLSc_VIDEO_ADS_PLACEHOLDER/viewform?usp=sf_link",
-  general:
-    "https://docs.google.com/forms/d/e/1FAIpQLSc_GENERAL_PLACEHOLDER/viewform?usp=sf_link",
+  general: "https://docs.google.com/forms/d/e/1FAIpQLSc_GENERAL_PLACEHOLDER/viewform?usp=sf_link",
 };
 
 const STORAGE_KEY = "vai:google_forms";
@@ -86,12 +84,7 @@ export function isValidFormUrl(url: string): boolean {
 
 export function getFormUrl(key: ServiceKey = "general"): string {
   const overrides = readOverrides();
-  return (
-    overrides[key] ||
-    overrides.general ||
-    GOOGLE_FORMS[key] ||
-    GOOGLE_FORMS.general
-  );
+  return overrides[key] || overrides.general || GOOGLE_FORMS[key] || GOOGLE_FORMS.general;
 }
 
 export function trackFormClick(source: string, service: ServiceKey = "general") {

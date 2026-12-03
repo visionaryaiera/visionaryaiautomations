@@ -163,7 +163,7 @@ function AdminVisual() {
               <span className="text-neutral-100">{t}</span>
               <span className="text-[10px] font-semibold text-emerald-400">Done</span>
             </motion.div>
-          )
+          ),
         )}
       </div>
     </div>
@@ -189,7 +189,10 @@ function WebsiteVisual() {
           </div>
           <div className="col-span-3 grid grid-cols-3 gap-2">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="aspect-[4/3] rounded-lg border border-white/10 bg-white/[0.03]" />
+              <div
+                key={i}
+                className="aspect-[4/3] rounded-lg border border-white/10 bg-white/[0.03]"
+              />
             ))}
           </div>
         </div>
@@ -207,15 +210,28 @@ function LandingVisual() {
         <div className="h-3 w-40 rounded bg-white/30" />
         <div className="h-2 w-32 rounded bg-white/10" />
         <motion.div
-          animate={{ boxShadow: ["0 0 0px rgba(59,130,246,0)", "0 0 40px rgba(59,130,246,0.6)", "0 0 0px rgba(59,130,246,0)"] }}
+          animate={{
+            boxShadow: [
+              "0 0 0px rgba(59,130,246,0)",
+              "0 0 40px rgba(59,130,246,0.6)",
+              "0 0 0px rgba(59,130,246,0)",
+            ],
+          }}
           transition={{ duration: 2.4, repeat: Infinity }}
           className="mt-2 rounded-full bg-gradient-to-r from-accent-blue to-accent-purple px-5 py-2 text-[11px] font-semibold text-white"
         >
           Get Started →
         </motion.div>
         <div className="mt-4 grid w-full grid-cols-3 gap-2">
-          {[["24/7", "AI chat"], ["SEO", "ready"], ["Mobile", "first"]].map(([v, l]) => (
-            <div key={v} className="rounded-lg border border-white/10 bg-white/[0.02] p-2 text-[10px]">
+          {[
+            ["24/7", "AI chat"],
+            ["SEO", "ready"],
+            ["Mobile", "first"],
+          ].map(([v, l]) => (
+            <div
+              key={v}
+              className="rounded-lg border border-white/10 bg-white/[0.02] p-2 text-[10px]"
+            >
               <div className="text-accent-cyan">{v}</div>
               <div className="text-zinc-500">{l}</div>
             </div>
@@ -363,16 +379,16 @@ export function AIShowcase() {
               exit={{ opacity: 0, y: -12 }}
               transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <div className={`inline-flex items-center gap-2 rounded-full border border-accent-${slide.accent}/30 bg-accent-${slide.accent}/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-${slide.accent}`}>
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border border-accent-${slide.accent}/30 bg-accent-${slide.accent}/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-${slide.accent}`}
+              >
                 <slide.icon className="size-3" />
                 {slide.eyebrow}
               </div>
               <h3 className="mt-5 text-balance text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-100">
                 {slide.title}
               </h3>
-              <p className="mt-4 max-w-[46ch] text-sm sm:text-base text-zinc-400">
-                {slide.desc}
-              </p>
+              <p className="mt-4 max-w-[46ch] text-sm sm:text-base text-zinc-400">{slide.desc}</p>
 
               <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <WhatsAppButton

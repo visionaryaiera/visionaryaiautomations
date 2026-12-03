@@ -2,20 +2,17 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
-import {
-  getGa4Id,
-  getMetaPixelId,
-  setGa4Id,
-  setMetaPixelId,
-  loadAnalytics,
-} from "@/lib/analytics";
+import { getGa4Id, getMetaPixelId, setGa4Id, setMetaPixelId, loadAnalytics } from "@/lib/analytics";
 import { trackWhatsAppClick } from "@/lib/whatsapp";
 
 export const Route = createFileRoute("/settings/analytics")({
   head: () => ({
     meta: [
       { title: "Analytics Settings — Visionary AI Automations" },
-      { name: "description", content: "Configure GA4 and Meta Pixel IDs for WhatsApp click tracking." },
+      {
+        name: "description",
+        content: "Configure GA4 and Meta Pixel IDs for WhatsApp click tracking.",
+      },
       { name: "robots", content: "noindex, nofollow" },
     ],
   }),
@@ -45,7 +42,8 @@ function AnalyticsSettings() {
   const testEvent = () => {
     trackWhatsAppClick("settings-test", "general");
     toast.success("Test event fired", {
-      description: "Check GA4 DebugView and Meta Events Manager for whatsapp_click / WhatsAppClick.",
+      description:
+        "Check GA4 DebugView and Meta Events Manager for whatsapp_click / WhatsAppClick.",
     });
   };
 
@@ -71,11 +69,10 @@ function AnalyticsSettings() {
           Analytics settings
         </h1>
         <p className="mt-3 text-sm text-zinc-400">
-          Enter your GA4 Measurement ID and Meta Pixel ID. WhatsApp click events
-          (<code className="text-accent-cyan">whatsapp_click</code> in GA4,{" "}
-          <code className="text-accent-cyan">WhatsAppClick</code> in Meta) will
-          fire with <code>source</code> and <code>service</code> properties.
-          Saved locally in your browser.
+          Enter your GA4 Measurement ID and Meta Pixel ID. WhatsApp click events (
+          <code className="text-accent-cyan">whatsapp_click</code> in GA4,{" "}
+          <code className="text-accent-cyan">WhatsAppClick</code> in Meta) will fire with{" "}
+          <code>source</code> and <code>service</code> properties. Saved locally in your browser.
         </p>
 
         <div className="mt-10 space-y-6">
@@ -94,9 +91,7 @@ function AnalyticsSettings() {
               className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none placeholder:text-zinc-600 focus:border-accent-cyan/60 focus:bg-white/10"
             />
             {!ga4Valid && (
-              <p className="mt-1.5 text-xs text-red-400">
-                Expected format: G-XXXXXXXXXX
-              </p>
+              <p className="mt-1.5 text-xs text-red-400">Expected format: G-XXXXXXXXXX</p>
             )}
             <p className="mt-1.5 text-xs text-zinc-500">
               Google Analytics → Admin → Data streams → Web → Measurement ID.

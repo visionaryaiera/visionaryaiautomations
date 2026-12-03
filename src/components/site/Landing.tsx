@@ -49,7 +49,12 @@ import {
 import { Toaster, toast } from "sonner";
 import heroDashboard from "@/assets/hero-dashboard.jpg";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { WHATSAPP_DISPLAY, buildWhatsAppUrl, trackWhatsAppClick, type ServiceKey } from "@/lib/whatsapp";
+import {
+  WHATSAPP_DISPLAY,
+  buildWhatsAppUrl,
+  trackWhatsAppClick,
+  type ServiceKey,
+} from "@/lib/whatsapp";
 import { getFormUrl, trackFormClick } from "@/lib/forms";
 import { AIShowcase } from "./AIShowcase";
 import { Pricing } from "./Pricing";
@@ -98,7 +103,15 @@ const services = [
     border: "hover:border-accent-purple/40",
     title: "AI Voice Agents",
     desc: "Human-like receptionists and outbound sales callers that never miss a lead — inbound, outbound, follow-ups.",
-    tags: ["Receptionist", "Sales Calling", "Support", "Reminders", "Follow-ups", "Inbound", "Outbound"],
+    tags: [
+      "Receptionist",
+      "Sales Calling",
+      "Support",
+      "Reminders",
+      "Follow-ups",
+      "Inbound",
+      "Outbound",
+    ],
   },
   {
     icon: Globe,
@@ -126,7 +139,11 @@ const whyUs = [
   { icon: Zap, title: "Fast Delivery", desc: "Ship in weeks, not quarters." },
   { icon: Sparkles, title: "Premium Design", desc: "Award-worthy craft on every pixel." },
   { icon: Target, title: "Business Focused", desc: "Every build tied to a revenue KPI." },
-  { icon: Lock, title: "Secure by design", desc: "Official WhatsApp API, encrypted data, delete-on-request." },
+  {
+    icon: Lock,
+    title: "Secure by design",
+    desc: "Official WhatsApp API, encrypted data, delete-on-request.",
+  },
   { icon: Scaling, title: "Scalable Solutions", desc: "Built to grow with your business." },
   { icon: Headset, title: "Dedicated Support", desc: "A team on call, not a ticket queue." },
   { icon: ShieldCheck, title: "Latest AI Tech", desc: "GPT-5, Claude, Gemini — always current." },
@@ -144,22 +161,88 @@ const process = [
 ];
 
 const industries = [
-  { icon: Stethoscope, label: "Dental Clinics & Hospitals", problem: "Missed calls and no-shows drain revenue.", solution: "AI receptionist books, reminds, and follows up 24/7.", benefit: "Full appointment book, zero missed calls." },
-  { icon: Building2, label: "Real Estate", problem: "Slow lead response kills conversion.", solution: "WhatsApp AI qualifies buyers in seconds.", benefit: "More site visits, faster closings." },
-  { icon: GraduationCap, label: "Education", problem: "Admissions teams overwhelmed by enquiries.", solution: "Automated funnels handle enquiry → counseling → enrollment.", benefit: "Higher enrollment, lower cost per lead." },
-  { icon: UtensilsCrossed, label: "Restaurants", problem: "Manual bookings and repeat-order chaos.", solution: "WhatsApp bot for reservations, menus, and reorders.", benefit: "More covers, loyal regulars." },
-  { icon: ShoppingBag, label: "Retail Stores", problem: "Walk-ins fluctuate, WhatsApp catalogs go stale.", solution: "AI catalog + reorder assistant on WhatsApp.", benefit: "Higher AOV, sticky customers." },
-  { icon: Briefcase, label: "Service Businesses", problem: "Leads leak between calls, chats, and CRM.", solution: "Unified AI flow captures every enquiry end-to-end.", benefit: "Predictable pipeline, no lost leads." },
-  { icon: ShoppingCart, label: "Local Businesses & SMEs", problem: "Too small to hire a full sales & support team.", solution: "AI runs first-line sales, support, and follow-ups.", benefit: "Enterprise capability at SME cost." },
+  {
+    icon: Stethoscope,
+    label: "Dental Clinics & Hospitals",
+    problem: "Missed calls and no-shows drain revenue.",
+    solution: "AI receptionist books, reminds, and follows up 24/7.",
+    benefit: "Full appointment book, zero missed calls.",
+  },
+  {
+    icon: Building2,
+    label: "Real Estate",
+    problem: "Slow lead response kills conversion.",
+    solution: "WhatsApp AI qualifies buyers in seconds.",
+    benefit: "More site visits, faster closings.",
+  },
+  {
+    icon: GraduationCap,
+    label: "Education",
+    problem: "Admissions teams overwhelmed by enquiries.",
+    solution: "Automated funnels handle enquiry → counseling → enrollment.",
+    benefit: "Higher enrollment, lower cost per lead.",
+  },
+  {
+    icon: UtensilsCrossed,
+    label: "Restaurants",
+    problem: "Manual bookings and repeat-order chaos.",
+    solution: "WhatsApp bot for reservations, menus, and reorders.",
+    benefit: "More covers, loyal regulars.",
+  },
+  {
+    icon: ShoppingBag,
+    label: "Retail Stores",
+    problem: "Walk-ins fluctuate, WhatsApp catalogs go stale.",
+    solution: "AI catalog + reorder assistant on WhatsApp.",
+    benefit: "Higher AOV, sticky customers.",
+  },
+  {
+    icon: Briefcase,
+    label: "Service Businesses",
+    problem: "Leads leak between calls, chats, and CRM.",
+    solution: "Unified AI flow captures every enquiry end-to-end.",
+    benefit: "Predictable pipeline, no lost leads.",
+  },
+  {
+    icon: ShoppingCart,
+    label: "Local Businesses & SMEs",
+    problem: "Too small to hire a full sales & support team.",
+    solution: "AI runs first-line sales, support, and follow-ups.",
+    benefit: "Enterprise capability at SME cost.",
+  },
 ];
 
 const portfolio = [
-  { tag: "Clinic", title: "AI front desk on WhatsApp", metric: "Answers fees & timings, books appointments, sends reminders" },
-  { tag: "Real estate", title: "Lead qualifier for Meta ads", metric: "Asks budget, BHK & timeline; books site visits; routes hot buyers" },
-  { tag: "Coaching", title: "Admissions assistant", metric: "Course & fee answers, demo-class booking, parent follow-ups" },
-  { tag: "Voice agent", title: "Instant lead call-back", metric: "Calls new leads in under 2 minutes in Telugu or English" },
-  { tag: "Website", title: "Mobile-first site with AI chat", metric: "Local SEO, WhatsApp button, enquiries straight to CRM" },
-  { tag: "Video ads", title: "Telugu AI video ads", metric: "Reels & Shorts variants for A/B testing, delivered in 5 days" },
+  {
+    tag: "Clinic",
+    title: "AI front desk on WhatsApp",
+    metric: "Answers fees & timings, books appointments, sends reminders",
+  },
+  {
+    tag: "Real estate",
+    title: "Lead qualifier for Meta ads",
+    metric: "Asks budget, BHK & timeline; books site visits; routes hot buyers",
+  },
+  {
+    tag: "Coaching",
+    title: "Admissions assistant",
+    metric: "Course & fee answers, demo-class booking, parent follow-ups",
+  },
+  {
+    tag: "Voice agent",
+    title: "Instant lead call-back",
+    metric: "Calls new leads in under 2 minutes in Telugu or English",
+  },
+  {
+    tag: "Website",
+    title: "Mobile-first site with AI chat",
+    metric: "Local SEO, WhatsApp button, enquiries straight to CRM",
+  },
+  {
+    tag: "Video ads",
+    title: "Telugu AI video ads",
+    metric: "Reels & Shorts variants for A/B testing, delivered in 5 days",
+  },
 ];
 
 const techStack = [
@@ -216,7 +299,12 @@ export default function Landing() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [exitOpen, setExitOpen] = useState(false);
   const [exitShown, setExitShown] = useState(false);
-  const [lead, setLead] = useState({ name: "", business: "", phone: "", service: "general" as ServiceKey });
+  const [lead, setLead] = useState({
+    name: "",
+    business: "",
+    phone: "",
+    service: "general" as ServiceKey,
+  });
 
   useEffect(() => {
     const onScroll = () => {
@@ -285,7 +373,11 @@ export default function Landing() {
       <nav className="fixed top-2 z-50 w-full px-3 sm:px-4 pt-2">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-canvas/70 px-3 sm:px-4 backdrop-blur-xl ring-1 ring-black/5">
           <a href="#top" className="flex items-center gap-2 min-w-0">
-            <img src="/logo.png" alt="Visionary AI Automations" className="size-7 shrink-0 rounded-md object-cover ring-1 ring-white/10" />
+            <img
+              src="/logo.png"
+              alt="Visionary AI Automations"
+              className="size-7 shrink-0 rounded-md object-cover ring-1 ring-white/10"
+            />
             <span className="text-sm font-semibold tracking-tight truncate">Visionary AI</span>
           </a>
           <div className="hidden md:flex items-center gap-6">
@@ -387,7 +479,8 @@ export default function Landing() {
               className="mx-auto mt-6 max-w-[52ch] text-pretty text-center text-base sm:text-lg text-zinc-400"
             >
               Your AI assistant replies to every WhatsApp, Instagram and website enquiry in seconds,
-              books appointments and follows up — day and night. Try it free for 3 days, trained on your business.
+              books appointments and follows up — day and night. Try it free for 3 days, trained on
+              your business.
             </motion.p>
 
             <motion.div
@@ -500,10 +593,7 @@ export default function Landing() {
           <div className="relative overflow-hidden">
             <div className="flex w-max animate-marquee gap-14 whitespace-nowrap px-6 opacity-60">
               {[...techStack, ...techStack].map((t, i) => (
-                <span
-                  key={i}
-                  className="text-lg font-semibold tracking-tight text-zinc-400"
-                >
+                <span key={i} className="text-lg font-semibold tracking-tight text-zinc-400">
                   {t}
                 </span>
               ))}
@@ -522,23 +612,23 @@ export default function Landing() {
               { v: "3", l: "Languages: Telugu · English · Hindi" },
               { v: "3 days", l: "Free trial, no card" },
             ].map((s) => (
-              <div
-                key={s.l}
-                className="rounded-2xl border border-white/5 bg-surface p-6"
-              >
+              <div key={s.l} className="rounded-2xl border border-white/5 bg-surface p-6">
                 <div className="text-3xl font-semibold tracking-tight bg-gradient-to-r from-white to-zinc-400 bg-clip-text text-transparent">
                   {s.v}
                 </div>
-                <div className="mt-2 text-xs uppercase tracking-widest text-zinc-500">
-                  {s.l}
-                </div>
+                <div className="mt-2 text-xs uppercase tracking-widest text-zinc-500">{s.l}</div>
               </div>
             ))}
           </div>
         </section>
 
         {/* Services */}
-        <Section id="services" eyebrow="01 — Capabilities" title="Core Intelligence" desc="Specialized AI solutions built to integrate seamlessly into your existing workflows.">
+        <Section
+          id="services"
+          eyebrow="01 — Capabilities"
+          title="Core Intelligence"
+          desc="Specialized AI solutions built to integrate seamlessly into your existing workflows."
+        >
           {/* Expanded capabilities strip */}
           <div className="mb-8 rounded-3xl border border-white/5 bg-surface/60 p-5 sm:p-6">
             <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
@@ -615,10 +705,18 @@ export default function Landing() {
                 <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-accent-blue/10 blur-3xl transition-all duration-700 opacity-0 group-hover:opacity-100 group-hover:scale-125" />
                 <div className="pointer-events-none absolute -left-20 -bottom-20 size-64 rounded-full bg-accent-purple/10 blur-3xl transition-all duration-700 opacity-0 group-hover:opacity-100" />
                 {/* Animated border sheen */}
-                <div className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" style={{ background: "linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%)" }} />
+                <div
+                  className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  style={{
+                    background:
+                      "linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%)",
+                  }}
+                />
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div className="flex-1">
-                    <div className={`flex size-12 items-center justify-center rounded-xl ${s.bg} ${s.color} transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}>
+                    <div
+                      className={`flex size-12 items-center justify-center rounded-xl ${s.bg} ${s.color} transition-transform duration-500 group-hover:scale-110 group-hover:rotate-3`}
+                    >
                       <s.icon className="size-5" />
                     </div>
                     <h3 className="mt-6 text-xl font-semibold tracking-tight text-neutral-100 transition-colors group-hover:text-white">
@@ -681,7 +779,12 @@ export default function Landing() {
         </Section>
 
         {/* Why Choose Us */}
-        <Section id="about" eyebrow="02 — Why Visionary" title="Built for enterprise. Priced for growth." desc="Seven reasons ambitious teams choose us over agencies twice our size.">
+        <Section
+          id="about"
+          eyebrow="02 — Why Visionary"
+          title="Built for enterprise. Priced for growth."
+          desc="Seven reasons ambitious teams choose us over agencies twice our size."
+        >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {whyUs.map((w) => (
               <div
@@ -691,9 +794,7 @@ export default function Landing() {
                 <div className="flex size-10 items-center justify-center rounded-lg bg-white/5 text-accent-cyan">
                   <w.icon className="size-4" />
                 </div>
-                <h3 className="mt-5 text-base font-semibold text-neutral-100">
-                  {w.title}
-                </h3>
+                <h3 className="mt-5 text-base font-semibold text-neutral-100">{w.title}</h3>
                 <p className="mt-2 text-sm text-zinc-400">{w.desc}</p>
               </div>
             ))}
@@ -701,27 +802,32 @@ export default function Landing() {
         </Section>
 
         {/* Process */}
-        <Section id="process" eyebrow="03 — Method" title="How we work" desc="A calm, seven-step operating rhythm that stays predictable from kickoff to launch.">
+        <Section
+          id="process"
+          eyebrow="03 — Method"
+          title="How we work"
+          desc="A calm, seven-step operating rhythm that stays predictable from kickoff to launch."
+        >
           <ol className="relative grid gap-4 grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
             <div className="pointer-events-none absolute left-6 top-6 hidden h-px w-[calc(100%-3rem)] bg-gradient-to-r from-accent-blue/40 via-accent-purple/40 to-accent-cyan/40 lg:block" />
             {process.map((step, i) => (
-              <li
-                key={step}
-                className="relative rounded-2xl border border-white/5 bg-surface p-5"
-              >
+              <li key={step} className="relative rounded-2xl border border-white/5 bg-surface p-5">
                 <div className="flex size-8 items-center justify-center rounded-full border border-white/10 bg-canvas text-xs font-semibold text-accent-cyan">
                   {i + 1}
                 </div>
-                <p className="mt-4 text-sm font-medium text-neutral-100">
-                  {step}
-                </p>
+                <p className="mt-4 text-sm font-medium text-neutral-100">{step}</p>
               </li>
             ))}
           </ol>
         </Section>
 
         {/* Industries */}
-        <Section id="industries" eyebrow="04 — Verticals" title="Industries we serve" desc="Deep operating context across sectors — from clinics to congregations.">
+        <Section
+          id="industries"
+          eyebrow="04 — Verticals"
+          title="Industries we serve"
+          desc="Deep operating context across sectors — from clinics to congregations."
+        >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((it) => (
               <div
@@ -734,15 +840,21 @@ export default function Landing() {
                 <h3 className="mt-5 text-base font-semibold text-neutral-100">{it.label}</h3>
                 <dl className="mt-4 space-y-3 text-xs">
                   <div>
-                    <dt className="font-medium uppercase tracking-widest text-red-400/80">Problem</dt>
+                    <dt className="font-medium uppercase tracking-widest text-red-400/80">
+                      Problem
+                    </dt>
                     <dd className="mt-1 text-zinc-400">{it.problem}</dd>
                   </div>
                   <div>
-                    <dt className="font-medium uppercase tracking-widest text-accent-cyan">Solution</dt>
+                    <dt className="font-medium uppercase tracking-widest text-accent-cyan">
+                      Solution
+                    </dt>
                     <dd className="mt-1 text-zinc-400">{it.solution}</dd>
                   </div>
                   <div>
-                    <dt className="font-medium uppercase tracking-widest text-emerald-400">Benefit</dt>
+                    <dt className="font-medium uppercase tracking-widest text-emerald-400">
+                      Benefit
+                    </dt>
                     <dd className="mt-1 text-zinc-300">{it.benefit}</dd>
                   </div>
                 </dl>
@@ -752,7 +864,12 @@ export default function Landing() {
         </Section>
 
         {/* Portfolio */}
-        <Section id="portfolio" eyebrow="05 — Use cases" title="What we build" desc="Example setups for common businesses. Try any of them free for 3 days with your own details.">
+        <Section
+          id="portfolio"
+          eyebrow="05 — Use cases"
+          title="What we build"
+          desc="Example setups for common businesses. Try any of them free for 3 days with your own details."
+        >
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {portfolio.map((p) => (
               <div
@@ -769,9 +886,7 @@ export default function Landing() {
                   <span className="text-[10px] font-medium uppercase tracking-widest text-accent-cyan">
                     {p.tag}
                   </span>
-                  <h3 className="mt-2 text-base font-semibold text-neutral-100">
-                    {p.title}
-                  </h3>
+                  <h3 className="mt-2 text-base font-semibold text-neutral-100">{p.title}</h3>
                   <p className="mt-1 text-xs text-zinc-500">{p.metric}</p>
                 </div>
               </div>
@@ -780,12 +895,22 @@ export default function Landing() {
         </Section>
 
         {/* Founding clients (no invented testimonials) */}
-        <Section eyebrow="06 — Founding clients" title="Be one of our first 10 clients" desc="We're a new Hyderabad studio. Instead of stock testimonials, here's our promise to early clients.">
+        <Section
+          eyebrow="06 — Founding clients"
+          title="Be one of our first 10 clients"
+          desc="We're a new Hyderabad studio. Instead of stock testimonials, here's our promise to early clients."
+        >
           <div className="grid gap-4 md:grid-cols-3">
             {[
               { t: "50% off setup", d: "Founding clients pay half the setup fee on any plan." },
-              { t: "Try before you pay", d: "3-day free trial on our demo number, trained on your business." },
-              { t: "30-day results guarantee", d: "Faster replies to your customers, or your first month is refunded." },
+              {
+                t: "Try before you pay",
+                d: "3-day free trial on our demo number, trained on your business.",
+              },
+              {
+                t: "30-day results guarantee",
+                d: "Faster replies to your customers, or your first month is refunded.",
+              },
             ].map((x) => (
               <div key={x.t} className="rounded-3xl border border-white/5 bg-surface p-6">
                 <Check className="size-5 text-[#25D366]" />
@@ -795,8 +920,20 @@ export default function Landing() {
             ))}
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <Link to="/trial" className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]">Start free trial</Link>
-            <a href="https://g.page/r/CU7YSR-bsjUJEBM/review" target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 hover:bg-white/10">Read / leave a Google review</a>
+            <Link
+              to="/trial"
+              className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]"
+            >
+              Start free trial
+            </Link>
+            <a
+              href="https://g.page/r/CU7YSR-bsjUJEBM/review"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 hover:bg-white/10"
+            >
+              Read / leave a Google review
+            </a>
           </div>
         </Section>
 
@@ -811,12 +948,22 @@ export default function Landing() {
         </Section>
 
         {/* Pricing Preview */}
-        <Section id="pricing" eyebrow="08 — Investment" title="Simple, transparent pricing" desc="One-time setup price shown upfront. A small monthly support & AI usage plan is tailored to your business and shared in your personalised quotation. Every plan starts with a 3-day free trial.">
+        <Section
+          id="pricing"
+          eyebrow="08 — Investment"
+          title="Simple, transparent pricing"
+          desc="One-time setup price shown upfront. A small monthly support & AI usage plan is tailored to your business and shared in your personalised quotation. Every plan starts with a 3-day free trial."
+        >
           <Pricing />
         </Section>
 
         {/* FAQ */}
-        <Section id="faq" eyebrow="09 — Answers" title="Frequently asked" desc="Everything operators ask before signing.">
+        <Section
+          id="faq"
+          eyebrow="09 — Answers"
+          title="Frequently asked"
+          desc="Everything operators ask before signing."
+        >
           <div className="mx-auto max-w-3xl rounded-3xl border border-white/5 bg-surface p-2 sm:p-4">
             <Accordion type="single" collapsible className="w-full">
               {faqs.map((f, i) => (
@@ -828,9 +975,7 @@ export default function Landing() {
                   <AccordionTrigger className="text-left text-sm font-medium text-neutral-100 hover:no-underline">
                     {f.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-sm text-zinc-400">
-                    {f.a}
-                  </AccordionContent>
+                  <AccordionContent className="text-sm text-zinc-400">{f.a}</AccordionContent>
                 </AccordionItem>
               ))}
             </Accordion>
@@ -838,7 +983,12 @@ export default function Landing() {
         </Section>
 
         {/* Contact — WhatsApp first */}
-        <Section id="contact" eyebrow="09 — Talk to us" title="Chat with us on WhatsApp" desc="Skip the forms. One tap opens a real conversation with our team.">
+        <Section
+          id="contact"
+          eyebrow="09 — Talk to us"
+          title="Chat with us on WhatsApp"
+          desc="Skip the forms. One tap opens a real conversation with our team."
+        >
           <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
             <div className="relative overflow-hidden rounded-3xl border border-[#25D366]/20 bg-surface p-8 sm:p-10">
               <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#25D366]/10 blur-3xl" />
@@ -850,8 +1000,8 @@ export default function Landing() {
                   Start the conversation
                 </h3>
                 <p className="mt-3 max-w-[52ch] text-sm text-zinc-400">
-                  We reply within minutes on WhatsApp. Send us a quick note about
-                  your business — we'll come back with a tailored plan.
+                  We reply within minutes on WhatsApp. Send us a quick note about your business —
+                  we'll come back with a tailored plan.
                 </p>
                 <div className="mt-6">
                   <WhatsAppButton
@@ -877,7 +1027,9 @@ export default function Landing() {
                         onClick={() => trackWhatsAppClick(`contact-${s.key}`, s.key)}
                         className="group flex items-center gap-3 rounded-2xl border border-white/5 bg-white/[0.02] p-4 transition-all hover:border-[#25D366]/40 hover:bg-white/[0.04]"
                       >
-                        <div className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${s.bg} ${s.color}`}>
+                        <div
+                          className={`flex size-10 shrink-0 items-center justify-center rounded-lg ${s.bg} ${s.color}`}
+                        >
                           <s.icon className="size-4" />
                         </div>
                         <div className="min-w-0 flex-1">
@@ -898,10 +1050,34 @@ export default function Landing() {
 
             <div className="flex flex-col gap-3">
               {[
-                { icon: MessageCircle, label: "WhatsApp", value: WHATSAPP_DISPLAY, href: buildWhatsAppUrl("general"), track: "contact-tile-whatsapp" },
-                { icon: PhoneIcon, label: "Phone", value: WHATSAPP_DISPLAY, href: "tel:+919491071248", track: "contact-tile-phone" },
-                { icon: MapPin, label: "Office", value: "HMT Nagar, Nacharam, Hyderabad", href: "https://g.page/r/CU7YSR-bsjUJEBM", track: "contact-tile-office" },
-                { icon: MessageCircle, label: "Availability", value: "AI 24/7 · Team Mon–Sat 7 AM–7 PM", href: buildWhatsAppUrl("general"), track: "contact-tile-availability" },
+                {
+                  icon: MessageCircle,
+                  label: "WhatsApp",
+                  value: WHATSAPP_DISPLAY,
+                  href: buildWhatsAppUrl("general"),
+                  track: "contact-tile-whatsapp",
+                },
+                {
+                  icon: PhoneIcon,
+                  label: "Phone",
+                  value: WHATSAPP_DISPLAY,
+                  href: "tel:+919491071248",
+                  track: "contact-tile-phone",
+                },
+                {
+                  icon: MapPin,
+                  label: "Office",
+                  value: "HMT Nagar, Nacharam, Hyderabad",
+                  href: "https://g.page/r/CU7YSR-bsjUJEBM",
+                  track: "contact-tile-office",
+                },
+                {
+                  icon: MessageCircle,
+                  label: "Availability",
+                  value: "AI 24/7 · Team Mon–Sat 7 AM–7 PM",
+                  href: buildWhatsAppUrl("general"),
+                  track: "contact-tile-availability",
+                },
               ].map((c) => (
                 <a
                   key={c.label}
@@ -920,9 +1096,7 @@ export default function Landing() {
                     <div className="text-[10px] uppercase tracking-widest text-zinc-500">
                       {c.label}
                     </div>
-                    <div className="truncate text-sm text-neutral-100">
-                      {c.value}
-                    </div>
+                    <div className="truncate text-sm text-neutral-100">{c.value}</div>
                   </div>
                   <ArrowRight className="size-4 text-zinc-500 transition-transform group-hover:translate-x-0.5" />
                 </a>
@@ -935,12 +1109,15 @@ export default function Landing() {
         <section className="px-6 py-24">
           {/* Lead capture */}
           <div className="mx-auto mb-16 max-w-4xl overflow-hidden rounded-3xl border border-accent-blue/20 bg-gradient-to-br from-accent-blue/10 via-surface to-surface p-8 sm:p-12">
-            <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">Lead Capture</p>
+            <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">
+              Lead Capture
+            </p>
             <h2 className="mt-3 text-balance text-3xl sm:text-4xl font-semibold tracking-tight">
               Ready to automate your business?
             </h2>
             <p className="mt-3 max-w-[52ch] text-sm text-zinc-400">
-              Share a few details — we'll open WhatsApp with your enquiry pre-filled and reply within minutes.
+              Share a few details — we'll open WhatsApp with your enquiry pre-filled and reply
+              within minutes.
             </p>
             <form onSubmit={submitLead} className="mt-8 grid gap-4 sm:grid-cols-2">
               <input
@@ -1025,7 +1202,11 @@ export default function Landing() {
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-xs">
             <div className="flex items-center gap-2">
-              <img src="/logo.png" alt="Visionary AI Automations" className="size-6 rounded-md object-cover ring-1 ring-white/10" />
+              <img
+                src="/logo.png"
+                alt="Visionary AI Automations"
+                className="size-6 rounded-md object-cover ring-1 ring-white/10"
+              />
               <span className="text-sm font-semibold">Visionary AI Automations</span>
             </div>
             <p className="mt-4 text-sm text-zinc-500">
@@ -1034,7 +1215,9 @@ export default function Landing() {
             <address className="mt-4 text-sm not-italic leading-relaxed text-zinc-500">
               HMT Nagar, Nacharam, Hyderabad
               <br />
-              <a href="tel:+919491071248" className="hover:text-zinc-300">+91 94910 71248</a>
+              <a href="tel:+919491071248" className="hover:text-zinc-300">
+                +91 94910 71248
+              </a>
             </address>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
@@ -1072,9 +1255,20 @@ export default function Landing() {
             © {new Date().getFullYear()} Visionary AI Automations
           </p>
           <div className="flex gap-3 text-[10px] uppercase tracking-widest text-zinc-600">
-            <a href="https://www.linkedin.com/company/145492277/" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-300">LinkedIn</a>
-            <a href="#" className="hover:text-zinc-300">X</a>
-            <a href="#" className="hover:text-zinc-300">YouTube</a>
+            <a
+              href="https://www.linkedin.com/company/145492277/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-zinc-300"
+            >
+              LinkedIn
+            </a>
+            <a href="#" className="hover:text-zinc-300">
+              X
+            </a>
+            <a href="#" className="hover:text-zinc-300">
+              YouTube
+            </a>
           </div>
         </div>
       </footer>
@@ -1164,13 +1358,7 @@ function Section({
   );
 }
 
-function FooterCol({
-  title,
-  links,
-}: {
-  title: string;
-  links: { l: string; h: string }[];
-}) {
+function FooterCol({ title, links }: { title: string; links: { l: string; h: string }[] }) {
   return (
     <div>
       <p className="text-xs font-semibold text-neutral-100">{title}</p>

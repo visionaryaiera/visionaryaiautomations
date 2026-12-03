@@ -64,12 +64,7 @@ const PLANS: Plan[] = [
     forWho: "Large & multi-location teams",
     setup: null,
     monthly: null,
-    perks: [
-      "Dedicated team & SLAs",
-      "Security review",
-      "Custom AI workflows",
-      "24/7 monitoring",
-    ],
+    perks: ["Dedicated team & SLAs", "Security review", "Custom AI workflows", "24/7 monitoring"],
   },
 ];
 
@@ -114,7 +109,9 @@ function Roi() {
       <div>
         <div className="flex items-center gap-2 text-accent-cyan">
           <Calculator className="size-5" />
-          <span className="text-[10px] font-medium uppercase tracking-[0.25em]">ROI calculator</span>
+          <span className="text-[10px] font-medium uppercase tracking-[0.25em]">
+            ROI calculator
+          </span>
         </div>
         <h3 className="mt-3 text-2xl font-semibold">How much are slow replies costing you?</h3>
         <div className="mt-6 space-y-5">
@@ -146,9 +143,17 @@ function Roi() {
         <p className="text-4xl font-semibold text-rose-400">{inr(lostRevenue)}</p>
         <p className="mt-4 text-sm text-zinc-400">Revenue an AI agent could recover (est. 60%)</p>
         <p className="text-4xl font-semibold text-[#25D366]">{inr(recovered)}</p>
-        <p className="mt-3 text-xs text-zinc-500">Estimate only, based on the numbers you entered.</p>
+        <p className="mt-3 text-xs text-zinc-500">
+          Estimate only, based on the numbers you entered.
+        </p>
         <div className="mt-6">
-          <WhatsAppButton serviceKey="general" source="pricing-roi" label="Get my free AI demo" variant="primary" fullWidth />
+          <WhatsAppButton
+            serviceKey="general"
+            source="pricing-roi"
+            label="Get my free AI demo"
+            variant="primary"
+            fullWidth
+          />
         </div>
       </div>
     </div>
@@ -178,7 +183,9 @@ export function Pricing() {
                   <Sparkles className="size-3" /> Popular
                 </span>
               )}
-              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">{p.tag}</span>
+              <span className="text-[10px] font-medium uppercase tracking-[0.25em] text-accent-cyan">
+                {p.tag}
+              </span>
               <h3 className="mt-3 text-xl font-semibold">{p.name}</h3>
               <p className="text-xs text-zinc-500">{p.forWho}</p>
               {monthly ? (
@@ -189,9 +196,13 @@ export function Pricing() {
                   </div>
                   <p className="mt-1 text-sm text-zinc-300">
                     + small monthly support &amp; AI usage plan
-                    <span className="block text-xs text-zinc-500">Exact amount in your personalised quotation</span>
+                    <span className="block text-xs text-zinc-500">
+                      Exact amount in your personalised quotation
+                    </span>
                   </p>
-                  <p className="mt-1 text-xs text-[#25D366]">Founding offer: {inr(p.setup! / 2)} setup</p>
+                  <p className="mt-1 text-xs text-[#25D366]">
+                    Founding offer: {inr(p.setup! / 2)} setup
+                  </p>
                 </>
               ) : (
                 <div className="mt-4 text-3xl font-semibold tracking-tight">Custom</div>
@@ -213,7 +224,13 @@ export function Pricing() {
                     Start 3-day free trial
                   </Link>
                 ) : (
-                  <WhatsAppButton serviceKey="general" source="pricing-enterprise" label="Talk to us" variant="ghost" fullWidth />
+                  <WhatsAppButton
+                    serviceKey="general"
+                    source="pricing-enterprise"
+                    label="Talk to us"
+                    variant="ghost"
+                    fullWidth
+                  />
                 )}
               </div>
             </div>
@@ -222,10 +239,22 @@ export function Pricing() {
       </div>
 
       <div className="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-4">
-        <p className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />30-day results guarantee: faster replies, or your first month is refunded.</p>
-        <p className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />Meta WhatsApp & call charges billed at cost, no markup.</p>
-        <p className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />3-day free trial on our demo number with your business details. No card needed.</p>
-        <p className="flex items-start gap-2"><ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />No lock-in. Cancel monthly plans anytime.</p>
+        <p className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
+          30-day results guarantee: faster replies, or your first month is refunded.
+        </p>
+        <p className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
+          Meta WhatsApp & call charges billed at cost, no markup.
+        </p>
+        <p className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
+          3-day free trial on our demo number with your business details. No card needed.
+        </p>
+        <p className="flex items-start gap-2">
+          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
+          No lock-in. Cancel monthly plans anytime.
+        </p>
       </div>
 
       <div className="mt-12 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
@@ -234,7 +263,9 @@ export function Pricing() {
             <tr className="border-b border-white/5 text-left">
               <th className="p-4 font-medium text-zinc-400">Compare plans</th>
               {["Starter", "Growth", "Pro"].map((n) => (
-                <th key={n} className="p-4 text-center font-semibold">{n}</th>
+                <th key={n} className="p-4 text-center font-semibold">
+                  {n}
+                </th>
               ))}
             </tr>
           </thead>
@@ -242,9 +273,15 @@ export function Pricing() {
             {ROWS.map(([label, a, b, c]) => (
               <tr key={label} className="border-b border-white/5 last:border-0">
                 <td className="p-4 text-zinc-300">{label}</td>
-                <td className="p-4 text-center"><Cell v={a} /></td>
-                <td className="p-4 text-center"><Cell v={b} /></td>
-                <td className="p-4 text-center"><Cell v={c} /></td>
+                <td className="p-4 text-center">
+                  <Cell v={a} />
+                </td>
+                <td className="p-4 text-center">
+                  <Cell v={b} />
+                </td>
+                <td className="p-4 text-center">
+                  <Cell v={c} />
+                </td>
               </tr>
             ))}
           </tbody>

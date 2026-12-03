@@ -1,10 +1,6 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ArrowRight, Phone } from "lucide-react";
-import {
-  buildWhatsAppUrl,
-  trackWhatsAppClick,
-  type ServiceKey,
-} from "@/lib/whatsapp";
+import { buildWhatsAppUrl, trackWhatsAppClick, type ServiceKey } from "@/lib/whatsapp";
 
 type Variant = "primary" | "ghost" | "card" | "sticky" | "floating" | "light";
 
@@ -25,12 +21,10 @@ const base =
 const variants: Record<Variant, string> = {
   primary:
     "rounded-full bg-[#25D366] px-6 py-3.5 text-sm text-white ring-1 ring-[#25D366]/60 hover:bg-[#20BF5B] hover:shadow-[0_0_40px_-8px_rgba(37,211,102,0.6)]",
-  light:
-    "rounded-full bg-neutral-100 px-6 py-3.5 text-sm text-canvas hover:scale-[1.02]",
+  light: "rounded-full bg-neutral-100 px-6 py-3.5 text-sm text-canvas hover:scale-[1.02]",
   ghost:
     "rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm text-neutral-100 backdrop-blur-md hover:bg-white/10 hover:border-[#25D366]/40",
-  card:
-    "rounded-full bg-[#25D366]/10 border border-[#25D366]/30 px-4 py-2.5 text-xs text-[#25D366] hover:bg-[#25D366] hover:text-white",
+  card: "rounded-full bg-[#25D366]/10 border border-[#25D366]/30 px-4 py-2.5 text-xs text-[#25D366] hover:bg-[#25D366] hover:text-white",
   sticky:
     "rounded-full bg-[#25D366] px-5 py-3 text-sm text-white shadow-[0_10px_40px_-10px_rgba(37,211,102,0.7)] hover:bg-[#20BF5B]",
   floating:
@@ -50,7 +44,9 @@ export function WhatsAppButton({
   const href = buildWhatsAppUrl(serviceKey);
 
   return (
-    <div className={`flex flex-col ${fullWidth ? "w-full" : ""} ${variant === "primary" || variant === "ghost" || variant === "light" ? "items-center sm:items-start" : "items-center"}`}>
+    <div
+      className={`flex flex-col ${fullWidth ? "w-full" : ""} ${variant === "primary" || variant === "ghost" || variant === "light" ? "items-center sm:items-start" : "items-center"}`}
+    >
       <a
         href={href}
         target="_blank"
@@ -59,9 +55,7 @@ export function WhatsAppButton({
         onClick={() => trackWhatsAppClick(source, serviceKey)}
         className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
       >
-        {icon && variant !== "floating" && (
-          <MessageCircle className="size-4 shrink-0" />
-        )}
+        {icon && variant !== "floating" && <MessageCircle className="size-4 shrink-0" />}
         {variant === "floating" ? (
           <MessageCircle className="size-6" />
         ) : (
@@ -130,9 +124,7 @@ export function GlobalWhatsAppLayer() {
       {/* Sticky Book Free Consultation pill */}
       <div
         className={`fixed z-[59] transition-all duration-300 ${
-          showSticky
-            ? "translate-y-0 opacity-100"
-            : "translate-y-10 opacity-0 pointer-events-none"
+          showSticky ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0 pointer-events-none"
         } bottom-24 right-5 sm:bottom-6 sm:left-6 sm:right-auto`}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
