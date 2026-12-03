@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, X, Sparkles } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { price } from "@/lib/pricing";
 
 export interface IndustryMeta {
   slug: string;
@@ -71,7 +72,7 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
       {
         q: "How much does it cost?",
-        a: "Setup starts at ₹14,999 one-time, plus a small monthly support plan shared in your personalised quotation.",
+        a: `Setup starts at ${price("starter")} one-time, plus a small monthly support plan shared in your personalised quotation.`,
       },
     ],
   },
@@ -129,7 +130,7 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
       {
         q: "How much does it cost?",
-        a: "Growth setup is ₹34,999 one-time, plus a small monthly support plan shared in your personalised quotation.",
+        a: `Growth setup is ${price("growth")} one-time, plus a small monthly support plan shared in your personalised quotation.`,
       },
     ],
   },

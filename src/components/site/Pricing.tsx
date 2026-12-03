@@ -2,13 +2,15 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Minus, Sparkles, ShieldCheck, Gift, Calculator } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { amount, inr } from "@/lib/pricing";
 
 type Plan = {
   name: string;
   tag: string;
   forWho: string;
   setup: number | null;
-  monthly: number | null;
+  /** true = a monthly support plan applies (amount only in the private quotation) */
+  monthly: boolean;
   perks: string[];
   featured?: boolean;
 };
@@ -18,8 +20,8 @@ const PLANS: Plan[] = [
     name: "Starter",
     tag: "Launch",
     forWho: "Shops, salons, small clinics",
-    setup: 14999,
-    monthly: 2999,
+    setup: amount("starter"),
+    monthly: true,
     perks: [
       "WhatsApp AI agent, 24/7",
       "Telugu, English & Hindi replies",
@@ -32,8 +34,8 @@ const PLANS: Plan[] = [
     name: "Growth",
     tag: "Most popular",
     forWho: "Clinics, real estate, coaching",
-    setup: 34999,
-    monthly: 6999,
+    setup: amount("growth"),
+    monthly: true,
     featured: true,
     perks: [
       "Everything in Starter",
@@ -48,8 +50,8 @@ const PLANS: Plan[] = [
     name: "Pro",
     tag: "Scale",
     forWho: "Hospitals, builders, multi-branch",
-    setup: 74999,
-    monthly: 14999,
+    setup: amount("pro"),
+    monthly: true,
     perks: [
       "Everything in Growth",
       "AI voice agent + 500 call minutes",
@@ -63,7 +65,7 @@ const PLANS: Plan[] = [
     tag: "Bespoke",
     forWho: "Large & multi-location teams",
     setup: null,
-    monthly: null,
+    monthly: false,
     perks: ["Dedicated team & SLAs", "Security review", "Custom AI workflows", "24/7 monitoring"],
   },
 ];
@@ -82,7 +84,6 @@ const ROWS: [string, boolean | string, boolean | string, boolean | string][] = [
   ["Support", "WhatsApp", "WhatsApp + call", "Priority"],
 ];
 
-const inr = (n: number) => "₹" + Math.round(n).toLocaleString("en-IN");
 
 function Cell({ v }: { v: boolean | string }) {
   if (v === true) return <Check className="mx-auto size-4 text-accent-cyan" />;

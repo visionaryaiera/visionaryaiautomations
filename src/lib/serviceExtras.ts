@@ -1,3 +1,4 @@
+import { price } from "./pricing.ts";
 // Extra, honest per-service content: problems, industries, pricing and capability facts.
 // (Facts only – no invented client results.)
 
@@ -95,7 +96,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: "Starter",
-        price: "₹14,999",
+        price: `${price("starter")}`,
         unit: " setup",
         note: "+ small monthly support & AI usage plan – exact amount in your quotation",
         perks: [
@@ -107,7 +108,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       },
       {
         name: "Growth",
-        price: "₹34,999",
+        price: `${price("growth")}`,
         unit: " setup",
         note: "+ small monthly support & AI usage plan – exact amount in your quotation",
         featured: true,
@@ -186,7 +187,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: "Voice add-on",
-        price: "₹24,999",
+        price: `${price("voice")}`,
         unit: " setup",
         note: "+ monthly plan with call minutes – exact amount in your quotation",
         perks: [
@@ -198,7 +199,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       },
       {
         name: "Pro (all-in-one)",
-        price: "₹74,999",
+        price: `${price("pro")}`,
         unit: " setup",
         note: "+ monthly plan with call minutes – exact amount in your quotation",
         featured: true,
@@ -268,7 +269,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: "Growth",
-        price: "₹34,999",
+        price: `${price("growth")}`,
         unit: " setup",
         note: "+ small monthly monitoring & support plan – in your quotation",
         featured: true,
@@ -281,7 +282,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       },
       {
         name: "Custom workflow",
-        price: "from ₹19,999",
+        price: `from ${price("automation")}`,
         note: "one-time per workflow",
         perks: [
           "Scoped to your process",
@@ -346,7 +347,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: "Business website",
-        price: "₹24,999",
+        price: `${price("website")}`,
         unit: " one-time",
         note: "+ small monthly hosting & care plan – in your quotation",
         featured: true,
@@ -359,7 +360,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       },
       {
         name: "Premium website",
-        price: "₹49,999",
+        price: `${price("website_premium")}`,
         unit: " one-time",
         note: "+ small monthly hosting & care plan – in your quotation",
         perks: [
@@ -416,7 +417,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: "Single video",
-        price: "₹4,999",
+        price: `${price("video")}`,
         unit: "/video",
         perks: [
           "15–30 sec AI video ad",
@@ -427,7 +428,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       },
       {
         name: "Monthly pack",
-        price: "₹14,999",
+        price: `${price("video_pack")}`,
         unit: "/month",
         featured: true,
         perks: [
