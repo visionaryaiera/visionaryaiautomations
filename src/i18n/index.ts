@@ -1,7 +1,7 @@
 // Site-wide i18n (static dictionaries, no AI calls, ₹0). English text is the key; a missing
 // translation falls back to English. Language choice order: 1) explicit choice (saved),
 // 2) supported browser language, 3) English. No IP / country lookup.
-import { useCallback, useSyncExternalStore } from "react";
+import { createContext, useCallback, useContext, useSyncExternalStore } from "react";
 import { te } from "./te.ts";
 import { hi } from "./hi.ts";
 
@@ -31,9 +31,17 @@ export function detectLang(
 let current: Lang = "en";
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
+/** Language fixed by the URL (/te, /hi). Undefined on pages without locale URLs. */
+const urlLang = (path: string): Lang | null =>
+  /^\/te(\/|$)/.test(path) ? "te" : /^\/hi(\/|$)/.test(path) ? "hi" : null;
+/** Keeps <html lang> right: the URL language wins on /te and /hi pages. */
+export function syncHtmlLang(path?: string) {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = urlLang(path ?? location.pathname) ?? current;
+}
 const apply = (l: Lang) => {
   current = l;
-  if (typeof document !== "undefined") document.documentElement.lang = l;
+  syncHtmlLang();
   emit();
 };
 
@@ -64,15 +72,30 @@ export const translate = (lang: Lang, s: string) => (lang === "en" ? s : (DICTS[
 /** Marks a string for translation where it is defined (data arrays); translate it with t() when rendering. */
 export const m = (s: string) => s;
 
+/** Set by /te and /hi routes so the page renders (also on the server) in that language. */
+export const LangContext = createContext<Lang | null>(null);
+
+/** Saved explicit choice only (never browser-guessed), for redirecting / to /te or /hi. */
+export function savedLang(): Lang | null {
+  try {
+    const s = localStorage.getItem(KEY);
+    return isLang(s) ? s : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useLang(): Lang {
-  return useSyncExternalStore(
+  const fixed = useContext(LangContext);
+  const store = useSyncExternalStore(
     (f) => {
       subs.add(f);
       return () => subs.delete(f);
     },
     () => current,
-    () => "en",
+    () => "en" as Lang,
   );
+  return fixed ?? store;
 }
 
 export function useT() {

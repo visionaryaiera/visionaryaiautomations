@@ -60,7 +60,8 @@ import { Pricing } from "./Pricing";
 import { getServiceByKey } from "@/lib/services";
 import { ServiceVisual } from "./ServiceVisual";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { m, useT } from "@/i18n";
+import { m, useLang, useT } from "@/i18n";
+import { LOCALE_PATHS } from "@/lib/seo";
 
 const nav = [
   { label: m("Services"), href: "#services" },
@@ -326,6 +327,9 @@ const faqs = [
 
 export default function Landing() {
   const t = useT();
+  const lang = useLang();
+  /** Same page in the current language (/trial → /te/trial on Telugu pages). */
+  const lp = (h: string) => (h === "/trial" ? LOCALE_PATHS.trial[lang] : h);
   const [scrolled, setScrolled] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -416,7 +420,7 @@ export default function Landing() {
             {nav.map((n) => (
               <a
                 key={n.href}
-                href={n.href}
+                href={lp(n.href)}
                 className="text-xs font-medium text-zinc-400 transition-colors hover:text-white"
               >
                 {t(n.label)}
@@ -424,7 +428,7 @@ export default function Landing() {
             ))}
           </div>
           <Link
-            to="/trial"
+            to={lp("/trial")}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-[#25D366]/60 transition-transform hover:scale-[1.02] active:scale-95"
           >
             <MessageCircle className="size-3" />
@@ -445,7 +449,7 @@ export default function Landing() {
               {nav.map((n) => (
                 <a
                   key={n.href}
-                  href={n.href}
+                  href={lp(n.href)}
                   onClick={() => setMenuOpen(false)}
                   className="rounded-lg px-3 py-2 text-sm text-zinc-300 hover:bg-white/5"
                 >
@@ -524,7 +528,7 @@ export default function Landing() {
             >
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
                 <Link
-                  to="/trial"
+                  to={lp("/trial")}
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-[#25D366]/60 transition hover:bg-[#20BF5B] sm:w-auto"
                 >
                   {t("Start 3-day free trial")}
@@ -959,7 +963,7 @@ export default function Landing() {
           </div>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <Link
-              to="/trial"
+              to={lp("/trial")}
               className="inline-flex items-center justify-center rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white hover:bg-[#20BF5B]"
             >
               {t("Start free trial")}
@@ -1405,6 +1409,7 @@ function Section({
 
 function FooterCol({ title, links }: { title: string; links: { l: string; h: string }[] }) {
   const t = useT();
+  const lang = useLang();
   return (
     <div>
       <p className="text-xs font-semibold text-neutral-100">{t(title)}</p>
@@ -1413,7 +1418,7 @@ function FooterCol({ title, links }: { title: string; links: { l: string; h: str
           <li key={it.l}>
             {it.h.startsWith("/") ? (
               <Link
-                to={it.h}
+                to={it.h === "/trial" ? LOCALE_PATHS.trial[lang] : it.h}
                 className="text-sm text-zinc-500 transition-colors hover:text-neutral-200"
               >
                 {t(it.l)}

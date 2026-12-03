@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -12,7 +13,8 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { GlobalWhatsAppLayer } from "../components/site/WhatsAppButton";
-import { initLang } from "../i18n";
+import { initLang, syncHtmlLang } from "../i18n";
+import { langOfPath } from "../lib/seo";
 import { AnalyticsLoader } from "../components/site/AnalyticsLoader";
 
 function NotFoundComponent() {
@@ -142,8 +144,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   return (
-    <html lang="en">
+    <html lang={langOfPath(pathname)}>
       <head>
         <HeadContent />
       </head>
@@ -171,9 +174,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
   useEffect(() => {
     initLang(); // saved choice or supported browser language (client only, after hydration)
   }, []);
+  useEffect(() => {
+    syncHtmlLang(pathname); // /te and /hi pages keep their own <html lang> after client navigation
+  }, [pathname]);
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -1,9 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import Landing from "@/components/site/Landing";
+import { LocaleRedirect } from "@/components/site/LocaleRedirect";
+import { localeLinks } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    links: [{ rel: "canonical", href: "https://www.visionaryaiautomations.com/" }],
+    links: localeLinks("home", "en"),
     scripts: [
       {
         type: "application/ld+json",
@@ -37,10 +39,16 @@ export const Route = createFileRoute("/")({
               closes: "19:00",
             },
           ],
+          availableLanguage: ["en", "te", "hi"],
           sameAs: ["https://www.linkedin.com/company/145492277/"],
         }),
       },
     ],
   }),
-  component: Landing,
+  component: () => (
+    <>
+      <LocaleRedirect page="home" />
+      <Landing />
+    </>
+  ),
 });

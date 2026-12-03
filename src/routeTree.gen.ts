@@ -18,8 +18,11 @@ import { Route as AiChatbotForRealEstateHyderabadRouteImport } from './routes/ai
 import { Route as AiChatbotForClinicsHyderabadRouteImport } from './routes/ai-chatbot-for-clinics-hyderabad'
 import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as TeIndexRouteImport } from './routes/te.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as HiIndexRouteImport } from './routes/hi.index'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
+import { Route as TeTrialRouteImport } from './routes/te.trial'
 import { Route as SettingsGithubRouteImport } from './routes/settings.github'
 import { Route as SettingsFormsRouteImport } from './routes/settings.forms'
 import { Route as SettingsAnalyticsRouteImport } from './routes/settings.analytics'
@@ -28,6 +31,7 @@ import { Route as ServicesVoiceAgentRouteImport } from './routes/services.voice-
 import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-video-ads'
 import { Route as ServicesAiBusinessWebsiteRouteImport } from './routes/services.ai-business-website'
 import { Route as ServicesAiAutomationRouteImport } from './routes/services.ai-automation'
+import { Route as HiTrialRouteImport } from './routes/hi.trial'
 import { Route as DemoModuleRouteImport } from './routes/demo.$module'
 
 const TrialRoute = TrialRouteImport.update({
@@ -77,14 +81,29 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeIndexRoute = TeIndexRouteImport.update({
+  id: '/te/',
+  path: '/te/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/services/',
   path: '/services/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiIndexRoute = HiIndexRouteImport.update({
+  id: '/hi/',
+  path: '/hi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoIndexRoute = DemoIndexRouteImport.update({
   id: '/demo/',
   path: '/demo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeTrialRoute = TeTrialRouteImport.update({
+  id: '/te/trial',
+  path: '/te/trial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsGithubRoute = SettingsGithubRouteImport.update({
@@ -128,6 +147,11 @@ const ServicesAiAutomationRoute = ServicesAiAutomationRouteImport.update({
   path: '/services/ai-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiTrialRoute = HiTrialRouteImport.update({
+  id: '/hi/trial',
+  path: '/hi/trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoModuleRoute = DemoModuleRouteImport.update({
   id: '/demo/$module',
   path: '/demo/$module',
@@ -145,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
@@ -153,8 +178,11 @@ export interface FileRoutesByFullPath {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
+  '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/te/': typeof TeIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -167,6 +195,7 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
@@ -175,8 +204,11 @@ export interface FileRoutesByTo {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/trial': typeof TeTrialRoute
   '/demo': typeof DemoIndexRoute
+  '/hi': typeof HiIndexRoute
   '/services': typeof ServicesIndexRoute
+  '/te': typeof TeIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -190,6 +222,7 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
@@ -198,8 +231,11 @@ export interface FileRoutesById {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
+  '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
+  '/te/': typeof TeIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -214,6 +250,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
     | '/services/ai-video-ads'
@@ -222,8 +259,11 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/trial'
     | '/demo/'
+    | '/hi/'
     | '/services/'
+    | '/te/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -236,6 +276,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
     | '/services/ai-video-ads'
@@ -244,8 +285,11 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/trial'
     | '/demo'
+    | '/hi'
     | '/services'
+    | '/te'
   id:
     | '__root__'
     | '/'
@@ -258,6 +302,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
     | '/services/ai-video-ads'
@@ -266,8 +311,11 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/trial'
     | '/demo/'
+    | '/hi/'
     | '/services/'
+    | '/te/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -281,6 +329,7 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   TrialRoute: typeof TrialRoute
   DemoModuleRoute: typeof DemoModuleRoute
+  HiTrialRoute: typeof HiTrialRoute
   ServicesAiAutomationRoute: typeof ServicesAiAutomationRoute
   ServicesAiBusinessWebsiteRoute: typeof ServicesAiBusinessWebsiteRoute
   ServicesAiVideoAdsRoute: typeof ServicesAiVideoAdsRoute
@@ -289,8 +338,11 @@ export interface RootRouteChildren {
   SettingsAnalyticsRoute: typeof SettingsAnalyticsRoute
   SettingsFormsRoute: typeof SettingsFormsRoute
   SettingsGithubRoute: typeof SettingsGithubRoute
+  TeTrialRoute: typeof TeTrialRoute
   DemoIndexRoute: typeof DemoIndexRoute
+  HiIndexRoute: typeof HiIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
+  TeIndexRoute: typeof TeIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -358,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/te/': {
+      id: '/te/'
+      path: '/te'
+      fullPath: '/te/'
+      preLoaderRoute: typeof TeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services/': {
       id: '/services/'
       path: '/services'
@@ -365,11 +424,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hi/': {
+      id: '/hi/'
+      path: '/hi'
+      fullPath: '/hi/'
+      preLoaderRoute: typeof HiIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/': {
       id: '/demo/'
       path: '/demo'
       fullPath: '/demo/'
       preLoaderRoute: typeof DemoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/trial': {
+      id: '/te/trial'
+      path: '/te/trial'
+      fullPath: '/te/trial'
+      preLoaderRoute: typeof TeTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings/github': {
@@ -428,6 +501,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAiAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hi/trial': {
+      id: '/hi/trial'
+      path: '/hi/trial'
+      fullPath: '/hi/trial'
+      preLoaderRoute: typeof HiTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/$module': {
       id: '/demo/$module'
       path: '/demo/$module'
@@ -449,6 +529,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   TrialRoute: TrialRoute,
   DemoModuleRoute: DemoModuleRoute,
+  HiTrialRoute: HiTrialRoute,
   ServicesAiAutomationRoute: ServicesAiAutomationRoute,
   ServicesAiBusinessWebsiteRoute: ServicesAiBusinessWebsiteRoute,
   ServicesAiVideoAdsRoute: ServicesAiVideoAdsRoute,
@@ -457,8 +538,11 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsAnalyticsRoute: SettingsAnalyticsRoute,
   SettingsFormsRoute: SettingsFormsRoute,
   SettingsGithubRoute: SettingsGithubRoute,
+  TeTrialRoute: TeTrialRoute,
   DemoIndexRoute: DemoIndexRoute,
+  HiIndexRoute: HiIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
+  TeIndexRoute: TeIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

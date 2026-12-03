@@ -3,7 +3,8 @@ import { Link } from "@tanstack/react-router";
 import { Check, Minus, Sparkles, ShieldCheck, Gift, Calculator } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { amount, inr } from "@/lib/pricing";
-import { m, useT } from "@/i18n";
+import { m, useLang, useT } from "@/i18n";
+import { LOCALE_PATHS } from "@/lib/seo";
 
 type Plan = {
   name: string;
@@ -174,6 +175,7 @@ function Roi() {
 
 export function Pricing() {
   const t = useT();
+  const lang = useLang();
   return (
     <div>
       <div className="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -231,7 +233,7 @@ export function Pricing() {
               <div className="mt-6">
                 {p.monthly ? (
                   <Link
-                    to="/trial"
+                    to={LOCALE_PATHS.trial[lang]}
                     className={`inline-flex w-full items-center justify-center rounded-full px-6 py-3.5 text-sm font-semibold transition ${p.featured ? "bg-[#25D366] text-white hover:bg-[#20BF5B]" : "border border-white/10 bg-white/5 text-neutral-100 hover:border-[#25D366]/40 hover:bg-white/10"}`}
                   >
                     {t("Start 3-day free trial")}

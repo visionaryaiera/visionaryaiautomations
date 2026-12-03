@@ -4,6 +4,8 @@ import { captureAttribution, type Attribution } from "@/lib/demo/attribution";
 import { CheckCircle2, MessageCircle, Clock, Sparkles, ArrowLeft } from "lucide-react";
 import { m, useT, useLang } from "@/i18n";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
+import { LocaleRedirect } from "@/components/site/LocaleRedirect";
+import { LOCALE_PATHS, localeLinks } from "@/lib/seo";
 
 const API = "https://api.visionaryaiautomations.com/api/trial";
 
@@ -33,9 +35,14 @@ export const Route = createFileRoute("/trial")({
       { property: "og:url", content: "https://www.visionaryaiautomations.com/trial" },
       { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: "https://www.visionaryaiautomations.com/trial" }],
+    links: localeLinks("trial", "en"),
   }),
-  component: TrialPage,
+  component: () => (
+    <>
+      <LocaleRedirect page="trial" />
+      <TrialPage />
+    </>
+  ),
 });
 
 type Result = { code: string; link: string; ends_at: string; existing?: boolean };
@@ -91,7 +98,7 @@ const FIELDS: {
   },
 ];
 
-function TrialPage() {
+export function TrialPage() {
   const t = useT();
   const lang = useLang();
   const [busy, setBusy] = useState(false);
@@ -135,7 +142,7 @@ function TrialPage() {
     <main className="min-h-screen bg-canvas px-4 py-16 text-neutral-100 sm:px-6">
       <div className="mx-auto max-w-2xl">
         <Link
-          to="/"
+          to={LOCALE_PATHS.home[lang]}
           className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-neutral-100"
         >
           <ArrowLeft className="size-4" /> {t("Back to home")}
