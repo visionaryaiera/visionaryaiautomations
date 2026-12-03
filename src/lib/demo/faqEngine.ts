@@ -15,6 +15,7 @@ export type Intent =
   | "thanks"
   | "faq"
   | "service"
+  | "overview"
   | "unknown";
 
 export interface EngineReply {
@@ -46,6 +47,10 @@ const INTENTS: { intent: Intent; words: string[] }[] = [
       "booking",
       "demo class",
       "site visit",
+      "available today",
+      "availability",
+      "available",
+      "free slot",
     ],
   },
   {
@@ -72,6 +77,21 @@ const INTENTS: { intent: Intent; words: string[] }[] = [
   {
     intent: "location",
     words: ["where", "location", "address", "map", "direction", "directions", "near"],
+  },
+  {
+    intent: "overview",
+    words: [
+      "about",
+      "tell me more",
+      "more details",
+      "details",
+      "information",
+      "what do you do",
+      "what services",
+      "services",
+      "overview",
+      "know about",
+    ],
   },
   { intent: "thanks", words: ["thanks", "thank you", "thx", "ok thanks", "great"] },
   {
@@ -112,6 +132,17 @@ const T = {
     unknown:
       "Sorry, I don't have that information yet. Do you want prices, timings, location or a booking? I can also pass your question to our team.",
     escalate: "Our team can answer this one properly. Shall I connect you to our staff?",
+    overview: (b: Industry) =>
+      `${b.business} offers ${b.services.map((x) => x.name).join(", ")}. We are open ${b.timings}, in ${b.location}. Shall I tell you the prices, or book a slot?`,
+    askBook: "Would you like to book a slot?",
+    notListed: (b: Industry) =>
+      `Sorry, I don't have that information yet. Our services are ${b.services.map((x) => x.name).join(", ")}. Do you want prices, timings, location or a booking?`,
+    unknown2:
+      "Let me put it simply. You can ask things like “cleaning price”, “are you open on Sunday” or “book tomorrow”. What would you like to know?",
+    again: "As I said,",
+    which: "Sure! What would you like — prices, timings, location or a booking?",
+    noProblem: "No problem. Anything else I can help you with?",
+    bye: "Thank you for calling! Have a great day. 👋",
     pick: (s: string) => `Great choice — ${s}. May I have your name to confirm?`,
     booked: (n: string, s: string, biz: string) =>
       `✅ Booked! ${n}, your slot is ${s} at ${biz}.\nYou'll get a reminder 2 hours before. (Simulation — no real booking was made.)`,
@@ -142,6 +173,17 @@ const T = {
     unknown:
       "క్షమించండి, ఆ సమాచారం నా దగ్గర ఇంకా లేదు. మీకు ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ గురించి కావాలా? లేదా మీ ప్రశ్నను మా టీమ్‌కి పంపగలను.",
     escalate: "ఈ ప్రశ్నకు మా టీమ్ సరిగ్గా సమాధానం ఇస్తుంది. స్టాఫ్‌తో కనెక్ట్ చేయమంటారా?",
+    overview: (b: Industry) =>
+      `${b.business} లో ${b.services.map((x) => x.name).join(", ")} ఉన్నాయి. టైమింగ్స్: ${b.timings}, ${b.location} లో. ధరలు చెప్పమంటారా, లేదా slot బుక్ చేయమంటారా?`,
+    askBook: "Slot బుక్ చేయమంటారా?",
+    notListed: (b: Industry) =>
+      `క్షమించండి, ఆ సమాచారం నా దగ్గర లేదు. మా services: ${b.services.map((x) => x.name).join(", ")}. ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ — ఏది కావాలి?`,
+    unknown2:
+      "సులభంగా చెప్తాను. మీరు “cleaning ధర ఎంత”, “ఆదివారం తెరిచి ఉంటారా”, “రేపు బుక్ చేయండి” లాంటివి అడగవచ్చు. ఏమి తెలుసుకోవాలి?",
+    again: "ఇందాక చెప్పినట్టు,",
+    which: "తప్పకుండా! ధరలు, టైమింగ్స్, అడ్రస్, లేదా బుకింగ్ — ఏది కావాలి?",
+    noProblem: "సరే. ఇంకేమైనా సహాయం కావాలా?",
+    bye: "Call చేసినందుకు ధన్యవాదాలు! మంచి రోజు గడపండి. 👋",
     pick: (s: string) => `మంచి ఎంపిక — ${s}. Confirm చేయడానికి మీ పేరు చెప్పగలరా?`,
     booked: (n: string, s: string, biz: string) =>
       `✅ బుక్ అయింది! ${n}, మీ slot ${s}, ${biz} లో.\n2 గంటల ముందు reminder వస్తుంది. (ఇది simulation — నిజమైన బుకింగ్ జరగలేదు.)`,
@@ -172,6 +214,17 @@ const T = {
     unknown:
       "माफ़ कीजिए, यह जानकारी अभी मेरे पास नहीं है। क्या आपको दाम, समय, पता या बुकिंग के बारे में जानना है? या मैं आपका सवाल हमारी टीम को भेज सकता हूँ।",
     escalate: "इस सवाल का सही जवाब हमारी टीम देगी। क्या मैं आपको स्टाफ से जोड़ दूँ?",
+    overview: (b: Industry) =>
+      `${b.business} में ${b.services.map((x) => x.name).join(", ")} उपलब्ध हैं। समय: ${b.timings}, ${b.location} में। दाम बताऊँ या slot बुक करूँ?`,
+    askBook: "क्या slot बुक करें?",
+    notListed: (b: Industry) =>
+      `माफ़ कीजिए, यह जानकारी मेरे पास नहीं है। हमारी services: ${b.services.map((x) => x.name).join(", ")}। दाम, समय, पता या बुकिंग — क्या चाहिए?`,
+    unknown2:
+      "आसान तरीके से पूछिए — जैसे “cleaning का दाम”, “रविवार को खुले हैं?” या “कल बुक करो”। क्या जानना है?",
+    again: "जैसा मैंने बताया,",
+    which: "ज़रूर! दाम, समय, पता या बुकिंग — क्या चाहिए?",
+    noProblem: "ठीक है। और कुछ मदद चाहिए?",
+    bye: "Call करने के लिए धन्यवाद! आपका दिन शुभ हो। 👋",
     pick: (s: string) => `बढ़िया — ${s}। Confirm करने के लिए अपना नाम बताइए?`,
     booked: (n: string, s: string, biz: string) =>
       `✅ बुक हो गया! ${n}, आपका slot ${s} है, ${biz} में।\n2 घंटे पहले reminder मिलेगा। (यह simulation है — असली बुकिंग नहीं हुई।)`,
@@ -209,12 +262,7 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
   if (!text) return { intent: "unknown", text: t.empty, quick: [t.q.prices, t.q.timings] };
 
   // 1. A specific service mentioned → its price.
-  const svc = b.services.find((s) =>
-    normalise(s.name)
-      .split(" ")
-      .filter((w) => w.length > 3)
-      .some((w) => hasWord(text, w)),
-  );
+  const svc = matchService(text, b);
 
   // 2. Business FAQ search (keyword overlap) — checked before generic intents so specific answers win.
   let best: { score: number; a: string } = { score: 0, a: "" };
@@ -226,7 +274,7 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
   const intent = detectIntent(text);
   if (best.score > 0 && intent !== "booking" && intent !== "human")
     return { intent: "faq", text: best.a, quick: [t.q.book, t.q.prices] };
-  if (svc && (intent === "price" || intent === "unknown"))
+  if (svc && (intent === "price" || intent === "unknown" || intent === "overview"))
     return {
       intent: "service",
       text: t.service(svc.name, svc.price),
@@ -237,9 +285,19 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
     case "greeting":
       return greeting(b, lang);
     case "price":
-      return { intent, text: `${t.prices}\n${list(b)}`, quick: [t.q.book, t.q.location] };
+      return {
+        intent,
+        text: `${t.prices}\n${list(b)}\n${t.askBook}`,
+        quick: [t.q.book, t.q.location],
+      };
     case "timings":
-      return { intent, text: t.timings(b.timings), quick: [t.q.book, t.q.location] };
+      return {
+        intent,
+        text: `${t.timings(b.timings)} ${t.askBook}`,
+        quick: [t.q.book, t.q.location],
+      };
+    case "overview":
+      return { intent, text: t.overview(b), quick: [t.q.prices, t.q.book] };
     case "location":
       return { intent, text: t.location(b.location), quick: [t.q.timings, t.q.book] };
     case "booking":
@@ -250,6 +308,28 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
       return { intent, text: t.thanks, quick: [t.q.prices, t.q.book] };
     default:
       // 3. Clarification + safe fallback — never guess.
-      return { intent: "unknown", text: t.unknown, quick: [t.q.staff, t.q.prices, t.q.book] };
+      return {
+        intent: "unknown",
+        text: t.notListed(b),
+        quick: [t.q.staff, t.q.prices, t.q.book],
+      };
   }
+}
+
+/**
+ * Service the customer means: its main (last) word, or two of its words, must be present —
+ * so "teeth whitening" does NOT match "Teeth cleaning", but "cleaning" or "3 bhk" do.
+ */
+export function matchService(text: string, b: Industry) {
+  let best: { s: Industry["services"][number]; score: number } | null = null;
+  for (const s of b.services) {
+    const ws = normalise(s.name.replace(/\([^)]*\)/g, ""))
+      .split(" ")
+      .filter(Boolean);
+    const head = [...ws].reverse().find((w) => w.length > 3);
+    const hits = ws.filter((w) => hasWord(text, w)).length;
+    const ok = (head && hasWord(text, head)) || hits >= 2;
+    if (ok && (!best || hits > best.score)) best = { s, score: hits };
+  }
+  return best?.s;
 }

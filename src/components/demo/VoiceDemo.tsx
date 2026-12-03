@@ -5,7 +5,9 @@ import type { Industry } from "@/lib/demo/industries";
 import { LANGS, localeOf, type Lang } from "@/lib/demo/lang";
 import { newSession, opening, respond, setLang, type Mode, type Session } from "@/lib/demo/session";
 import {
+  MIC_DELAY_MS,
   VM0,
+  isEcho,
   micShouldRun,
   pickVoice,
   speakTimeoutMs,
@@ -71,6 +73,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const started = useRef<number | null>(null);
   const speakTimer = useRef<number | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const lastSpoken = useRef<string | null>(null); // for the echo guard
+  const endAfterSpeak = useRef(false); // customer said goodbye → end the call after the reply
   const rateRef = useRef(1);
   voicesRef.current = voices;
   rateRef.current = rate;
@@ -115,6 +119,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
     if (speakTimer.current) window.clearTimeout(speakTimer.current);
     speakTimer.current = null;
     go("SPOKEN");
+    if (endAfterSpeak.current) {
+      endAfterSpeak.current = false;
+      token.current++;
+      go("END");
+    }
   };
 
   // Reads refs, not render values: this also runs from recogniser callbacks created on earlier renders.
@@ -124,6 +133,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     if (!voice) return finishSpeaking(tk); // text only — never a wrong-language voice
     const rate = rateRef.current;
     const spoken = speechText(text, l);
+    lastSpoken.current = spoken;
     if (!spoken) return finishSpeaking(tk);
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(spoken);
@@ -157,6 +167,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     session.current = r.s;
     if (r.s.lang !== lang) setLangState(r.s.lang);
     if (!r.turn) return; // duplicate final transcript → ignored
+    if (r.turn.end) endAfterSpeak.current = true;
     go("HEARD");
     const { reply } = r.turn;
     const out = reply.slots ? `${reply.text} ${reply.slots.join(", ")}?` : reply.text;
@@ -194,6 +205,12 @@ export function VoiceDemo({ b }: { b: Industry }) {
         else mid += res[0].transcript;
       }
       setInterim(mid);
+      if (fin.trim() && isEcho(fin, lastSpoken.current)) {
+        // our own voice came back through the mic → ignore it and keep listening
+        setInterim("");
+        retries.current = 0;
+        return;
+      }
       if (fin.trim()) {
         heard = true;
         retries.current = 0;
@@ -234,13 +251,17 @@ export function VoiceDemo({ b }: { b: Industry }) {
         go("NO_SPEECH");
       }
     };
-    try {
-      r.start();
-    } catch {
-      setNote("Couldn't start the microphone. Type below instead.");
-      go("ERROR");
-    }
+    // Open the mic a moment after speaking ends, so the speaker's echo isn't recorded.
+    const opener = window.setTimeout(() => {
+      try {
+        r.start();
+      } catch {
+        setNote("Couldn't start the microphone. Type below instead.");
+        go("ERROR");
+      }
+    }, MIC_DELAY_MS);
     return () => {
+      window.clearTimeout(opener);
       window.clearTimeout(silence);
       r.onresult = null;
       r.onerror = null;

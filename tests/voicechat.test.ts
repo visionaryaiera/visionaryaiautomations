@@ -13,7 +13,7 @@ import {
   startingPrices,
 } from "../src/lib/demo/vaiServices.ts";
 import { SERVICE_EXTRAS } from "../src/lib/serviceExtras.ts";
-import { VM0, vnext, micShouldRun, pickVoice, speechText } from "../src/lib/demo/voice.ts";
+import { VM0, vnext, micShouldRun, pickVoice, speechText, isEcho } from "../src/lib/demo/voice.ts";
 
 const clinic = getIndustry("clinic");
 
@@ -91,11 +91,13 @@ test("session: context, slot by voice, name capture, duplicates, clarification �
   assert.equal(dup.turn, null);
   // same question later is answered again
   assert.ok(respond(r.s, "timings", clinic, 9000).turn);
-  // two unknowns → clarification, then human handover offer
+  // unknowns → service list, then simple examples, then the staff (never the same text twice)
   s = newSession("business", "en");
   r = respond(s, "blah blah", clinic, 1);
   assert.match(r.turn!.reply.text, /Do you want prices/);
   r = respond(r.s, "zzz qqq", clinic, 5000);
+  assert.match(r.turn!.reply.text, /Let me put it simply/);
+  r = respond(r.s, "xyz abc", clinic, 9000);
   assert.match(r.turn!.reply.text, /connect you to our staff/);
   // auto language from script, but a manual choice is respected
   r = respond(newSession("business", "en"), "ధర ఎంత", clinic, 1);
@@ -182,10 +184,15 @@ test("sales assistant: flow, one question at a time, no repeated intro, prices o
   r = vaiAnswer("talk to a real person", newVaiCtx(), "en");
   assert.equal(r.reply.intent, "human");
   assert.match(r.reply.link!, /wa\.me\/919491071248/);
-  // unknown twice → team
+  // unknowns vary: clarify → examples → team; "yes" then gives the WhatsApp link
   r = vaiAnswer("blue elephant", newVaiCtx(), "en");
   assert.equal(r.reply.intent, "unknown");
-  assert.match(vaiAnswer("purple sky", r.ctx, "en").reply.text, /Our team can help/);
+  r = vaiAnswer("purple sky", r.ctx, "en");
+  assert.match(r.reply.text, /Let me make it simple/);
+  r = vaiAnswer("green moon", r.ctx, "en");
+  assert.match(r.reply.text, /Our team can help/);
+  r = vaiAnswer("yes", r.ctx, "en", "yes");
+  assert.match(r.reply.link!, /wa\.me/);
   // greeting only once
   r = vaiAnswer("hello", newVaiCtx(), "en");
   assert.match(r.reply.text, /I'm the Visionary AI Automations assistant/);
@@ -246,4 +253,77 @@ test("speech text: no emoji / links / brackets / symbols; rupees; short lists", 
   assert.match(t, /24\/7/);
   assert.match(speechText("₹4,999", "te"), /4999 రూపాయలు/);
   assert.match(speechText("Our CRM and AI", "en"), /C R M and A\.I\./);
+});
+
+test("real caller conversation (live bug 3 Dec): no repeated replies, yes/no, overview, closing", () => {
+  let s = newSession("business", "en");
+  let t = 0;
+  const say = (q: string) => {
+    t += 5000;
+    const r = respond(s, q, clinic, t);
+    s = r.s;
+    return r.turn!;
+  };
+  const replies: string[] = [];
+  const ask = (q: string) => {
+    const turn = say(q);
+    replies.push(turn.reply.text);
+    return turn;
+  };
+  ask("hello");
+  assert.match(
+    ask("I want to know about your clinic").reply.text,
+    /offers Consultation, Teeth cleaning/,
+  );
+  assert.match(ask("yes").reply.text, /Here are our prices/, "yes to 'prices or book?' → prices");
+  const white = ask("do you do teeth whitening");
+  assert.doesNotMatch(white.reply.text, /Teeth cleaning: ₹800/, "no wrong service match");
+  assert.match(white.reply.text, /Our services are/);
+  assert.match(
+    ask("what is the cost of cleaning").reply.text,
+    /Teeth cleaning: ₹800\. Would you like to book/,
+  );
+  const ok = ask("okay");
+  assert.ok(ok.reply.slots?.length, "okay to 'book?' → slots");
+  assert.match(ask("tomorrow 11").reply.text, /Tomorrow 11:00 AM/);
+  assert.match(ask("Ravi").reply.text, /Booked! Ravi/);
+  assert.match(
+    ask("is the doctor available today").reply.text,
+    /Pick a slot/,
+    "availability → booking",
+  );
+  ask("no");
+  const bye = ask("no");
+  assert.equal(bye.end, true, "no to 'anything else?' ends the call");
+  assert.match(bye.reply.text, /Thank you for calling/);
+  for (let i = 1; i < replies.length; i++)
+    assert.notEqual(replies[i], replies[i - 1], `reply ${i} repeats the previous one`);
+
+  // same question twice → not word-for-word
+  s = newSession("business", "en");
+  const a = say("timings").reply.text;
+  const b2 = say("what are your timings").reply.text;
+  assert.notEqual(a, b2);
+  assert.match(b2, /^As I said,/);
+
+  // Telugu / Hindi yes-no
+  s = newSession("business", "te", true);
+  say("క్లీనింగ్ ధర ఎంత");
+  assert.ok(say("అవును").reply.slots?.length, "అవును → slots");
+  s = newSession("business", "hi", true);
+  say("cleaning ka price");
+  assert.match(say("नहीं").reply.text, /और कुछ मदद/);
+  assert.equal(say("bye").end, true);
+});
+
+test("echo guard: the assistant's own words coming back through the mic are ignored", () => {
+  const spoken =
+    "Here are our prices. Consultation, 300 rupees. Teeth cleaning, 800 rupees. Would you like to book a slot?";
+  assert.ok(
+    isEcho("here are our prices consultation 300 rupees teeth cleaning 800 rupees", spoken),
+  );
+  assert.ok(isEcho("would you like to book a slot", spoken));
+  assert.ok(!isEcho("yes book a slot", spoken), "a short real answer is not echo");
+  assert.ok(!isEcho("how much for braces please", spoken));
+  assert.ok(!isEcho("anything", null));
 });

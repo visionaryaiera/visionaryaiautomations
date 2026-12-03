@@ -146,3 +146,26 @@ export function speechText(text: string, lang: Lang = "en", maxItems = 3): strin
 /** Rough speaking time guard (Chrome sometimes never fires onend for long utterances). */
 export const speakTimeoutMs = (text: string, rate = 1) =>
   Math.round((3000 + text.length * 85) / Math.max(0.5, rate));
+
+// ---- Echo guard ----------------------------------------------------------------------------------
+/**
+ * True when the "heard" text is really the assistant's own last reply picked up by the microphone
+ * (speaker echo on phones / laptops). Compares words: 70 %+ of the heard words come from what we said.
+ */
+export function isEcho(heard: string, spoken: string | null): boolean {
+  if (!spoken) return false;
+  const norm = (s: string) =>
+    String(s || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 || /^\d+$/.test(w));
+  const h = norm(heard);
+  if (h.length < 4) return false; // short answers ("yes book a slot") are never treated as echo
+  const said = new Set(norm(spoken));
+  const hits = h.filter((w) => said.has(w)).length;
+  return hits / h.length >= 0.7;
+}
+
+/** Pause after the assistant stops speaking before the mic opens (lets speaker echo die down). */
+export const MIC_DELAY_MS = 700;

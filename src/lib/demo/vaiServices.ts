@@ -538,6 +538,7 @@ export interface VaiCtx {
   answers: Record<string, string[]>; // requirement notes collected this session (never sent anywhere)
   greeted: boolean;
   unknowns: number;
+  offer: "link" | "demo" | "more" | null; // what our last message offered (for "yes" / "no")
 }
 export const newVaiCtx = (): VaiCtx => ({
   service: null,
@@ -547,6 +548,7 @@ export const newVaiCtx = (): VaiCtx => ({
   answers: {},
   greeted: false,
   unknowns: 0,
+  offer: null,
 });
 
 const V = {
@@ -554,6 +556,11 @@ const V = {
     hello:
       "Hello! 👋 I'm the Visionary AI Automations assistant. I can explain our WhatsApp AI, voice agents, websites, CRM, automation and video ads, share prices, or show a demo. What would you like help with?",
     helloAgain: "Hello again! Which service can I help you with?",
+    again: "As I said,",
+    noProblem: "No problem. Anything else I can help you with?",
+    bye: "Thank you for talking to Visionary AI Automations! Have a great day. 👋",
+    unknown2:
+      "Let me make it simple. You can ask things like “WhatsApp AI price”, “show me the voice demo” or “free trial”. What would you like?",
     quick: ["WhatsApp AI", "Voice agent", "Website", "Prices", "Free trial"],
     which: "Which one should we start with?",
     pricesOf: (n: string) => `${n} prices:`,
@@ -581,6 +588,11 @@ const V = {
     hello:
       "నమస్కారం! 👋 నేను Visionary AI Automations assistant ని. WhatsApp AI, voice agents, websites, CRM, automation, video ads గురించి చెప్పగలను, ధరలు చెప్పగలను, demo చూపించగలను. మీకు ఏ విషయంలో సహాయం కావాలి?",
     helloAgain: "మళ్ళీ నమస్కారం! ఏ service గురించి సహాయం కావాలి?",
+    again: "ఇందాక చెప్పినట్టు,",
+    noProblem: "సరే. ఇంకేమైనా సహాయం కావాలా?",
+    bye: "Visionary AI Automations తో మాట్లాడినందుకు ధన్యవాదాలు! మంచి రోజు గడపండి. 👋",
+    unknown2:
+      "సులభంగా చెప్తాను. మీరు “WhatsApp AI ధర”, “voice demo చూపించు”, “ఫ్రీ ట్రయల్” లాంటివి అడగవచ్చు. ఏమి కావాలి?",
     quick: ["WhatsApp AI", "Voice agent", "వెబ్‌సైట్", "ధరలు", "ఫ్రీ ట్రయల్"],
     which: "ముందు దేనితో మొదలుపెడదాం?",
     pricesOf: (n: string) => `${n} ధరలు:`,
@@ -608,6 +620,11 @@ const V = {
     hello:
       "नमस्ते! 👋 मैं Visionary AI Automations का assistant हूँ। मैं WhatsApp AI, voice agents, websites, CRM, automation और video ads के बारे में बता सकता हूँ, दाम बता सकता हूँ या demo दिखा सकता हूँ। आपको किसमें मदद चाहिए?",
     helloAgain: "फिर से नमस्ते! किस service में मदद चाहिए?",
+    again: "जैसा मैंने बताया,",
+    noProblem: "ठीक है। और कुछ मदद चाहिए?",
+    bye: "Visionary AI Automations से बात करने के लिए धन्यवाद! आपका दिन शुभ हो। 👋",
+    unknown2:
+      "आसान तरीके से पूछिए — जैसे “WhatsApp AI का दाम”, “voice demo दिखाओ” या “फ्री ट्रायल”। क्या चाहिए?",
     quick: ["WhatsApp AI", "Voice agent", "वेबसाइट", "दाम", "फ्री ट्रायल"],
     which: "पहले किससे शुरू करें?",
     pricesOf: (n: string) => `${n} के दाम:`,
@@ -633,6 +650,7 @@ const V = {
   },
 };
 const vt = (lang: Lang) => V[lang] ?? V.en;
+export const vaiTexts = vt;
 
 export const vaiGreeting = (lang: Lang = "en"): EngineReply => ({
   intent: "greeting",
@@ -656,8 +674,11 @@ export function vaiAnswer(
   input: string,
   prev: VaiCtx,
   lang: Lang = "en",
+  yn: "yes" | "no" | null = null, // short yes / no (detected by the session)
 ): { reply: EngineReply; ctx: VaiCtx } {
   const ctx: VaiCtx = structuredClone(prev);
+  const offered = ctx.offer;
+  ctx.offer = null;
   const t = vt(lang);
   const c = canonical(input);
   const found = detectServices(input);
@@ -678,7 +699,21 @@ export function vaiAnswer(
     reply: { intent: "service", text, ...extra },
     ctx,
   });
-  if (found.length || general.size) ctx.unknowns = 0;
+  if (found.length || general.size || yn) ctx.unknowns = 0;
+
+  // 0. Short "yes" / "no" to what we just offered (a yes/no to an open discovery question is an answer).
+  if (yn && !pending && !found.length) {
+    if (yn === "no") {
+      ctx.offer = "more";
+      return out(t.noProblem, { intent: "thanks", quick: t.quick.slice(0, 3) });
+    }
+    if (offered === "link") return out(t.human, { intent: "human", link: WA_LINK });
+    if (offered === "demo")
+      return svc
+        ? out(t.demo(svc.name[lang]), { link: url(svc.demo), quick: [t.q.price, t.q.trial] })
+        : out(t.demoAll, { link: url("/demo"), quick: t.quick.slice(0, 3) });
+    return out(t.askService, { quick: t.quick });
+  }
 
   // 1. Human support: never force more questions.
   if (general.has("human")) {
@@ -750,12 +785,16 @@ export function vaiAnswer(
     ctx.awaitQ = null;
     const q = nextQuestion(ctx, s, lang);
     if (q) return out(`${t.gotIt} ${q}`);
+    ctx.offer = "demo";
     return out(t.done(s.name[lang]), {
       link: url(s.demo),
       quick: [t.q.demo, t.q.trial, t.q.price],
     });
   }
-  if (general.has("thanks")) return out(t.thanks, { intent: "thanks", quick: t.quick.slice(0, 3) });
+  if (general.has("thanks")) {
+    ctx.offer = "more";
+    return out(t.thanks, { intent: "thanks", quick: t.quick.slice(0, 3) });
+  }
   if (general.has("greeting")) {
     const again = ctx.greeted;
     ctx.greeted = true;
@@ -764,9 +803,14 @@ export function vaiAnswer(
       : { reply: vaiGreeting(lang), ctx };
   }
   // 7. Not understood → one clarification, then offer the team.
+  // Varied: clarify with the service list → simple examples → offer the team → repeat.
   ctx.unknowns++;
-  if (ctx.unknowns >= 2)
-    return out(t.escalate, { intent: "unknown", link: WA_LINK, quick: [t.q.human] });
+  const step = (ctx.unknowns - 1) % 3;
+  if (step === 1) return out(t.unknown2, { intent: "unknown", quick: t.quick.slice(0, 3) });
+  if (step === 2) {
+    ctx.offer = "link";
+    return out(t.escalate, { intent: "unknown", quick: [t.q.human] });
+  }
   return out(t.unknown, { intent: "unknown", quick: t.quick.slice(0, 3) });
 }
 
