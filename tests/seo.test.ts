@@ -2,20 +2,41 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
-import { LOCALE_PATHS, langOfPath, localeHead, localeLinks, pageOf, SITE } from "../src/lib/seo.ts";
+import {
+  LOCALE_PATHS,
+  langOfPath,
+  localeHead,
+  localeLinks,
+  localePath,
+  pageOf,
+  SITE,
+  type LocalePage,
+} from "../src/lib/seo.ts";
+
+const PAGES = Object.keys(LOCALE_PATHS) as LocalePage[];
 
 test("locale paths map both ways", () => {
   assert.deepEqual(pageOf("/"), { page: "home", lang: "en" });
   assert.deepEqual(pageOf("/te"), { page: "home", lang: "te" });
   assert.deepEqual(pageOf("/hi/trial/"), { page: "trial", lang: "hi" });
-  assert.equal(pageOf("/services/voice-agent"), null);
+  assert.deepEqual(pageOf("/services/voice-agent"), { page: "voice-agent", lang: "en" });
+  assert.deepEqual(pageOf("/te/ai-chatbot-for-clinics-hyderabad"), { page: "clinics", lang: "te" });
+  assert.equal(pageOf("/privacy"), null);
   assert.equal(langOfPath("/te/trial"), "te");
   assert.equal(langOfPath("/terms"), "en"); // /terms is not Telugu
   assert.equal(langOfPath("/hindi"), "en");
 });
 
+test("in-site links keep the page language", () => {
+  assert.equal(localePath("/trial", "te"), "/te/trial");
+  assert.equal(localePath("/services/ai-video-ads", "hi"), "/hi/services/ai-video-ads");
+  assert.equal(localePath("/#pricing", "te"), "/te#pricing");
+  assert.equal(localePath("/privacy", "hi"), "/privacy"); // English-only page stays
+  assert.equal(localePath("/te/trial", "en"), "/trial");
+});
+
 test("canonical + hreflang alternates are complete and self-referencing", () => {
-  for (const page of ["home", "trial"] as const)
+  for (const page of PAGES)
     for (const lang of ["en", "te", "hi"] as const) {
       const links = localeLinks(page, lang);
       assert.equal(links[0].rel, "canonical");
@@ -38,7 +59,11 @@ test("sitemap lists every locale URL with hreflang", () => {
   assert.ok(xml.includes('hreflang="te-IN"') && xml.includes('hreflang="x-default"'));
 });
 
-test("locale route files exist", () => {
-  for (const f of ["te.index.tsx", "hi.index.tsx", "te.trial.tsx", "hi.trial.tsx"])
-    assert.ok(existsSync(new URL(`../src/routes/${f}`, import.meta.url)), f);
+test("every locale URL has a route file", () => {
+  const file = (p: string) => (p === "/" ? "index" : p.slice(1).replace(/\//g, "."));
+  for (const paths of Object.values(LOCALE_PATHS))
+    for (const p of Object.values(paths)) {
+      const f = ["/te", "/hi"].includes(p) ? `${p.slice(1)}.index` : file(p);
+      assert.ok(existsSync(new URL(`../src/routes/${f}.tsx`, import.meta.url)), f);
+    }
 });

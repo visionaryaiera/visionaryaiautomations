@@ -23,6 +23,8 @@ import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as HiIndexRouteImport } from './routes/hi.index'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as TeTrialRouteImport } from './routes/te.trial'
+import { Route as TeAiChatbotForRealEstateHyderabadRouteImport } from './routes/te.ai-chatbot-for-real-estate-hyderabad'
+import { Route as TeAiChatbotForClinicsHyderabadRouteImport } from './routes/te.ai-chatbot-for-clinics-hyderabad'
 import { Route as SettingsGithubRouteImport } from './routes/settings.github'
 import { Route as SettingsFormsRouteImport } from './routes/settings.forms'
 import { Route as SettingsAnalyticsRouteImport } from './routes/settings.analytics'
@@ -32,7 +34,19 @@ import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-vid
 import { Route as ServicesAiBusinessWebsiteRouteImport } from './routes/services.ai-business-website'
 import { Route as ServicesAiAutomationRouteImport } from './routes/services.ai-automation'
 import { Route as HiTrialRouteImport } from './routes/hi.trial'
+import { Route as HiAiChatbotForRealEstateHyderabadRouteImport } from './routes/hi.ai-chatbot-for-real-estate-hyderabad'
+import { Route as HiAiChatbotForClinicsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-clinics-hyderabad'
 import { Route as DemoModuleRouteImport } from './routes/demo.$module'
+import { Route as TeServicesWhatsappChatbotRouteImport } from './routes/te.services.whatsapp-chatbot'
+import { Route as TeServicesVoiceAgentRouteImport } from './routes/te.services.voice-agent'
+import { Route as TeServicesAiVideoAdsRouteImport } from './routes/te.services.ai-video-ads'
+import { Route as TeServicesAiBusinessWebsiteRouteImport } from './routes/te.services.ai-business-website'
+import { Route as TeServicesAiAutomationRouteImport } from './routes/te.services.ai-automation'
+import { Route as HiServicesWhatsappChatbotRouteImport } from './routes/hi.services.whatsapp-chatbot'
+import { Route as HiServicesVoiceAgentRouteImport } from './routes/hi.services.voice-agent'
+import { Route as HiServicesAiVideoAdsRouteImport } from './routes/hi.services.ai-video-ads'
+import { Route as HiServicesAiBusinessWebsiteRouteImport } from './routes/hi.services.ai-business-website'
+import { Route as HiServicesAiAutomationRouteImport } from './routes/hi.services.ai-automation'
 
 const TrialRoute = TrialRouteImport.update({
   id: '/trial',
@@ -106,6 +120,18 @@ const TeTrialRoute = TeTrialRouteImport.update({
   path: '/te/trial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeAiChatbotForRealEstateHyderabadRoute =
+  TeAiChatbotForRealEstateHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-real-estate-hyderabad',
+    path: '/te/ai-chatbot-for-real-estate-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeAiChatbotForClinicsHyderabadRoute =
+  TeAiChatbotForClinicsHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-clinics-hyderabad',
+    path: '/te/ai-chatbot-for-clinics-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const SettingsGithubRoute = SettingsGithubRouteImport.update({
   id: '/settings/github',
   path: '/settings/github',
@@ -152,9 +178,75 @@ const HiTrialRoute = HiTrialRouteImport.update({
   path: '/hi/trial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiAiChatbotForRealEstateHyderabadRoute =
+  HiAiChatbotForRealEstateHyderabadRouteImport.update({
+    id: '/hi/ai-chatbot-for-real-estate-hyderabad',
+    path: '/hi/ai-chatbot-for-real-estate-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HiAiChatbotForClinicsHyderabadRoute =
+  HiAiChatbotForClinicsHyderabadRouteImport.update({
+    id: '/hi/ai-chatbot-for-clinics-hyderabad',
+    path: '/hi/ai-chatbot-for-clinics-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DemoModuleRoute = DemoModuleRouteImport.update({
   id: '/demo/$module',
   path: '/demo/$module',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesWhatsappChatbotRoute =
+  TeServicesWhatsappChatbotRouteImport.update({
+    id: '/te/services/whatsapp-chatbot',
+    path: '/te/services/whatsapp-chatbot',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeServicesVoiceAgentRoute = TeServicesVoiceAgentRouteImport.update({
+  id: '/te/services/voice-agent',
+  path: '/te/services/voice-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesAiVideoAdsRoute = TeServicesAiVideoAdsRouteImport.update({
+  id: '/te/services/ai-video-ads',
+  path: '/te/services/ai-video-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesAiBusinessWebsiteRoute =
+  TeServicesAiBusinessWebsiteRouteImport.update({
+    id: '/te/services/ai-business-website',
+    path: '/te/services/ai-business-website',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeServicesAiAutomationRoute = TeServicesAiAutomationRouteImport.update({
+  id: '/te/services/ai-automation',
+  path: '/te/services/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiServicesWhatsappChatbotRoute =
+  HiServicesWhatsappChatbotRouteImport.update({
+    id: '/hi/services/whatsapp-chatbot',
+    path: '/hi/services/whatsapp-chatbot',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HiServicesVoiceAgentRoute = HiServicesVoiceAgentRouteImport.update({
+  id: '/hi/services/voice-agent',
+  path: '/hi/services/voice-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiServicesAiVideoAdsRoute = HiServicesAiVideoAdsRouteImport.update({
+  id: '/hi/services/ai-video-ads',
+  path: '/hi/services/ai-video-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiServicesAiBusinessWebsiteRoute =
+  HiServicesAiBusinessWebsiteRouteImport.update({
+    id: '/hi/services/ai-business-website',
+    path: '/hi/services/ai-business-website',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const HiServicesAiAutomationRoute = HiServicesAiAutomationRouteImport.update({
+  id: '/hi/services/ai-automation',
+  path: '/hi/services/ai-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -169,6 +261,8 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
+  '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -178,11 +272,23 @@ export interface FileRoutesByFullPath {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
+  '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
   '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/te/': typeof TeIndexRoute
+  '/hi/services/ai-automation': typeof HiServicesAiAutomationRoute
+  '/hi/services/ai-business-website': typeof HiServicesAiBusinessWebsiteRoute
+  '/hi/services/ai-video-ads': typeof HiServicesAiVideoAdsRoute
+  '/hi/services/voice-agent': typeof HiServicesVoiceAgentRoute
+  '/hi/services/whatsapp-chatbot': typeof HiServicesWhatsappChatbotRoute
+  '/te/services/ai-automation': typeof TeServicesAiAutomationRoute
+  '/te/services/ai-business-website': typeof TeServicesAiBusinessWebsiteRoute
+  '/te/services/ai-video-ads': typeof TeServicesAiVideoAdsRoute
+  '/te/services/voice-agent': typeof TeServicesVoiceAgentRoute
+  '/te/services/whatsapp-chatbot': typeof TeServicesWhatsappChatbotRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -195,6 +301,8 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
+  '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -204,11 +312,23 @@ export interface FileRoutesByTo {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
+  '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo': typeof DemoIndexRoute
   '/hi': typeof HiIndexRoute
   '/services': typeof ServicesIndexRoute
   '/te': typeof TeIndexRoute
+  '/hi/services/ai-automation': typeof HiServicesAiAutomationRoute
+  '/hi/services/ai-business-website': typeof HiServicesAiBusinessWebsiteRoute
+  '/hi/services/ai-video-ads': typeof HiServicesAiVideoAdsRoute
+  '/hi/services/voice-agent': typeof HiServicesVoiceAgentRoute
+  '/hi/services/whatsapp-chatbot': typeof HiServicesWhatsappChatbotRoute
+  '/te/services/ai-automation': typeof TeServicesAiAutomationRoute
+  '/te/services/ai-business-website': typeof TeServicesAiBusinessWebsiteRoute
+  '/te/services/ai-video-ads': typeof TeServicesAiVideoAdsRoute
+  '/te/services/voice-agent': typeof TeServicesVoiceAgentRoute
+  '/te/services/whatsapp-chatbot': typeof TeServicesWhatsappChatbotRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -222,6 +342,8 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
+  '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -231,11 +353,23 @@ export interface FileRoutesById {
   '/settings/analytics': typeof SettingsAnalyticsRoute
   '/settings/forms': typeof SettingsFormsRoute
   '/settings/github': typeof SettingsGithubRoute
+  '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
+  '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
   '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/te/': typeof TeIndexRoute
+  '/hi/services/ai-automation': typeof HiServicesAiAutomationRoute
+  '/hi/services/ai-business-website': typeof HiServicesAiBusinessWebsiteRoute
+  '/hi/services/ai-video-ads': typeof HiServicesAiVideoAdsRoute
+  '/hi/services/voice-agent': typeof HiServicesVoiceAgentRoute
+  '/hi/services/whatsapp-chatbot': typeof HiServicesWhatsappChatbotRoute
+  '/te/services/ai-automation': typeof TeServicesAiAutomationRoute
+  '/te/services/ai-business-website': typeof TeServicesAiBusinessWebsiteRoute
+  '/te/services/ai-video-ads': typeof TeServicesAiVideoAdsRoute
+  '/te/services/voice-agent': typeof TeServicesVoiceAgentRoute
+  '/te/services/whatsapp-chatbot': typeof TeServicesWhatsappChatbotRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -250,6 +384,8 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/ai-chatbot-for-clinics-hyderabad'
+    | '/hi/ai-chatbot-for-real-estate-hyderabad'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -259,11 +395,23 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/ai-chatbot-for-clinics-hyderabad'
+    | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
     | '/demo/'
     | '/hi/'
     | '/services/'
     | '/te/'
+    | '/hi/services/ai-automation'
+    | '/hi/services/ai-business-website'
+    | '/hi/services/ai-video-ads'
+    | '/hi/services/voice-agent'
+    | '/hi/services/whatsapp-chatbot'
+    | '/te/services/ai-automation'
+    | '/te/services/ai-business-website'
+    | '/te/services/ai-video-ads'
+    | '/te/services/voice-agent'
+    | '/te/services/whatsapp-chatbot'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,6 +424,8 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/ai-chatbot-for-clinics-hyderabad'
+    | '/hi/ai-chatbot-for-real-estate-hyderabad'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -285,11 +435,23 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/ai-chatbot-for-clinics-hyderabad'
+    | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
     | '/demo'
     | '/hi'
     | '/services'
     | '/te'
+    | '/hi/services/ai-automation'
+    | '/hi/services/ai-business-website'
+    | '/hi/services/ai-video-ads'
+    | '/hi/services/voice-agent'
+    | '/hi/services/whatsapp-chatbot'
+    | '/te/services/ai-automation'
+    | '/te/services/ai-business-website'
+    | '/te/services/ai-video-ads'
+    | '/te/services/voice-agent'
+    | '/te/services/whatsapp-chatbot'
   id:
     | '__root__'
     | '/'
@@ -302,6 +464,8 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/hi/ai-chatbot-for-clinics-hyderabad'
+    | '/hi/ai-chatbot-for-real-estate-hyderabad'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -311,11 +475,23 @@ export interface FileRouteTypes {
     | '/settings/analytics'
     | '/settings/forms'
     | '/settings/github'
+    | '/te/ai-chatbot-for-clinics-hyderabad'
+    | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
     | '/demo/'
     | '/hi/'
     | '/services/'
     | '/te/'
+    | '/hi/services/ai-automation'
+    | '/hi/services/ai-business-website'
+    | '/hi/services/ai-video-ads'
+    | '/hi/services/voice-agent'
+    | '/hi/services/whatsapp-chatbot'
+    | '/te/services/ai-automation'
+    | '/te/services/ai-business-website'
+    | '/te/services/ai-video-ads'
+    | '/te/services/voice-agent'
+    | '/te/services/whatsapp-chatbot'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -329,6 +505,8 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   TrialRoute: typeof TrialRoute
   DemoModuleRoute: typeof DemoModuleRoute
+  HiAiChatbotForClinicsHyderabadRoute: typeof HiAiChatbotForClinicsHyderabadRoute
+  HiAiChatbotForRealEstateHyderabadRoute: typeof HiAiChatbotForRealEstateHyderabadRoute
   HiTrialRoute: typeof HiTrialRoute
   ServicesAiAutomationRoute: typeof ServicesAiAutomationRoute
   ServicesAiBusinessWebsiteRoute: typeof ServicesAiBusinessWebsiteRoute
@@ -338,11 +516,23 @@ export interface RootRouteChildren {
   SettingsAnalyticsRoute: typeof SettingsAnalyticsRoute
   SettingsFormsRoute: typeof SettingsFormsRoute
   SettingsGithubRoute: typeof SettingsGithubRoute
+  TeAiChatbotForClinicsHyderabadRoute: typeof TeAiChatbotForClinicsHyderabadRoute
+  TeAiChatbotForRealEstateHyderabadRoute: typeof TeAiChatbotForRealEstateHyderabadRoute
   TeTrialRoute: typeof TeTrialRoute
   DemoIndexRoute: typeof DemoIndexRoute
   HiIndexRoute: typeof HiIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   TeIndexRoute: typeof TeIndexRoute
+  HiServicesAiAutomationRoute: typeof HiServicesAiAutomationRoute
+  HiServicesAiBusinessWebsiteRoute: typeof HiServicesAiBusinessWebsiteRoute
+  HiServicesAiVideoAdsRoute: typeof HiServicesAiVideoAdsRoute
+  HiServicesVoiceAgentRoute: typeof HiServicesVoiceAgentRoute
+  HiServicesWhatsappChatbotRoute: typeof HiServicesWhatsappChatbotRoute
+  TeServicesAiAutomationRoute: typeof TeServicesAiAutomationRoute
+  TeServicesAiBusinessWebsiteRoute: typeof TeServicesAiBusinessWebsiteRoute
+  TeServicesAiVideoAdsRoute: typeof TeServicesAiVideoAdsRoute
+  TeServicesVoiceAgentRoute: typeof TeServicesVoiceAgentRoute
+  TeServicesWhatsappChatbotRoute: typeof TeServicesWhatsappChatbotRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -445,6 +635,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/te/ai-chatbot-for-real-estate-hyderabad': {
+      id: '/te/ai-chatbot-for-real-estate-hyderabad'
+      path: '/te/ai-chatbot-for-real-estate-hyderabad'
+      fullPath: '/te/ai-chatbot-for-real-estate-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForRealEstateHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/ai-chatbot-for-clinics-hyderabad': {
+      id: '/te/ai-chatbot-for-clinics-hyderabad'
+      path: '/te/ai-chatbot-for-clinics-hyderabad'
+      fullPath: '/te/ai-chatbot-for-clinics-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForClinicsHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings/github': {
       id: '/settings/github'
       path: '/settings/github'
@@ -508,11 +712,95 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/hi/ai-chatbot-for-real-estate-hyderabad': {
+      id: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      path: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForRealEstateHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/ai-chatbot-for-clinics-hyderabad': {
+      id: '/hi/ai-chatbot-for-clinics-hyderabad'
+      path: '/hi/ai-chatbot-for-clinics-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-clinics-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForClinicsHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/$module': {
       id: '/demo/$module'
       path: '/demo/$module'
       fullPath: '/demo/$module'
       preLoaderRoute: typeof DemoModuleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/whatsapp-chatbot': {
+      id: '/te/services/whatsapp-chatbot'
+      path: '/te/services/whatsapp-chatbot'
+      fullPath: '/te/services/whatsapp-chatbot'
+      preLoaderRoute: typeof TeServicesWhatsappChatbotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/voice-agent': {
+      id: '/te/services/voice-agent'
+      path: '/te/services/voice-agent'
+      fullPath: '/te/services/voice-agent'
+      preLoaderRoute: typeof TeServicesVoiceAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-video-ads': {
+      id: '/te/services/ai-video-ads'
+      path: '/te/services/ai-video-ads'
+      fullPath: '/te/services/ai-video-ads'
+      preLoaderRoute: typeof TeServicesAiVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-business-website': {
+      id: '/te/services/ai-business-website'
+      path: '/te/services/ai-business-website'
+      fullPath: '/te/services/ai-business-website'
+      preLoaderRoute: typeof TeServicesAiBusinessWebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-automation': {
+      id: '/te/services/ai-automation'
+      path: '/te/services/ai-automation'
+      fullPath: '/te/services/ai-automation'
+      preLoaderRoute: typeof TeServicesAiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/whatsapp-chatbot': {
+      id: '/hi/services/whatsapp-chatbot'
+      path: '/hi/services/whatsapp-chatbot'
+      fullPath: '/hi/services/whatsapp-chatbot'
+      preLoaderRoute: typeof HiServicesWhatsappChatbotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/voice-agent': {
+      id: '/hi/services/voice-agent'
+      path: '/hi/services/voice-agent'
+      fullPath: '/hi/services/voice-agent'
+      preLoaderRoute: typeof HiServicesVoiceAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/ai-video-ads': {
+      id: '/hi/services/ai-video-ads'
+      path: '/hi/services/ai-video-ads'
+      fullPath: '/hi/services/ai-video-ads'
+      preLoaderRoute: typeof HiServicesAiVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/ai-business-website': {
+      id: '/hi/services/ai-business-website'
+      path: '/hi/services/ai-business-website'
+      fullPath: '/hi/services/ai-business-website'
+      preLoaderRoute: typeof HiServicesAiBusinessWebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/ai-automation': {
+      id: '/hi/services/ai-automation'
+      path: '/hi/services/ai-automation'
+      fullPath: '/hi/services/ai-automation'
+      preLoaderRoute: typeof HiServicesAiAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -529,6 +817,9 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   TrialRoute: TrialRoute,
   DemoModuleRoute: DemoModuleRoute,
+  HiAiChatbotForClinicsHyderabadRoute: HiAiChatbotForClinicsHyderabadRoute,
+  HiAiChatbotForRealEstateHyderabadRoute:
+    HiAiChatbotForRealEstateHyderabadRoute,
   HiTrialRoute: HiTrialRoute,
   ServicesAiAutomationRoute: ServicesAiAutomationRoute,
   ServicesAiBusinessWebsiteRoute: ServicesAiBusinessWebsiteRoute,
@@ -538,11 +829,24 @@ const rootRouteChildren: RootRouteChildren = {
   SettingsAnalyticsRoute: SettingsAnalyticsRoute,
   SettingsFormsRoute: SettingsFormsRoute,
   SettingsGithubRoute: SettingsGithubRoute,
+  TeAiChatbotForClinicsHyderabadRoute: TeAiChatbotForClinicsHyderabadRoute,
+  TeAiChatbotForRealEstateHyderabadRoute:
+    TeAiChatbotForRealEstateHyderabadRoute,
   TeTrialRoute: TeTrialRoute,
   DemoIndexRoute: DemoIndexRoute,
   HiIndexRoute: HiIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   TeIndexRoute: TeIndexRoute,
+  HiServicesAiAutomationRoute: HiServicesAiAutomationRoute,
+  HiServicesAiBusinessWebsiteRoute: HiServicesAiBusinessWebsiteRoute,
+  HiServicesAiVideoAdsRoute: HiServicesAiVideoAdsRoute,
+  HiServicesVoiceAgentRoute: HiServicesVoiceAgentRoute,
+  HiServicesWhatsappChatbotRoute: HiServicesWhatsappChatbotRoute,
+  TeServicesAiAutomationRoute: TeServicesAiAutomationRoute,
+  TeServicesAiBusinessWebsiteRoute: TeServicesAiBusinessWebsiteRoute,
+  TeServicesAiVideoAdsRoute: TeServicesAiVideoAdsRoute,
+  TeServicesVoiceAgentRoute: TeServicesVoiceAgentRoute,
+  TeServicesWhatsappChatbotRoute: TeServicesWhatsappChatbotRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

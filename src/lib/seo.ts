@@ -3,12 +3,27 @@
 import type { Lang } from "@/i18n";
 
 export const SITE = "https://www.visionaryaiautomations.com";
-export type LocalePage = "home" | "trial";
 
-export const LOCALE_PATHS: Record<LocalePage, Record<Lang, string>> = {
-  home: { en: "/", te: "/te", hi: "/hi" },
-  trial: { en: "/trial", te: "/te/trial", hi: "/hi/trial" },
-};
+/** English path of every page that has Telugu + Hindi versions. */
+const EN_PATHS = {
+  home: "/",
+  trial: "/trial",
+  "ai-automation": "/services/ai-automation",
+  "whatsapp-chatbot": "/services/whatsapp-chatbot",
+  "voice-agent": "/services/voice-agent",
+  "ai-business-website": "/services/ai-business-website",
+  "ai-video-ads": "/services/ai-video-ads",
+  clinics: "/ai-chatbot-for-clinics-hyderabad",
+  realestate: "/ai-chatbot-for-real-estate-hyderabad",
+} as const;
+export type LocalePage = keyof typeof EN_PATHS;
+
+export const LOCALE_PATHS = Object.fromEntries(
+  Object.entries(EN_PATHS).map(([page, en]) => [
+    page,
+    { en, te: en === "/" ? "/te" : `/te${en}`, hi: en === "/" ? "/hi" : `/hi${en}` },
+  ]),
+) as Record<LocalePage, Record<Lang, string>>;
 const HREFLANG: Record<Lang, string> = { en: "en-IN", te: "te-IN", hi: "hi-IN" };
 
 /** Which translated page + language a pathname is, or null for pages without locale URLs. */
@@ -18,6 +33,14 @@ export function pageOf(pathname: string): { page: LocalePage; lang: Lang } | nul
     for (const [lang, path] of Object.entries(paths) as [Lang, string][])
       if (path === p) return { page, lang };
   return null;
+}
+
+/** The same page in another language, for in-site links (pages without locale URLs stay as they are). */
+export function localePath(path: string, lang: Lang): string {
+  const [base, hash] = path.split("#");
+  const here = pageOf(base || "/");
+  const to = here ? LOCALE_PATHS[here.page][lang] : base;
+  return hash !== undefined ? `${to}#${hash}` : to;
 }
 
 /** Language of a URL (/te… → te, /hi… → hi, else en). */
@@ -38,7 +61,8 @@ export function localeLinks(page: LocalePage, lang: Lang) {
   ];
 }
 
-const META: Record<LocalePage, Record<"te" | "hi", { title: string; description: string }>> = {
+type Meta = { title: string; description: string };
+const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
   home: {
     te: {
       title: "Visionary AI Automations — హైదరాబాద్ AI చాట్‌బాట్ & WhatsApp ఆటోమేషన్ ఏజెన్సీ",
@@ -65,9 +89,10 @@ const META: Record<LocalePage, Record<"te" | "hi", { title: string; description:
   },
 };
 
-/** head() for a Telugu/Hindi page: translated title/description/OG + canonical + hreflang. */
-export function localeHead(page: LocalePage, lang: "te" | "hi") {
-  const { title, description } = META[page][lang];
+/** head() for a Telugu/Hindi page: translated title/description/OG + canonical + hreflang.
+ *  Service and industry pages pass their translated title/description as `meta`. */
+export function localeHead(page: LocalePage, lang: "te" | "hi", meta?: Meta) {
+  const { title, description } = meta ?? META[page]![lang];
   const url = SITE + LOCALE_PATHS[page][lang];
   return {
     meta: [
@@ -76,6 +101,7 @@ export function localeHead(page: LocalePage, lang: "te" | "hi") {
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
+      { property: "og:type", content: "website" },
       { property: "og:locale", content: lang === "te" ? "te_IN" : "hi_IN" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },

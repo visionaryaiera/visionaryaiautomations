@@ -7,6 +7,10 @@ export const TRANSLATED_FILES = [
   "src/components/site/Pricing.tsx",
   "src/components/site/WhatsAppButton.tsx",
   "src/routes/trial.tsx",
+  "src/components/site/ServicePage.tsx",
+  "src/components/site/IndustryPage.tsx",
+  "src/lib/services.ts",
+  "src/lib/serviceExtras.ts",
 ];
 
 export function keysIn(src) {

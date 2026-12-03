@@ -61,7 +61,7 @@ import { getServiceByKey } from "@/lib/services";
 import { ServiceVisual } from "./ServiceVisual";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { m, useLang, useT } from "@/i18n";
-import { LOCALE_PATHS } from "@/lib/seo";
+import { localePath } from "@/lib/seo";
 
 const nav = [
   { label: m("Services"), href: "#services" },
@@ -329,7 +329,7 @@ export default function Landing() {
   const t = useT();
   const lang = useLang();
   /** Same page in the current language (/trial → /te/trial on Telugu pages). */
-  const lp = (h: string) => (h === "/trial" ? LOCALE_PATHS.trial[lang] : h);
+  const lp = (h: string) => localePath(h, lang);
   const [scrolled, setScrolled] = useState(0);
   const [showTop, setShowTop] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -784,7 +784,7 @@ export default function Landing() {
                         />
                         {getServiceByKey(s.key) ? (
                           <a
-                            href={`/services/${getServiceByKey(s.key)!.slug}`}
+                            href={lp(`/services/${getServiceByKey(s.key)!.slug}`)}
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-all hover:border-accent-blue/40 hover:bg-white/10 hover:text-white"
                           >
                             {t("Learn More")}
@@ -1418,7 +1418,7 @@ function FooterCol({ title, links }: { title: string; links: { l: string; h: str
           <li key={it.l}>
             {it.h.startsWith("/") ? (
               <Link
-                to={it.h === "/trial" ? LOCALE_PATHS.trial[lang] : it.h}
+                to={localePath(it.h, lang)}
                 className="text-sm text-zinc-500 transition-colors hover:text-neutral-200"
               >
                 {t(it.l)}

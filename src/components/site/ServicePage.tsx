@@ -10,8 +10,11 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { LanguageSwitcher } from "./LanguageSwitcher";
 import { getFormUrl, trackFormClick } from "@/lib/forms";
 import type { ServiceMeta } from "@/lib/services";
+import { m, useLang, useT } from "@/i18n";
+import { LOCALE_PATHS } from "@/lib/seo";
 
 const accentClasses: Record<string, { text: string; bg: string; ring: string; grad: string }> = {
   blue: {
@@ -57,6 +60,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
   const formUrl = getFormUrl(service.key);
   const extra = SERVICE_EXTRAS[service.slug];
   const facts = extra?.facts ?? service.results;
+  const t = useT();
+  const lang = useLang();
+  // Prices stay as published; only the words around them are translated.
+  const unitText = (u: string) => (u.startsWith(" ") ? " " : "") + t(u.trim());
+  const priceText = (p: string) => p.replace(/^from /, `${t(m("from"))} `);
+  // Units used in serviceExtras: m("setup") m("one-time") m("/video") m("/month")
 
   useEffect(() => {
     trackServiceView(service.slug);
@@ -66,10 +75,10 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
     <div className="flex flex-col items-start gap-3">
       <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
         <Link
-          to="/trial"
+          to={LOCALE_PATHS.trial[lang]}
           className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-[#25D366]/60 transition hover:bg-[#20BF5B]"
         >
-          <Sparkles className="size-3.5" /> Start 3-day free trial
+          <Sparkles className="size-3.5" /> {t("Start 3-day free trial")}
         </Link>
         <WhatsAppButton
           serviceKey={service.key}
@@ -84,7 +93,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           onClick={() => trackFormClick(`service-page-${service.slug}`, service.key)}
           className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-colors hover:bg-white/10"
         >
-          Send requirements
+          {t("Send requirements")}
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
@@ -93,7 +102,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
           <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
         </span>
-        Typically replies within minutes
+        {t("Typically replies within minutes")}
       </span>
     </div>
   );
@@ -104,7 +113,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-canvas/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
           <Link
-            to="/"
+            to={LOCALE_PATHS.home[lang]}
             className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white"
           >
             <img
@@ -114,13 +123,16 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
             />
             Visionary AI
           </Link>
-          <Link
-            to="/"
-            className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white"
-          >
-            <ArrowLeft className="size-3.5" />
-            Back to home
-          </Link>
+          <div className="flex items-center gap-3">
+            <LanguageSwitcher />
+            <Link
+              to={LOCALE_PATHS.home[lang]}
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 hover:text-white"
+            >
+              <ArrowLeft className="size-3.5" />
+              {t("Back to home")}
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -140,13 +152,13 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               className={`inline-flex items-center gap-2 rounded-full ${accent.bg} ${accent.text} px-3 py-1.5 text-xs font-medium ring-1 ${accent.ring}`}
             >
               <Icon className="size-3.5" />
-              {service.hero.kicker}
+              {t(service.hero.kicker)}
             </div>
             <h1 className="mt-6 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              {service.hero.title}
+              {t(service.hero.title)}
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-              {service.hero.subtitle}
+              {t(service.hero.subtitle)}
             </p>
             <div className="mt-8">{ctaRow}</div>
           </motion.div>
@@ -168,8 +180,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-6 py-10 sm:grid-cols-3">
           {facts.map((r) => (
             <div key={r.label} className="text-center sm:text-left">
-              <div className={`text-3xl font-semibold ${accent.text} sm:text-4xl`}>{r.value}</div>
-              <div className="mt-1 text-xs uppercase tracking-widest text-zinc-500">{r.label}</div>
+              <div className={`text-3xl font-semibold ${accent.text} sm:text-4xl`}>
+                {t(r.value)}
+              </div>
+              <div className="mt-1 text-xs uppercase tracking-widest text-zinc-500">
+                {t(r.label)}
+              </div>
             </div>
           ))}
         </div>
@@ -179,9 +195,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       {extra && (
         <section className="mx-auto max-w-6xl px-6 pt-20">
           <div className="max-w-2xl">
-            <div className="text-xs uppercase tracking-widest text-zinc-500">The problem</div>
+            <div className="text-xs uppercase tracking-widest text-zinc-500">
+              {t("The problem")}
+            </div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Sound familiar?
+              {t("Sound familiar?")}
             </h2>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
@@ -191,8 +209,8 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                 className="rounded-2xl border border-rose-500/15 bg-rose-500/5 p-6"
               >
                 <AlertTriangle className="size-5 text-rose-400" />
-                <div className="mt-3 text-base font-semibold text-white">{p.title}</div>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{p.desc}</p>
+                <div className="mt-3 text-base font-semibold text-white">{t(p.title)}</div>
+                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t(p.desc)}</p>
               </div>
             ))}
           </div>
@@ -205,35 +223,35 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           <section className="mx-auto max-w-6xl px-6 pt-20">
             <div className="max-w-2xl">
               <div className="text-xs uppercase tracking-widest text-zinc-500">
-                Before &amp; after
+                {t("Before & after")}
               </div>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                What changes for your business.
+                {t("What changes for your business.")}
               </h2>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
               <div className="rounded-3xl border border-white/5 bg-surface p-6">
                 <div className="text-sm font-semibold uppercase tracking-widest text-rose-400">
-                  Before
+                  {t("Before")}
                 </div>
                 <ul className="mt-4 space-y-3">
                   {extra.before.map((b) => (
                     <li key={b} className="flex items-start gap-3 text-sm text-zinc-400">
                       <X className="mt-0.5 size-4 shrink-0 text-rose-400" />
-                      {b}
+                      {t(b)}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="rounded-3xl border border-[#25D366]/30 bg-[#25D366]/5 p-6">
                 <div className="text-sm font-semibold uppercase tracking-widest text-[#25D366]">
-                  After
+                  {t("After")}
                 </div>
                 <ul className="mt-4 space-y-3">
                   {extra.after.map((a) => (
                     <li key={a} className="flex items-start gap-3 text-sm text-zinc-200">
                       <Check className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-                      {a}
+                      {t(a)}
                     </li>
                   ))}
                 </ul>
@@ -244,9 +262,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           {/* Step by step */}
           <section className="mx-auto max-w-6xl px-6 pt-20">
             <div className="max-w-2xl">
-              <div className="text-xs uppercase tracking-widest text-zinc-500">Step by step</div>
+              <div className="text-xs uppercase tracking-widest text-zinc-500">
+                {t("Step by step")}
+              </div>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                What happens for every customer.
+                {t("What happens for every customer.")}
               </h2>
             </div>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -260,8 +280,8 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                   >
                     {i + 1}
                   </div>
-                  <div className="mt-4 text-base font-semibold text-white">{j.title}</div>
-                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{j.desc}</p>
+                  <div className="mt-4 text-base font-semibold text-white">{t(j.title)}</div>
+                  <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t(j.desc)}</p>
                 </li>
               ))}
             </ol>
@@ -270,12 +290,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           {/* Showcase */}
           <section className="mx-auto max-w-6xl px-6 pt-20">
             <div className="max-w-2xl">
-              <div className="text-xs uppercase tracking-widest text-zinc-500">Showcase</div>
+              <div className="text-xs uppercase tracking-widest text-zinc-500">{t("Showcase")}</div>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                See what you get.
+                {t("See what you get.")}
               </h2>
               <p className="mt-3 text-sm text-zinc-400">
-                Sample screens with demo data. Your version uses your own business details.
+                {t("Sample screens with demo data. Your version uses your own business details.")}
               </p>
             </div>
             <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -286,7 +306,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                 >
                   <img
                     src={sh.src}
-                    alt={sh.title}
+                    alt={t(sh.title)}
                     width={1200}
                     height={750}
                     loading="lazy"
@@ -294,8 +314,8 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                     className="w-full"
                   />
                   <figcaption className="p-5">
-                    <div className="text-base font-semibold text-white">{sh.title}</div>
-                    <p className="mt-1 text-sm text-zinc-400">{sh.desc}</p>
+                    <div className="text-base font-semibold text-white">{t(sh.title)}</div>
+                    <p className="mt-1 text-sm text-zinc-400">{t(sh.desc)}</p>
                   </figcaption>
                 </figure>
               ))}
@@ -307,12 +327,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       {/* How it works */}
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="max-w-2xl">
-          <div className="text-xs uppercase tracking-widest text-zinc-500">How it works</div>
+          <div className="text-xs uppercase tracking-widest text-zinc-500">{t("How it works")}</div>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            From brief to live in weeks.
+            {t("From brief to live in weeks.")}
           </h2>
           <p className="mt-3 text-sm text-zinc-400">
-            A clear, low-risk process: try it free first, go live only when you're happy.
+            {t("A clear, low-risk process: try it free first, go live only when you're happy.")}
           </p>
         </div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -322,8 +342,8 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               className="rounded-2xl border border-white/5 bg-surface p-6 transition-colors hover:border-white/10"
             >
               <div className={`text-xs font-mono ${accent.text}`}>{w.step}</div>
-              <div className="mt-3 text-base font-semibold text-white">{w.title}</div>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{w.desc}</p>
+              <div className="mt-3 text-base font-semibold text-white">{t(w.title)}</div>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">{t(w.desc)}</p>
             </div>
           ))}
         </div>
@@ -333,9 +353,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       <section className="mx-auto max-w-6xl px-6 pb-20">
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
-            <div className="text-xs uppercase tracking-widest text-zinc-500">Business benefits</div>
+            <div className="text-xs uppercase tracking-widest text-zinc-500">
+              {t("Business benefits")}
+            </div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Built for outcomes, not vanity metrics.
+              {t("Built for outcomes, not vanity metrics.")}
             </h2>
             <div className="mt-8 space-y-5">
               {service.benefits.map((b) => (
@@ -346,17 +368,19 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                     <Check className="size-4" />
                   </div>
                   <div>
-                    <div className="text-base font-semibold text-white">{b.title}</div>
-                    <div className="mt-1 text-sm text-zinc-400">{b.desc}</div>
+                    <div className="text-base font-semibold text-white">{t(b.title)}</div>
+                    <div className="mt-1 text-sm text-zinc-400">{t(b.desc)}</div>
                   </div>
                 </div>
               ))}
             </div>
           </div>
           <div>
-            <div className="text-xs uppercase tracking-widest text-zinc-500">What you get</div>
+            <div className="text-xs uppercase tracking-widest text-zinc-500">
+              {t("What you get")}
+            </div>
             <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-              Every feature, out of the box.
+              {t("Every feature, out of the box.")}
             </h2>
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
               {service.features.map((f) => (
@@ -365,7 +389,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                   className="flex items-center gap-2 rounded-xl border border-white/5 bg-surface/60 px-3 py-3 text-sm text-zinc-200"
                 >
                   <Check className={`size-4 ${accent.text}`} />
-                  {f}
+                  {t(f)}
                 </div>
               ))}
             </div>
@@ -377,14 +401,16 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
         <>
           {/* Who it's for */}
           <section className="mx-auto max-w-6xl px-6 pb-20">
-            <div className="text-xs uppercase tracking-widest text-zinc-500">Who it's for</div>
+            <div className="text-xs uppercase tracking-widest text-zinc-500">
+              {t("Who it's for")}
+            </div>
             <div className="mt-4 flex flex-wrap gap-2">
               {extra.industries.map((i) => (
                 <span
                   key={i}
                   className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-200"
                 >
-                  <Building2 className={`size-3.5 ${accent.text}`} /> {i}
+                  <Building2 className={`size-3.5 ${accent.text}`} /> {t(i)}
                 </span>
               ))}
             </div>
@@ -393,12 +419,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           {/* Pricing */}
           <section id="pricing" className="mx-auto max-w-6xl px-6 pb-20 scroll-mt-24">
             <div className="max-w-2xl">
-              <div className="text-xs uppercase tracking-widest text-zinc-500">Pricing</div>
+              <div className="text-xs uppercase tracking-widest text-zinc-500">{t("Pricing")}</div>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                Simple, transparent pricing.
+                {t("Simple, transparent pricing.")}
               </h2>
               <p className="mt-3 text-sm text-zinc-400">
-                Tailored AI Solutions. Exclusive Business Benefits. No lock-in.
+                {t("Tailored AI Solutions. Exclusive Business Benefits. No lock-in.")}
               </p>
             </div>
             <div className="mt-10 grid gap-4 md:grid-cols-2">
@@ -407,17 +433,19 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                   key={p.name}
                   className={`flex flex-col rounded-3xl border p-6 ${p.featured ? "border-accent-blue/40 bg-gradient-to-b from-accent-blue/10 to-surface" : "border-white/5 bg-surface"}`}
                 >
-                  <div className="text-lg font-semibold text-white">{p.name}</div>
+                  <div className="text-lg font-semibold text-white">{t(p.name)}</div>
                   <div className="mt-3 text-3xl font-semibold tracking-tight">
-                    {p.price}
-                    {p.unit && <span className="text-sm font-normal text-zinc-400">{p.unit}</span>}
+                    {priceText(p.price)}
+                    {p.unit && (
+                      <span className="text-sm font-normal text-zinc-400">{unitText(p.unit)}</span>
+                    )}
                   </div>
-                  {p.note && <div className="mt-1 text-xs text-zinc-400">{p.note}</div>}
+                  {p.note && <div className="mt-1 text-xs text-zinc-400">{t(p.note)}</div>}
                   <ul className="mt-6 flex-1 space-y-2 text-sm text-zinc-300">
                     {p.perks.map((x) => (
                       <li key={x} className="flex items-start gap-2">
                         <Check className={`mt-0.5 size-4 shrink-0 ${accent.text}`} />
-                        {x}
+                        {t(x)}
                       </li>
                     ))}
                   </ul>
@@ -425,7 +453,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                     <WhatsAppButton
                       serviceKey={service.key}
                       source={`service-pricing-${service.slug}`}
-                      label={`Get ${p.name}`}
+                      label={t("Get {name}").replace("{name}", t(p.name))}
                       variant={p.featured ? "primary" : "ghost"}
                       fullWidth
                     />
@@ -434,11 +462,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               ))}
             </div>
             <p className="mt-4 text-xs text-zinc-500">
-              Compare all plans on the{" "}
-              <Link to="/" hash="pricing" className="underline">
-                pricing page
+              {t("Compare all plans on the")}{" "}
+              <Link to={LOCALE_PATHS.home[lang]} hash="pricing" className="underline">
+                {t("pricing page")}
               </Link>
-              . Meta WhatsApp & call charges billed at cost.
+              . {t("Meta WhatsApp & call charges billed at cost.")}
             </p>
           </section>
         </>
@@ -447,9 +475,9 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
       {/* FAQ */}
       <section className="mx-auto max-w-3xl px-6 pb-20">
         <div className="text-center">
-          <div className="text-xs uppercase tracking-widest text-zinc-500">FAQ</div>
+          <div className="text-xs uppercase tracking-widest text-zinc-500">{t("FAQ")}</div>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Answers before you ask.
+            {t("Answers before you ask.")}
           </h2>
         </div>
         <Accordion type="single" collapsible className="mt-10 space-y-3">
@@ -460,9 +488,9 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               className="rounded-2xl border border-white/5 bg-surface px-5"
             >
               <AccordionTrigger className="text-left text-sm font-medium text-neutral-100 hover:no-underline">
-                {f.q}
+                {t(f.q)}
               </AccordionTrigger>
-              <AccordionContent className="text-sm text-zinc-400">{f.a}</AccordionContent>
+              <AccordionContent className="text-sm text-zinc-400">{t(f.a)}</AccordionContent>
             </AccordionItem>
           ))}
         </Accordion>
@@ -475,10 +503,15 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
         />
         <div className="relative mx-auto max-w-4xl px-6 py-20 text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-            Ready to launch your {service.name.toLowerCase()}?
+            {t("Ready to launch your {name}?").replace(
+              "{name}",
+              lang === "en" ? service.name.toLowerCase() : t(service.name),
+            )}
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-sm text-zinc-400 sm:text-base">
-            Try it free for 3 days, trained on your own business — or chat with us on WhatsApp.
+            {t(
+              "Try it free for 3 days, trained on your own business — or chat with us on WhatsApp.",
+            )}
           </p>
           <div className="mt-8 flex justify-center">{ctaRow}</div>
         </div>
@@ -509,13 +542,14 @@ function ServiceMock({ service }: { service: ServiceMeta }) {
 }
 
 function MockShell({ title, children }: { title: string; children: React.ReactNode }) {
+  const t = useT();
   return (
     <div className="overflow-hidden rounded-2xl bg-[#0a0a0a] ring-1 ring-white/5">
       <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
         <span className="size-2.5 rounded-full bg-red-500/70" />
         <span className="size-2.5 rounded-full bg-yellow-500/70" />
         <span className="size-2.5 rounded-full bg-green-500/70" />
-        <span className="ml-3 text-xs text-zinc-500">{title}</span>
+        <span className="ml-3 text-xs text-zinc-500">{t(title)}</span>
       </div>
       <div className="p-6">{children}</div>
     </div>
@@ -523,7 +557,8 @@ function MockShell({ title, children }: { title: string; children: React.ReactNo
 }
 
 function AutomationMock() {
-  const nodes = ["Lead form", "AI Qualifier", "CRM sync", "WhatsApp", "Slack alert"];
+  const t = useT();
+  const nodes = [m("Lead form"), m("AI Qualifier"), m("CRM sync"), "WhatsApp", m("Slack alert")];
   return (
     <MockShell title="n8n workflow — Lead Automation">
       <div className="flex flex-wrap items-center justify-center gap-3">
@@ -535,7 +570,7 @@ function AutomationMock() {
               transition={{ delay: i * 0.15, duration: 0.4 }}
               className="rounded-xl border border-accent-blue/30 bg-accent-blue/10 px-4 py-2.5 text-xs font-medium text-accent-blue"
             >
-              {n}
+              {t(n)}
             </motion.div>
             {i < nodes.length - 1 && (
               <motion.div
@@ -550,13 +585,13 @@ function AutomationMock() {
       </div>
       <div className="mt-6 grid grid-cols-3 gap-3">
         {[
-          { l: "Leads processed", v: "1,284" },
-          { l: "Response time", v: "22s" },
-          { l: "Success rate", v: "98.4%" },
+          { l: m("Leads processed"), v: "1,284" },
+          { l: m("Response time"), v: "22s" },
+          { l: m("Success rate"), v: "98.4%" },
         ].map((s) => (
           <div key={s.l} className="rounded-lg border border-white/5 bg-white/5 p-3">
             <div className="text-lg font-semibold text-white">{s.v}</div>
-            <div className="text-[10px] uppercase tracking-widest text-zinc-500">{s.l}</div>
+            <div className="text-[10px] uppercase tracking-widest text-zinc-500">{t(s.l)}</div>
           </div>
         ))}
       </div>
@@ -565,29 +600,30 @@ function AutomationMock() {
 }
 
 function ChatbotMock() {
+  const t = useT();
   const messages: { from: "bot" | "user"; text: string }[] = [
-    { from: "user", text: "Hi, do you have appointments today?" },
-    { from: "bot", text: "Yes! I have 3:00 PM or 5:30 PM open. Which works?" },
-    { from: "user", text: "5:30 PM please" },
-    { from: "bot", text: "Booked ✅ Reminder sent. Anything else?" },
+    { from: "user", text: m("Hi, do you have appointments today?") },
+    { from: "bot", text: m("Yes! I have 3:00 PM or 5:30 PM open. Which works?") },
+    { from: "user", text: m("5:30 PM please") },
+    { from: "bot", text: m("Booked ✅ Reminder sent. Anything else?") },
   ];
   return (
     <MockShell title="WhatsApp — Live Chat">
       <div className="mx-auto max-w-md space-y-2">
-        {messages.map((m, i) => (
+        {messages.map((msg, i) => (
           <motion.div
             key={i}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.3, duration: 0.3 }}
-            className={`flex ${m.from === "user" ? "justify-end" : "justify-start"}`}
+            className={`flex ${msg.from === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
               className={`max-w-[80%] rounded-2xl px-4 py-2.5 text-sm ${
-                m.from === "user" ? "bg-[#25D366] text-white" : "bg-white/10 text-neutral-100"
+                msg.from === "user" ? "bg-[#25D366] text-white" : "bg-white/10 text-neutral-100"
               }`}
             >
-              {m.text}
+              {t(msg.text)}
             </div>
           </motion.div>
         ))}
@@ -597,6 +633,7 @@ function ChatbotMock() {
 }
 
 function VoiceMock() {
+  const t = useT();
   return (
     <MockShell title="AI Voice Agent — Live Call">
       <div className="flex flex-col items-center gap-6 py-6">
@@ -620,8 +657,8 @@ function VoiceMock() {
           ))}
         </div>
         <div className="text-center">
-          <div className="text-sm font-medium text-white">Speaking with Priya</div>
-          <div className="text-xs text-zinc-500">Inbound reception · 00:47</div>
+          <div className="text-sm font-medium text-white">{t("Speaking with Priya")}</div>
+          <div className="text-xs text-zinc-500">{t("Inbound reception")} · 00:47</div>
         </div>
       </div>
     </MockShell>

@@ -372,4 +372,638 @@ export const hi: Record<string, string> = {
   "We only use your details to run this trial. One free trial per business. See our":
     "आपकी जानकारी सिर्फ़ इस ट्रायल के लिए इस्तेमाल होती है। हर बिज़नेस के लिए एक फ्री ट्रायल। देखें हमारी",
   "privacy policy": "प्राइवेसी पॉलिसी",
+  // Service & industry pages (Phase 3c)
+  from: "से शुरू",
+  setup: "सेटअप",
+  "one-time": "एक बार",
+  "/video": "/वीडियो",
+  "/month": "/महीना",
+  "Send requirements": "अपनी ज़रूरतें भेजें",
+  "The problem": "समस्या",
+  "Sound familiar?": "क्या आपके साथ भी ऐसा होता है?",
+  "Before & after": "पहले और बाद में",
+  "What changes for your business.": "आपके बिज़नेस में क्या बदलता है।",
+  Before: "पहले",
+  After: "बाद में",
+  "Step by step": "स्टेप बाय स्टेप",
+  "What happens for every customer.": "हर कस्टमर के साथ क्या होता है।",
+  "See what you get.": "देखिए आपको क्या मिलता है।",
+  "Sample screens with demo data. Your version uses your own business details.":
+    "डेमो डेटा वाली सैंपल स्क्रीन। आपके वर्ज़न में आपके अपने बिज़नेस की जानकारी होगी।",
+  "How it works": "यह कैसे काम करता है",
+  "From brief to live in weeks.": "ज़रूरत बताने से लाइव होने तक, कुछ ही हफ़्तों में।",
+  "A clear, low-risk process: try it free first, go live only when you're happy.":
+    "साफ़ और कम जोखिम वाला प्रोसेस: पहले फ्री में आज़माएँ, पसंद आए तभी लाइव करें।",
+  "Business benefits": "बिज़नेस फ़ायदे",
+  "Built for outcomes, not vanity metrics.": "दिखावे के लिए नहीं, नतीजों के लिए बना।",
+  "What you get": "आपको क्या मिलता है",
+  "Every feature, out of the box.": "सभी फ़ीचर, पहले दिन से।",
+  "Who it's for": "किसके लिए",
+  "Simple, transparent pricing.": "सरल, पारदर्शी कीमतें।",
+  "Tailored AI Solutions. Exclusive Business Benefits. No lock-in.":
+    "आपके लिए बने AI सॉल्यूशन। खास बिज़नेस फ़ायदे। कोई लॉक-इन नहीं।",
+  "Get {name}": "{name} लें",
+  "Compare all plans on the": "सभी प्लान की तुलना करें:",
+  "pricing page": "प्राइसिंग पेज",
+  "Meta WhatsApp & call charges billed at cost.":
+    "Meta WhatsApp और कॉल चार्ज असल लागत पर बिल होते हैं।",
+  "Answers before you ask.": "पूछने से पहले जवाब।",
+  "Ready to launch your {name}?": "क्या आप अपना {name} शुरू करने के लिए तैयार हैं?",
+  "Try it free for 3 days, trained on your own business — or chat with us on WhatsApp.":
+    "आपके अपने बिज़नेस पर ट्रेन किया हुआ, 3 दिन फ्री में आज़माएँ — या WhatsApp पर हमसे चैट करें।",
+  "Lead form": "लीड फ़ॉर्म",
+  "AI Qualifier": "AI क्वालिफ़ायर",
+  "CRM sync": "CRM सिंक",
+  "Slack alert": "Slack अलर्ट",
+  "Leads processed": "प्रोसेस हुई लीड",
+  "Response time": "रिस्पॉन्स टाइम",
+  "Success rate": "सक्सेस रेट",
+  "Hi, do you have appointments today?": "हाय, क्या आज अपॉइंटमेंट मिल सकता है?",
+  "Yes! I have 3:00 PM or 5:30 PM open. Which works?":
+    "हाँ! 3:00 PM या 5:30 PM खाली है। कौन सा ठीक रहेगा?",
+  "5:30 PM please": "5:30 PM प्लीज़",
+  "Booked ✅ Reminder sent. Anything else?": "बुक हो गया ✅ रिमाइंडर भेज दिया। और कुछ?",
+  "Speaking with Priya": "प्रिया से बात हो रही है",
+  "Inbound reception": "इनबाउंड रिसेप्शन",
+  "n8n workflow — Lead Automation": "n8n वर्कफ़्लो — लीड ऑटोमेशन",
+  "WhatsApp — Live Chat": "WhatsApp — लाइव चैट",
+  "AI Voice Agent — Live Call": "AI वॉइस एजेंट — लाइव कॉल",
+  "Ad variants — Meta / YouTube / LinkedIn": "ऐड वेरिएंट — Meta / YouTube / LinkedIn",
+  "AI WhatsApp Chatbot for Clinics & Hospitals in Hyderabad — Visionary AI":
+    "हैदराबाद के क्लिनिक और हॉस्पिटल के लिए AI WhatsApp चैटबॉट — Visionary AI",
+  "AI WhatsApp assistant for clinics, dental and hospitals in Hyderabad: answers fees and timings in Telugu, English & Hindi, books appointments and sends reminders 24/7. Free 3-day trial.":
+    "हैदराबाद के क्लिनिक, डेंटल और हॉस्पिटल के लिए AI WhatsApp असिस्टेंट: तेलुगु, अंग्रेज़ी और हिंदी में फ़ीस और टाइमिंग बताता है, अपॉइंटमेंट बुक करता है और 24/7 रिमाइंडर भेजता है। 3 दिन का फ्री ट्रायल।",
+  "For clinics · dental · hospitals · diagnostics":
+    "क्लिनिक · डेंटल · हॉस्पिटल · डायग्नोस्टिक्स के लिए",
+  "An AI front desk for your clinic – on WhatsApp, 24/7":
+    "आपके क्लिनिक के लिए AI फ्रंट डेस्क – WhatsApp पर, 24/7",
+  "Patients ask fees, doctor timings and location at any hour. Your AI assistant answers in Telugu, English or Hindi, books the appointment and sends a reminder – while your staff focus on patients.":
+    "मरीज़ किसी भी समय फ़ीस, डॉक्टर की टाइमिंग और लोकेशन पूछते हैं। आपका AI असिस्टेंट तेलुगु, अंग्रेज़ी या हिंदी में जवाब देता है, अपॉइंटमेंट बुक करता है और रिमाइंडर भेजता है – और आपका स्टाफ़ मरीज़ों पर ध्यान देता है।",
+  "Night enquiries answered next morning": "रात की पूछताछ का जवाब अगली सुबह",
+  "Front desk repeats fees & timings all day": "फ्रंट डेस्क दिन भर फ़ीस और टाइमिंग दोहराता है",
+  "No-shows from forgotten appointments": "भूले हुए अपॉइंटमेंट से मरीज़ नहीं आते",
+  "Leads from ads lost in the chat list": "ऐड से आई लीड चैट लिस्ट में खो जाती हैं",
+  "Every patient answered in seconds, 24/7": "हर मरीज़ को सेकंडों में जवाब, 24/7",
+  "Fees, doctors, timings & location answered automatically":
+    "फ़ीस, डॉक्टर, टाइमिंग और लोकेशन का जवाब अपने-आप",
+  "Reminders before every appointment": "हर अपॉइंटमेंट से पहले रिमाइंडर",
+  "Every enquiry tracked with its source": "हर पूछताछ उसके सोर्स के साथ ट्रैक",
+  "Appointment booking": "अपॉइंटमेंट बुकिंग",
+  "Patient picks a day and time; confirmation and calendar link are sent automatically.":
+    "मरीज़ दिन और समय चुनते हैं; कन्फ़र्मेशन और कैलेंडर लिंक अपने-आप भेजे जाते हैं।",
+  "Telugu, English & Hindi": "तेलुगु, अंग्रेज़ी और हिंदी",
+  "Replies in the language the patient writes in – just like your receptionist.":
+    "मरीज़ जिस भाषा में लिखें उसी में जवाब – बिल्कुल आपके रिसेप्शनिस्ट की तरह।",
+  "Reminders & follow-ups": "रिमाइंडर और फ़ॉलो-अप",
+  "Automatic reminders cut no-shows; follow-ups for check-ups and recalls.":
+    "ऑटोमैटिक रिमाइंडर से न आने वाले मरीज़ कम होते हैं; चेकअप और रीकॉल के लिए फ़ॉलो-अप।",
+  "Google reviews": "Google रिव्यू",
+  "Happy patients get a review link after their visit to grow your rating.":
+    "संतुष्ट मरीज़ों को विज़िट के बाद रिव्यू लिंक मिलता है, जिससे आपकी रेटिंग बढ़ती है।",
+  "Patient books an appointment at 10:42 PM": "रात 10:42 बजे मरीज़ ने अपॉइंटमेंट बुक किया",
+  "Every enquiry scored and tracked": "हर पूछताछ का स्कोर और ट्रैकिंग",
+  "Will it give medical advice?": "क्या यह मेडिकल सलाह देगा?",
+  "No. It answers practical questions (fees, timings, doctors, location, booking) and hands anything medical to your team.":
+    "नहीं। यह सिर्फ़ व्यावहारिक सवालों (फ़ीस, टाइमिंग, डॉक्टर, लोकेशन, बुकिंग) का जवाब देता है और मेडिकल बातें आपकी टीम को सौंप देता है।",
+  "Does it work with our existing WhatsApp number?":
+    "क्या यह हमारे मौजूदा WhatsApp नंबर पर काम करेगा?",
+  "Yes – after the free trial we connect it to your clinic's WhatsApp Business number using the official Meta API.":
+    "हाँ – फ्री ट्रायल के बाद हम इसे ऑफ़िशियल Meta API से आपके क्लिनिक के WhatsApp Business नंबर से जोड़ते हैं।",
+  "How much does it cost?": "इसकी कीमत कितनी है?",
+  "Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.":
+    "सेटअप {starter} से शुरू (एक बार), साथ में एक छोटा मासिक सपोर्ट प्लान — जो आपके पर्सनल कोटेशन में बताया जाएगा।",
+  "AI WhatsApp Chatbot for Real Estate in Hyderabad — Visionary AI":
+    "हैदराबाद रियल एस्टेट के लिए AI WhatsApp चैटबॉट — Visionary AI",
+  "AI WhatsApp assistant for builders and real estate agents in Hyderabad: replies to ad leads in seconds, qualifies budget & BHK, books site visits and routes hot buyers to your sales team. Free 3-day trial.":
+    "हैदराबाद के बिल्डर और रियल एस्टेट एजेंट के लिए AI WhatsApp असिस्टेंट: ऐड लीड को सेकंडों में जवाब, बजट और BHK क्वालिफ़ाई, साइट विज़िट बुकिंग और हॉट बायर आपकी सेल्स टीम तक। 3 दिन का फ्री ट्रायल।",
+  "For builders · developers · real estate agents": "बिल्डर · डेवलपर · रियल एस्टेट एजेंट के लिए",
+  "Turn every property enquiry into a site visit – automatically":
+    "हर प्रॉपर्टी पूछताछ को साइट विज़िट में बदलें – अपने-आप",
+  "Leads from Meta ads and portals go cold in minutes. Your AI assistant replies instantly in Telugu or English, asks budget, BHK and location, books the site visit and alerts your sales team about hot buyers.":
+    "Meta ऐड और पोर्टल से आई लीड मिनटों में ठंडी पड़ जाती हैं। आपका AI असिस्टेंट तेलुगु या अंग्रेज़ी में तुरंत जवाब देता है, बजट, BHK और लोकेशन पूछता है, साइट विज़िट बुक करता है और हॉट बायर के बारे में आपकी सेल्स टीम को अलर्ट करता है।",
+  "Ad leads wait hours for a reply": "ऐड लीड जवाब के लिए घंटों इंतज़ार करती हैं",
+  "Sales team calls buyers without budget": "सेल्स टीम बिना बजट वाले खरीदारों को कॉल करती है",
+  "Site visits not confirmed or reminded": "साइट विज़िट का न कन्फ़र्मेशन, न रिमाइंडर",
+  "No idea which ad brings real buyers": "पता नहीं कौन सा ऐड असली खरीदार लाता है",
+  "Every lead answered in seconds, day and night": "हर लीड को सेकंडों में जवाब, दिन-रात",
+  "Budget, BHK, location & timeline captured": "बजट, BHK, लोकेशन और टाइमलाइन दर्ज",
+  "Site visits booked with reminders": "रिमाइंडर के साथ साइट विज़िट बुक",
+  "Hot buyers routed to your team with full context": "हॉट बायर पूरी जानकारी के साथ आपकी टीम तक",
+  "Instant lead qualification": "तुरंत लीड क्वालिफ़िकेशन",
+  "Asks budget, BHK, location and timeline; scores leads hot / warm / cold.":
+    "बजट, BHK, लोकेशन और टाइमलाइन पूछता है; लीड को hot / warm / cold स्कोर देता है।",
+  "Site-visit booking": "साइट-विज़िट बुकिंग",
+  "Offers slots and confirms visits; sends location and reminders.":
+    "स्लॉट दिखाकर विज़िट कन्फ़र्म करता है; लोकेशन और रिमाइंडर भेजता है।",
+  "Brochures & price lists": "ब्रोशर और प्राइस लिस्ट",
+  "Shares project details, floor plans and price sheets on request.":
+    "माँगने पर प्रोजेक्ट डिटेल, फ़्लोर प्लान और प्राइस शीट भेजता है।",
+  "Ad lead tracking": "ऐड लीड ट्रैकिंग",
+  "See which Meta / Google ads bring buyers who actually visit.":
+    "देखिए कौन से Meta / Google ऐड ऐसे खरीदार लाते हैं जो सच में विज़िट करते हैं।",
+  "AI qualifies a 2BHK buyer and books a site visit":
+    "AI एक 2BHK खरीदार को क्वालिफ़ाई करके साइट विज़िट बुक करता है",
+  "Daily summary of leads on WhatsApp": "WhatsApp पर लीड की रोज़ाना समरी",
+  "Can it handle leads from Meta ads?": "क्या यह Meta ऐड से आई लीड संभाल सकता है?",
+  "Yes – Click-to-WhatsApp ad leads are answered instantly and tagged with the ad they came from.":
+    "हाँ – Click-to-WhatsApp ऐड लीड को तुरंत जवाब मिलता है और जिस ऐड से वे आईं, उसका टैग लगता है।",
+  "Can my sales team take over?": "क्या मेरी सेल्स टीम बीच में चैट संभाल सकती है?",
+  "Anytime. Hot buyers are routed to your team with a summary, and they can reply in the same chat.":
+    "कभी भी। हॉट बायर समरी के साथ आपकी टीम तक पहुँचते हैं, और वे उसी चैट में जवाब दे सकते हैं।",
+  "Growth setup is {growth} one-time, plus a small monthly support plan shared in your personalised quotation.":
+    "Growth सेटअप {growth} (एक बार), साथ में एक छोटा मासिक सपोर्ट प्लान — जो आपके पर्सनल कोटेशन में बताया जाएगा।",
+  "What your AI assistant does": "आपका AI असिस्टेंट क्या करता है",
+  "See it in action": "इसे काम करते देखें",
+  "Sample screens with demo data.": "डेमो डेटा वाली सैंपल स्क्रीन।",
+  "Try it free for 3 days": "3 दिन फ्री में आज़माएँ",
+  "Trained on your own services and prices in minutes. No card needed. Hyderabad · Telangana · Andhra Pradesh.":
+    "मिनटों में आपकी अपनी सेवाओं और कीमतों पर ट्रेन होता है। कार्ड की ज़रूरत नहीं। हैदराबाद · तेलंगाना · आंध्र प्रदेश।",
+  "End-to-end workflow automation that removes manual work.":
+    "मैनुअल काम हटाने वाला पूरा वर्कफ़्लो ऑटोमेशन।",
+  "AI Automation Services — Visionary AI Automations":
+    "AI ऑटोमेशन सेवाएँ — Visionary AI Automations",
+  "Custom AI workflow automation with n8n, CRM orchestration, and API integrations. Eliminate manual work and scale operations.":
+    "n8n, CRM और API इंटीग्रेशन के साथ कस्टम AI वर्कफ़्लो ऑटोमेशन। मैनुअल काम हटाएँ और बिज़नेस बढ़ाएँ।",
+  "Automate every repetitive workflow in your business.":
+    "अपने बिज़नेस का हर दोहराने वाला काम ऑटोमेट करें।",
+  "We design custom AI workflows that connect your CRM, WhatsApp, email, calendar, and internal tools — so your team ships work while automation runs the ops.":
+    "हम आपके CRM, WhatsApp, ईमेल, कैलेंडर और इंटरनल टूल्स को जोड़ने वाले कस्टम AI वर्कफ़्लो बनाते हैं — ऑपरेशन ऑटोमेशन संभालता है, आपकी टीम असली काम करती है।",
+  "Cut hours of manual work": "घंटों का मैनुअल काम कम करें",
+  "Automate lead capture, follow-ups, invoicing, and reporting end-to-end.":
+    "लीड कैप्चर, फ़ॉलो-अप, इनवॉइसिंग और रिपोर्टिंग — सब ऑटोमेट करें।",
+  "Zero missed leads": "एक भी लीड नहीं छूटती",
+  "Every enquiry gets qualified, routed, and answered in seconds — 24/7.":
+    "हर पूछताछ सेकंडों में क्वालिफ़ाई होकर सही व्यक्ति तक पहुँचती है और जवाब पाती है — 24/7।",
+  "Scale without headcount": "नया स्टाफ़ रखे बिना बढ़ें",
+  "Handle 10x volume without hiring — automation runs your back office.":
+    "नई भर्ती के बिना कहीं ज़्यादा काम संभालें — बैक ऑफ़िस ऑटोमेशन चलाता है।",
+  "Real-time visibility": "रियल-टाइम जानकारी",
+  "Dashboards and Slack/WhatsApp alerts so you always know what's happening.":
+    "डैशबोर्ड और Slack/WhatsApp अलर्ट से आपको हमेशा पता रहता है कि क्या हो रहा है।",
+  "n8n & Make workflows": "n8n और Make वर्कफ़्लो",
+  "CRM sync (HubSpot, Zoho, Salesforce)": "CRM सिंक (HubSpot, Zoho, Salesforce)",
+  "WhatsApp & email automation": "WhatsApp और ईमेल ऑटोमेशन",
+  "Google Sheets & Airtable pipelines": "Google Sheets और Airtable पाइपलाइन",
+  "Custom API integrations": "कस्टम API इंटीग्रेशन",
+  "AI-powered lead qualification": "AI से लीड क्वालिफ़िकेशन",
+  "Automated invoicing & reporting": "ऑटोमैटिक इनवॉइसिंग और रिपोर्टिंग",
+  "Slack / WhatsApp alerts": "Slack / WhatsApp अलर्ट",
+  Discovery: "ज़रूरतों की समझ",
+  "We map every repetitive process across your team.":
+    "हम आपकी टीम के हर दोहराने वाले प्रोसेस को पहचानते हैं।",
+  Design: "डिज़ाइन",
+  "Custom workflow blueprint with tools, triggers, and AI nodes.":
+    "टूल्स, ट्रिगर और AI नोड के साथ कस्टम वर्कफ़्लो ब्लूप्रिंट।",
+  Build: "बिल्ड",
+  "We build, connect, and stress-test in a staging environment.":
+    "हम स्टेजिंग एनवायरनमेंट में बनाते, जोड़ते और पूरी तरह टेस्ट करते हैं।",
+  Deploy: "लाइव",
+  "Live rollout with training, docs, and 24/7 monitoring.":
+    "ट्रेनिंग, डॉक्यूमेंट और 24/7 मॉनिटरिंग के साथ लाइव।",
+  "Which tools do you integrate with?": "आप किन टूल्स के साथ इंटीग्रेट करते हैं?",
+  "Anything with an API — CRMs, ERPs, Google Workspace, WhatsApp Business, Slack, Notion, Airtable, custom databases, and 400+ SaaS tools via n8n and Make.":
+    "जिसमें भी API हो — CRM, ERP, Google Workspace, WhatsApp Business, Slack, Notion, Airtable, कस्टम डेटाबेस, और n8n व Make से 400+ SaaS टूल।",
+  "How long does a typical build take?": "आम तौर पर बनाने में कितना समय लगता है?",
+  "Simple workflows go live in 5–7 days. Multi-system automations take 2–4 weeks. We'll give you an exact timeline after discovery.":
+    "सरल वर्कफ़्लो 5–7 दिन में लाइव। कई सिस्टम वाले ऑटोमेशन में 2–4 हफ़्ते। ज़रूरतें समझने के बाद हम सटीक टाइमलाइन बताएँगे।",
+  "Do you provide ongoing support?": "क्या आप बाद में भी सपोर्ट देते हैं?",
+  "Yes — the monthly support plan covers updates, monitoring and fixes, and the first 30 days include extra hands-on support.":
+    "हाँ — मासिक सपोर्ट प्लान में अपडेट, मॉनिटरिंग और फ़िक्स शामिल हैं, और पहले 30 दिन अतिरिक्त सपोर्ट मिलता है।",
+  "24/7 AI chatbots that sell, support, and book on WhatsApp.":
+    "WhatsApp पर बेचने, सपोर्ट करने और बुक करने वाले 24/7 AI चैटबॉट।",
+  "WhatsApp AI Chatbot Development — Visionary AI Automations":
+    "WhatsApp AI चैटबॉट डेवलपमेंट — Visionary AI Automations",
+  "Custom WhatsApp AI chatbots for sales, support, appointments, and lead qualification. Multilingual, always-on, and on-brand.":
+    "सेल्स, सपोर्ट, अपॉइंटमेंट और लीड क्वालिफ़िकेशन के लिए कस्टम WhatsApp AI चैटबॉट। कई भाषाओं में, हमेशा चालू, आपके ब्रांड के अनुसार।",
+  "Turn WhatsApp into your #1 sales and support channel.":
+    "WhatsApp को अपना नंबर 1 सेल्स और सपोर्ट चैनल बनाएँ।",
+  "Fluent, multilingual AI chatbots that qualify leads, book appointments, answer FAQs, and hand off cleanly to your team — with the official WhatsApp Business API.":
+    "लीड क्वालिफ़ाई करने, अपॉइंटमेंट बुक करने, FAQs का जवाब देने और ज़रूरत पर आपकी टीम को सौंपने वाले कई भाषाओं के AI चैटबॉट — ऑफ़िशियल WhatsApp Business API के साथ।",
+  "Reply in seconds, 24/7": "सेकंडों में जवाब, 24/7",
+  "Never lose a lead to a slow reply again — your bot answers instantly.":
+    "देर से जवाब की वजह से अब कोई लीड नहीं छूटेगी — आपका बॉट तुरंत जवाब देता है।",
+  "Book appointments end-to-end": "अपॉइंटमेंट पूरी तरह बुक करता है",
+  "Calendar sync, confirmations, reminders — fully automated.":
+    "कैलेंडर सिंक, कन्फ़र्मेशन, रिमाइंडर — पूरी तरह ऑटोमैटिक।",
+  "Multilingual by default": "शुरू से ही कई भाषाएँ",
+  "Replies in Telugu, English and Hindi — naturally.":
+    "तेलुगु, अंग्रेज़ी और हिंदी में स्वाभाविक जवाब।",
+  "Handoff to humans": "इंसानों को सौंपना",
+  "Escalates hot leads and complex issues to your team automatically.":
+    "हॉट लीड और मुश्किल मामलों को अपने-आप आपकी टीम तक पहुँचाता है।",
+  "Official WhatsApp Business API": "ऑफ़िशियल WhatsApp Business API",
+  "AI-powered natural conversation": "AI से स्वाभाविक बातचीत",
+  "Appointment & booking flows": "अपॉइंटमेंट और बुकिंग फ़्लो",
+  "Order tracking & catalog": "ऑर्डर ट्रैकिंग और कैटलॉग",
+  "Lead qualification & CRM sync": "लीड क्वालिफ़िकेशन और CRM सिंक",
+  "Broadcast campaigns": "ब्रॉडकास्ट कैंपेन",
+  "Human handoff & analytics": "इंसान को सौंपना और एनालिटिक्स",
+  "Use-case mapping": "यूज़-केस मैपिंग",
+  "We define every conversation flow, intent, and edge case.":
+    "हम हर बातचीत का फ़्लो, इरादा और खास स्थिति तय करते हैं।",
+  "AI training": "AI ट्रेनिंग",
+  "We fine-tune the bot on your brand, FAQs, and tone of voice.":
+    "हम बॉट को आपके ब्रांड, FAQs और बोलने के अंदाज़ पर ट्रेन करते हैं।",
+  "WhatsApp API setup": "WhatsApp API सेटअप",
+  "Business verification, number provisioning, template approval.":
+    "बिज़नेस वेरिफ़िकेशन, नंबर सेटअप, टेम्पलेट अप्रूवल।",
+  "Launch & optimize": "लॉन्च और सुधार",
+  "Go live with dashboards; we iterate weekly.": "डैशबोर्ड के साथ लाइव; हर हफ़्ते सुधार।",
+  "Do you use the official WhatsApp Business API?":
+    "क्या आप ऑफ़िशियल WhatsApp Business API इस्तेमाल करते हैं?",
+  "Yes — we use the official WhatsApp Cloud API (approved by Meta), the safe and compliant way to automate WhatsApp.":
+    "हाँ — हम Meta द्वारा अप्रूव्ड ऑफ़िशियल WhatsApp Cloud API इस्तेमाल करते हैं; WhatsApp ऑटोमेट करने का यही सुरक्षित और नियमों के अनुसार तरीका है।",
+  "Can it integrate with my CRM?": "क्या यह मेरे CRM से जुड़ सकता है?",
+  "Yes — leads and conversations sync to HubSpot, Zoho, Salesforce, Google Sheets, or any custom system.":
+    "हाँ — लीड और बातचीत HubSpot, Zoho, Salesforce, Google Sheets या किसी भी कस्टम सिस्टम में सिंक होती हैं।",
+  "How natural is the conversation?": "बातचीत कितनी स्वाभाविक होती है?",
+  "It is trained on your own services, prices and FAQs, and replies naturally in your customer's language. Your team can take over the chat anytime.":
+    "यह आपकी अपनी सेवाओं, कीमतों और FAQs पर ट्रेन होता है और कस्टमर की भाषा में स्वाभाविक जवाब देता है। आपकी टीम कभी भी चैट संभाल सकती है।",
+  "Human-like AI callers that never miss a lead.": "इंसान जैसे AI कॉलर जो कोई लीड नहीं छोड़ते।",
+  "AI Voice Agent Development — Visionary AI Automations":
+    "AI वॉइस एजेंट डेवलपमेंट — Visionary AI Automations",
+  "Human-like AI voice agents for inbound reception, outbound sales, appointment reminders, and 24/7 phone support.":
+    "इनबाउंड रिसेप्शन, आउटबाउंड सेल्स, अपॉइंटमेंट रिमाइंडर और 24/7 फ़ोन सपोर्ट के लिए इंसान जैसे AI वॉइस एजेंट।",
+  "Answer every call. Call every lead. Never sleep.":
+    "हर कॉल का जवाब। हर लीड को कॉल। कभी बंद नहीं।",
+  "Voice AI that sounds human, speaks your language, and handles inbound reception, outbound sales, and follow-ups — at a fraction of the cost of a call center.":
+    "इंसान जैसी आवाज़ वाला, आपकी भाषा बोलने वाला वॉइस AI — इनबाउंड रिसेप्शन, आउटबाउंड सेल्स और फ़ॉलो-अप संभालता है — कॉल सेंटर से कहीं कम खर्च में।",
+  "Never miss a call": "कोई कॉल नहीं छूटती",
+  "Inbound receptionist answers 24/7 — with your brand voice.":
+    "इनबाउंड रिसेप्शनिस्ट 24/7 जवाब देता है — आपके ब्रांड की आवाज़ में।",
+  "Outbound at scale": "बड़े पैमाने पर आउटबाउंड कॉल",
+  "Run thousands of qualified sales calls per day without a call center.":
+    "कॉल सेंटर के बिना रोज़ हज़ारों सेल्स कॉल।",
+  "Human-like voices": "इंसान जैसी आवाज़ें",
+  "Natural conversation, interruption handling, and multilingual support.":
+    "स्वाभाविक बातचीत, बीच में टोकने पर भी समझना, और कई भाषाओं का सपोर्ट।",
+  "CRM & calendar sync": "CRM और कैलेंडर सिंक",
+  "Every call logged, transcribed, and pushed into your systems.":
+    "हर कॉल रिकॉर्ड और ट्रांसक्राइब होकर आपके सिस्टम में जाती है।",
+  "Inbound reception & IVR replacement": "इनबाउंड रिसेप्शन और IVR की जगह",
+  "Outbound sales & follow-up calls": "आउटबाउंड सेल्स और फ़ॉलो-अप कॉल",
+  "Appointment reminders": "अपॉइंटमेंट रिमाइंडर",
+  "Natural Telugu & English voices": "स्वाभाविक तेलुगु और अंग्रेज़ी आवाज़ें",
+  "Call recording & transcripts": "कॉल रिकॉर्डिंग और ट्रांसक्रिप्ट",
+  "CRM & calendar integration": "CRM और कैलेंडर इंटीग्रेशन",
+  "Real-time analytics dashboard": "रियल-टाइम एनालिटिक्स डैशबोर्ड",
+  "Human handoff on demand": "ज़रूरत पर इंसान को सौंपना",
+  "Script design": "स्क्रिप्ट डिज़ाइन",
+  "We build call flows, objection handling, and handoff rules.":
+    "हम कॉल फ़्लो, आपत्तियों के जवाब और सौंपने के नियम बनाते हैं।",
+  "Voice & script": "आवाज़ और स्क्रिप्ट",
+  "Pick a natural male or female voice and we write the call script with you.":
+    "स्वाभाविक पुरुष या महिला आवाज़ चुनें; कॉल स्क्रिप्ट हम आपके साथ लिखते हैं।",
+  "Number & routing": "नंबर और रूटिंग",
+  "Provisioning, forwarding, and integration with your PBX.":
+    "नंबर सेटअप, फ़ॉरवर्डिंग और आपके PBX के साथ इंटीग्रेशन।",
+  "Launch & tune": "लॉन्च और ट्यूनिंग",
+  "Weekly reviews of transcripts and continuous optimization.":
+    "हर हफ़्ते ट्रांसक्रिप्ट रिव्यू और लगातार सुधार।",
+  "Can the voice match our brand?": "क्या आवाज़ हमारे ब्रांड जैसी हो सकती है?",
+  "Yes — choose a natural male or female voice in Telugu or English, with your own script, greeting and tone.":
+    "हाँ — तेलुगु या अंग्रेज़ी में स्वाभाविक पुरुष या महिला आवाज़ चुनें, अपनी स्क्रिप्ट, ग्रीटिंग और टोन के साथ।",
+  "What languages are supported?": "कौन सी भाषाएँ सपोर्ट होती हैं?",
+  "Telugu and English today; Hindi and other Indian languages on request.":
+    "अभी तेलुगु और अंग्रेज़ी; हिंदी और दूसरी भारतीय भाषाएँ माँगने पर।",
+  "Does it work with my existing phone number?": "क्या यह मेरे मौजूदा फ़ोन नंबर पर काम करेगा?",
+  "Calls go out from a dedicated business number; we can also set it up to call back missed calls on your existing number.":
+    "कॉल एक अलग बिज़नेस नंबर से जाती हैं; हम इसे आपके मौजूदा नंबर की मिस्ड कॉल पर वापस कॉल करने के लिए भी सेट कर सकते हैं।",
+  "AI Business Website": "AI बिज़नेस वेबसाइट",
+  "SEO-optimized, conversion-focused websites built with AI.":
+    "AI से बनी, SEO-ऑप्टिमाइज़्ड, कस्टमर लाने वाली वेबसाइट।",
+  "AI Business Website Development — Visionary AI Automations":
+    "AI बिज़नेस वेबसाइट डेवलपमेंट — Visionary AI Automations",
+  "Premium AI-powered business websites: landing pages, booking sites, portfolios, and e-commerce — SEO-optimized and conversion-tuned.":
+    "प्रीमियम AI बिज़नेस वेबसाइट: लैंडिंग पेज, बुकिंग साइट, पोर्टफ़ोलियो और ई-कॉमर्स — SEO-ऑप्टिमाइज़्ड और कन्वर्शन के लिए बनी।",
+  "A website that sells for you — 24/7.": "आपके लिए बेचने वाली वेबसाइट — 24/7।",
+  "Premium, mobile-first business websites with built-in AI chatbots, SEO optimization, analytics, and conversion-tuned layouts. Ready to rank and convert from day one.":
+    "बिल्ट-इन AI चैटबॉट, SEO, एनालिटिक्स और कन्वर्शन लेआउट के साथ प्रीमियम, मोबाइल-फ़र्स्ट बिज़नेस वेबसाइट। पहले दिन से Google पर रैंक करने और कस्टमर लाने के लिए तैयार।",
+  "Rank on Google": "Google पर रैंक करें",
+  "SEO-optimized architecture, schema markup, and Core Web Vitals built in.":
+    "SEO-ऑप्टिमाइज़्ड ढाँचा, schema markup और Core Web Vitals पहले से शामिल।",
+  "Convert visitors": "विज़िटर को कस्टमर बनाएँ",
+  "Conversion-tuned layouts with CTAs, forms, and WhatsApp integration.":
+    "CTA, फ़ॉर्म और WhatsApp इंटीग्रेशन के साथ कन्वर्शन लेआउट।",
+  "AI-powered": "AI के साथ",
+  "Built-in AI chatbot, dynamic content, and lead qualification.":
+    "बिल्ट-इन AI चैटबॉट, डायनामिक कंटेंट और लीड क्वालिफ़िकेशन।",
+  "Live in 2 weeks": "2 हफ़्ते में लाइव",
+  "Design, build, and launch in as little as 14 days.":
+    "डिज़ाइन, बिल्ड और लॉन्च — सिर्फ़ 14 दिन में।",
+  "Custom design & branding": "कस्टम डिज़ाइन और ब्रांडिंग",
+  "Mobile-first responsive": "मोबाइल-फ़र्स्ट रिस्पॉन्सिव",
+  "SEO & schema markup": "SEO और schema markup",
+  "Built-in AI chatbot": "बिल्ट-इन AI चैटबॉट",
+  "WhatsApp & form CTAs": "WhatsApp और फ़ॉर्म CTA",
+  "Google Analytics 4 & Meta Pixel": "Google Analytics 4 और Meta Pixel",
+  "Blog & content system": "ब्लॉग और कंटेंट सिस्टम",
+  "E-commerce ready": "ई-कॉमर्स के लिए तैयार",
+  "Brand & strategy": "ब्रांड और स्ट्रैटेजी",
+  "Positioning, IA, and conversion strategy.": "पोज़िशनिंग, साइट का ढाँचा और कन्वर्शन स्ट्रैटेजी।",
+  "Premium mockups reviewed section-by-section.": "प्रीमियम मॉकअप, हर सेक्शन का रिव्यू।",
+  "Build & AI wiring": "बिल्ड और AI कनेक्शन",
+  "Development, AI chatbot, analytics, and integrations.":
+    "डेवलपमेंट, AI चैटबॉट, एनालिटिक्स और इंटीग्रेशन।",
+  "Go live with SEO, analytics, and A/B testing.": "SEO, एनालिटिक्स और A/B टेस्टिंग के साथ लाइव।",
+  "What stack do you build on?": "आप किस टेक्नोलॉजी पर बनाते हैं?",
+  "Modern React (TanStack Start / Next.js) for premium sites, WordPress or Shopify when appropriate. Always fast, always SEO-friendly.":
+    "प्रीमियम साइट के लिए मॉडर्न React (TanStack Start / Next.js), ज़रूरत हो तो WordPress या Shopify। हमेशा तेज़, हमेशा SEO-फ़्रेंडली।",
+  "Do I own the code?": "क्या कोड मेरा होगा?",
+  "Yes — full source and hosting handover included with every project.":
+    "हाँ — हर प्रोजेक्ट में पूरा सोर्स कोड और होस्टिंग हैंडओवर शामिल है।",
+  "Do you handle hosting?": "क्या होस्टिंग आप संभालते हैं?",
+  "Yes — we host it for you with SSL, backups and updates under the monthly care plan, or hand it over to your team.":
+    "हाँ — मासिक केयर प्लान में SSL, बैकअप और अपडेट के साथ हम होस्ट करते हैं, या आपकी टीम को सौंप देते हैं।",
+  "Cinematic AI video ads that convert on Meta, YouTube, and LinkedIn.":
+    "Meta, YouTube और LinkedIn पर नतीजे लाने वाले सिनेमैटिक AI वीडियो ऐड।",
+  "AI Video Ad Production — Visionary AI Automations":
+    "AI वीडियो ऐड प्रोडक्शन — Visionary AI Automations",
+  "Cinematic AI-generated video ads for Meta, YouTube, and LinkedIn. Multiple variants, scripts, and voiceovers — production-ready in days.":
+    "Meta, YouTube और LinkedIn के लिए AI से बने सिनेमैटिक वीडियो ऐड। कई वेरिएंट, स्क्रिप्ट और वॉइस-ओवर — कुछ ही दिनों में तैयार।",
+  "Cinematic ads. Delivered in days. Built to convert.":
+    "सिनेमैटिक ऐड। कुछ दिनों में डिलीवरी। नतीजों के लिए बने।",
+  "AI-generated video ads with pro scripts, voiceovers, subtitles, and multi-variant testing — for Meta, YouTube, and LinkedIn.":
+    "प्रोफ़ेशनल स्क्रिप्ट, वॉइस-ओवर, सबटाइटल और कई वेरिएंट टेस्टिंग के साथ AI वीडियो ऐड — Meta, YouTube और LinkedIn के लिए।",
+  "Cinematic quality": "सिनेमैटिक क्वालिटी",
+  "Studio-grade visuals without the studio price tag.":
+    "स्टूडियो के खर्च के बिना स्टूडियो जैसे विज़ुअल।",
+  "Delivered in days": "कुछ दिनों में डिलीवरी",
+  "First cut in 5 days, revisions included.": "5 दिन में पहला कट, रिवीज़न शामिल।",
+  "Multi-variant testing": "कई वेरिएंट टेस्टिंग",
+  "10+ ad variants per concept for aggressive A/B testing.":
+    "हर कॉन्सेप्ट के 10+ ऐड वेरिएंट, A/B टेस्टिंग के लिए।",
+  "Platform-optimized": "हर प्लेटफ़ॉर्म के अनुसार",
+  "Vertical, square, and horizontal cuts for every ad platform.":
+    "हर ऐड प्लेटफ़ॉर्म के लिए वर्टिकल, स्क्वेयर और हॉरिज़ॉन्टल कट।",
+  "AI-generated cinematic footage": "AI से बना सिनेमैटिक फ़ुटेज",
+  "Scripts & storyboards": "स्क्रिप्ट और स्टोरीबोर्ड",
+  "AI voiceovers (multilingual)": "AI वॉइस-ओवर (कई भाषाओं में)",
+  "Subtitles & captions": "सबटाइटल और कैप्शन",
+  "10+ variants per concept": "हर कॉन्सेप्ट के 10+ वेरिएंट",
+  "Meta, YouTube, LinkedIn cuts": "Meta, YouTube, LinkedIn कट",
+  "Music & sound design": "म्यूज़िक और साउंड डिज़ाइन",
+  "UGC-style options": "UGC-स्टाइल विकल्प",
+  "Brief & angle": "ब्रीफ़ और एंगल",
+  "We define the hook, offer, and target audience.": "हम हुक, ऑफ़र और टार्गेट ऑडियंस तय करते हैं।",
+  "Script & storyboard": "स्क्रिप्ट और स्टोरीबोर्ड",
+  "Copy, visual direction, and voice tone locked.":
+    "कॉपी, विज़ुअल डायरेक्शन और आवाज़ का टोन फ़ाइनल।",
+  "AI production": "AI प्रोडक्शन",
+  "Generation, editing, VO, subtitles, and platform cuts.":
+    "जनरेशन, एडिटिंग, वॉइस-ओवर, सबटाइटल और प्लेटफ़ॉर्म कट।",
+  "Launch & iterate": "लॉन्च और सुधार",
+  "Ship, measure, refresh creatives every 2 weeks.":
+    "लॉन्च करें, नतीजे मापें, हर 2 हफ़्ते में नए क्रिएटिव।",
+  "How is this different from stock video?": "यह स्टॉक वीडियो से कैसे अलग है?",
+  "Every frame is custom-generated for your brand, product, and audience — never generic.":
+    "हर फ़्रेम आपके ब्रांड, प्रोडक्ट और ऑडियंस के लिए खास बनता है — कभी आम नहीं।",
+  "Can you match my brand?": "क्या आप मेरे ब्रांड के अनुसार बना सकते हैं?",
+  "Yes — colors, fonts, tone, spokesperson style, and brand guidelines are all applied.":
+    "हाँ — रंग, फ़ॉन्ट, टोन, स्पोक्सपर्सन स्टाइल और ब्रांड गाइडलाइन सब लागू होते हैं।",
+  "Do you also run the ads?": "क्या ऐड भी आप चलाते हैं?",
+  "We can — running Meta (Facebook & Instagram) and Google ads is an optional add-on.":
+    "चला सकते हैं — Meta (Facebook और Instagram) और Google ऐड चलाना एक वैकल्पिक ऐड-ऑन है।",
+  "Replies only during office hours": "सिर्फ़ ऑफ़िस टाइम में जवाब",
+  "Same 10 questions answered by hand": "वही 10 सवाल हाथ से जवाब",
+  "Leads forgotten after the first chat": "पहली चैट के बाद लीड भुला दी जाती हैं",
+  "No idea how many enquiries you missed": "पता नहीं कितनी पूछताछ छूट गईं",
+  "Every enquiry answered in seconds, 24/7": "हर पूछताछ को सेकंडों में जवाब, 24/7",
+  "Prices, timings & location answered automatically": "कीमत, टाइमिंग और लोकेशन का जवाब अपने-आप",
+  "Automatic follow-ups until they book": "बुक होने तक ऑटोमैटिक फ़ॉलो-अप",
+  "Dashboard + daily WhatsApp summary": "डैशबोर्ड + रोज़ाना WhatsApp समरी",
+  "Customer messages": "कस्टमर मैसेज करते हैं",
+  "On WhatsApp, Instagram or your website – any time of day.":
+    "WhatsApp, Instagram या आपकी वेबसाइट पर – दिन के किसी भी समय।",
+  "AI answers instantly": "AI तुरंत जवाब देता है",
+  "Prices, services, timings – in Telugu, English or Hindi.":
+    "कीमत, सेवाएँ, टाइमिंग – तेलुगु, अंग्रेज़ी या हिंदी में।",
+  "Appointment booked": "अपॉइंटमेंट बुक",
+  "Picks a day and time; confirmation + calendar link sent.":
+    "दिन और समय चुनते हैं; कन्फ़र्मेशन + कैलेंडर लिंक भेजा जाता है।",
+  "Your team is alerted": "आपकी टीम को अलर्ट",
+  "Hot leads and bookings reach you on WhatsApp with full context.":
+    "हॉट लीड और बुकिंग पूरी जानकारी के साथ WhatsApp पर आप तक पहुँचती हैं।",
+  "WhatsApp conversation": "WhatsApp बातचीत",
+  "Your customers chat naturally and book in under a minute.":
+    "आपके कस्टमर स्वाभाविक रूप से चैट करते हैं और एक मिनट से कम में बुक करते हैं।",
+  "Leads dashboard": "लीड डैशबोर्ड",
+  "Every lead scored hot / warm / cold with source and next step.":
+    "हर लीड को hot / warm / cold स्कोर, सोर्स और अगले कदम के साथ।",
+  "Enquiries after 7 PM go cold": "शाम 7 बजे के बाद की पूछताछ ठंडी पड़ जाती है",
+  "Customers message at night and book whoever replies first.":
+    "कस्टमर रात को मैसेज करते हैं और जो पहले जवाब दे, वहीं बुक करते हैं।",
+  "Staff answer the same questions": "स्टाफ़ वही सवालों के जवाब देता है",
+  "Prices, timings, location – dozens of times a day.":
+    "कीमत, टाइमिंग, लोकेशन – दिन में दर्जनों बार।",
+  "No follow-up": "कोई फ़ॉलो-अप नहीं",
+  "Leads that don't book on the first chat are simply forgotten.":
+    "जो लीड पहली चैट में बुक नहीं करतीं, वे भुला दी जाती हैं।",
+  "Clinics & hospitals": "क्लिनिक और हॉस्पिटल",
+  "Coaching & schools": "कोचिंग और स्कूल",
+  "Salons & spas": "सैलून और स्पा",
+  "Retail & D2C": "रिटेल और D2C",
+  "~1.3s": "~1.3 से.",
+  "Average AI reply time (our live bot)": "औसत AI जवाब समय (हमारा लाइव बॉट)",
+  Starter: "Starter",
+  "+ small monthly support & AI usage plan – exact amount in your quotation":
+    "+ छोटा मासिक सपोर्ट और AI इस्तेमाल प्लान – सही रकम आपके कोटेशन में",
+  "WhatsApp AI agent 24/7": "WhatsApp AI एजेंट 24/7",
+  "Monthly report": "मासिक रिपोर्ट",
+  Growth: "Growth",
+  "Auto follow-ups": "ऑटो फ़ॉलो-अप",
+  "Missed calls during busy hours": "व्यस्त समय में मिस्ड कॉल",
+  "New leads wait hours for a call-back": "नई लीड वापस कॉल के लिए घंटों इंतज़ार करती हैं",
+  "Callers repeat the same script all day": "कॉलर दिन भर वही स्क्रिप्ट दोहराते हैं",
+  "No record of what was said": "क्या बात हुई, इसका कोई रिकॉर्ड नहीं",
+  "Every call answered, day and night": "हर कॉल का जवाब, दिन-रात",
+  "New leads called back in under 2 minutes": "नई लीड को 2 मिनट के अंदर वापस कॉल",
+  "AI qualifies and books; humans close":
+    "AI क्वालिफ़ाई करके बुक करता है; डील इंसान क्लोज़ करते हैं",
+  "Summary of every call sent to your team": "हर कॉल की समरी आपकी टीम को",
+  "Lead comes in": "लीड आती है",
+  "From an ad, website form or missed call.": "ऐड, वेबसाइट फ़ॉर्म या मिस्ड कॉल से।",
+  "AI calls in 2 minutes": "2 मिनट में AI कॉल करता है",
+  "Natural Telugu or English voice introduces your business.":
+    "स्वाभाविक तेलुगु या अंग्रेज़ी आवाज़ आपके बिज़नेस का परिचय देती है।",
+  "Qualifies & books": "क्वालिफ़ाई करके बुक करता है",
+  "Asks the right questions and books a visit or call.":
+    "सही सवाल पूछकर विज़िट या कॉल बुक करता है।",
+  "Summary to your team": "आपकी टीम को समरी",
+  "Hot leads are handed over with the full call summary.":
+    "हॉट लीड पूरी कॉल समरी के साथ सौंपी जाती हैं।",
+  "Live call transcript": "लाइव कॉल ट्रांसक्रिप्ट",
+  "See exactly what the AI said and what the customer wanted.":
+    "देखिए AI ने क्या कहा और कस्टमर क्या चाहते थे।",
+  "Call summary alert": "कॉल समरी अलर्ट",
+  "Your team gets the outcome and next step on WhatsApp.":
+    "नतीजा और अगला कदम WhatsApp पर आपकी टीम को मिलता है।",
+  "Missed calls = missed revenue": "मिस्ड कॉल = खोई हुई कमाई",
+  "Calls during busy hours or after closing go unanswered.":
+    "व्यस्त समय में या बंद होने के बाद आई कॉल का जवाब नहीं मिलता।",
+  "Slow callback to new leads": "नई लीड को देर से कॉल",
+  "By the time someone calls back, the lead has moved on.":
+    "जब तक कोई वापस कॉल करता है, लीड कहीं और जा चुकी होती है।",
+  "Costly call teams": "महँगी कॉल टीम",
+  "Hiring and training callers for simple, repetitive calls.":
+    "सरल, दोहराने वाली कॉल के लिए कॉलर रखना और ट्रेन करना।",
+  "Clinics & diagnostics": "क्लिनिक और डायग्नोस्टिक्स",
+  "Education admissions": "एजुकेशन एडमिशन",
+  "Insurance & finance": "इंश्योरेंस और फ़ाइनेंस",
+  "Service businesses": "सर्विस बिज़नेस",
+  "< 2 min": "< 2 मिनट",
+  "Call-back to new leads": "नई लीड को वापस कॉल",
+  "Inbound & outbound": "इनबाउंड और आउटबाउंड",
+  Telugu: "तेलुगु",
+  "+ English natural voice": "+ अंग्रेज़ी स्वाभाविक आवाज़",
+  "Voice add-on": "वॉइस ऐड-ऑन",
+  "+ monthly plan with call minutes – exact amount in your quotation":
+    "+ कॉल मिनट वाला मासिक प्लान – सही रकम आपके कोटेशन में",
+  "AI voice agent (Telugu / English)": "AI वॉइस एजेंट (तेलुगु / अंग्रेज़ी)",
+  "Calls new leads instantly": "नई लीड को तुरंत कॉल",
+  "Qualifies & books appointments": "क्वालिफ़ाई करके अपॉइंटमेंट बुक करता है",
+  "Call summaries to your team": "कॉल समरी आपकी टीम को",
+  "Pro (all-in-one)": "Pro (सब एक प्लान में)",
+  "Voice + WhatsApp + CRM": "वॉइस + WhatsApp + CRM",
+  "Sales routing to your team": "सेल्स लीड आपकी टीम तक",
+  "Copy-pasting leads between apps": "ऐप्स के बीच लीड कॉपी-पेस्ट करना",
+  "Reports built by hand every week": "हर हफ़्ते हाथ से रिपोर्ट",
+  "Follow-ups depend on someone remembering": "फ़ॉलो-अप किसी के याद रखने पर निर्भर",
+  "Problems found days later": "समस्याएँ कई दिन बाद पता चलती हैं",
+  "Leads flow automatically into your CRM": "लीड अपने-आप आपके CRM में",
+  "Reports and alerts generated for you": "रिपोर्ट और अलर्ट अपने-आप तैयार",
+  "Follow-ups triggered by rules, every time": "नियमों के अनुसार हर बार फ़ॉलो-अप",
+  "Real-time alerts on WhatsApp": "WhatsApp पर रियल-टाइम अलर्ट",
+  "We map your process": "हम आपका प्रोसेस समझते हैं",
+  "A quick 10-minute call to find the repetitive work.":
+    "दोहराने वाले काम पहचानने के लिए 10 मिनट की छोटी कॉल।",
+  "We build the workflow": "हम वर्कफ़्लो बनाते हैं",
+  "WhatsApp, forms, sheets, CRM and email connected.":
+    "WhatsApp, फ़ॉर्म, शीट, CRM और ईमेल सब जुड़े।",
+  "You approve & go live": "आपकी मंज़ूरी के बाद लाइव",
+  "Tested with real data before switching on.": "चालू करने से पहले असली डेटा से टेस्ट।",
+  "We monitor & improve": "हम मॉनिटर करते और सुधारते हैं",
+  "Alerts if anything breaks; monthly improvements.": "कुछ भी रुके तो अलर्ट; हर महीने सुधार।",
+  "Lead workflow": "लीड वर्कफ़्लो",
+  "New enquiry → qualify → CRM → team alert, fully automatic.":
+    "नई पूछताछ → क्वालिफ़ाई → CRM → टीम अलर्ट, पूरी तरह ऑटोमैटिक।",
+  "Daily summary on WhatsApp": "WhatsApp पर रोज़ाना समरी",
+  "Leads, bookings and follow-ups in one message every morning.":
+    "लीड, बुकिंग और फ़ॉलो-अप — हर सुबह एक ही मैसेज में।",
+  "Manual copy-paste work": "मैनुअल कॉपी-पेस्ट काम",
+  "Leads, invoices and reports moved by hand between tools.":
+    "लीड, इनवॉइस और रिपोर्ट टूल्स के बीच हाथ से ले जाना।",
+  "Leads slip between tools": "टूल्स के बीच लीड छूट जाती हैं",
+  "WhatsApp, forms, sheets and CRM never stay in sync.":
+    "WhatsApp, फ़ॉर्म, शीट और CRM कभी सिंक में नहीं रहते।",
+  "No real-time picture": "रियल-टाइम जानकारी नहीं",
+  "You find out about problems days later.": "समस्याएँ कई दिन बाद पता चलती हैं।",
+  Agencies: "एजेंसियाँ",
+  Clinics: "क्लिनिक",
+  "Manufacturing & distribution": "मैन्युफ़ैक्चरिंग और डिस्ट्रीब्यूशन",
+  "E-commerce": "ई-कॉमर्स",
+  "Days to first live workflow": "पहला वर्कफ़्लो लाइव होने में दिन",
+  "Runs without your team": "आपकी टीम के बिना चलता है",
+  "Apps we can connect": "ऐप्स जिन्हें हम जोड़ सकते हैं",
+  "+ small monthly monitoring & support plan – in your quotation":
+    "+ छोटा मासिक मॉनिटरिंग और सपोर्ट प्लान – आपके कोटेशन में",
+  "Up to 3 automated workflows": "3 तक ऑटोमेटेड वर्कफ़्लो",
+  "CRM & WhatsApp sync": "CRM और WhatsApp सिंक",
+  "Dashboards & alerts": "डैशबोर्ड और अलर्ट",
+  "Monitoring & fixes": "मॉनिटरिंग और फ़िक्स",
+  "Custom workflow": "कस्टम वर्कफ़्लो",
+  "one-time per workflow": "हर वर्कफ़्लो के लिए एक बार",
+  "Scoped to your process": "आपके प्रोसेस के अनुसार",
+  "Sheets, CRM, email, APIs": "शीट, CRM, ईमेल, API",
+  "Documentation & handover": "डॉक्यूमेंटेशन और हैंडओवर",
+  "Optional maintenance": "वैकल्पिक मेंटेनेंस",
+  "Slow site that isn't mobile-friendly": "धीमी साइट जो मोबाइल पर ठीक नहीं चलती",
+  "Visitors leave without enquiring": "विज़िटर बिना पूछताछ किए चले जाते हैं",
+  "Not found on Google": "Google पर नहीं मिलती",
+  "No way to know where leads come from": "पता नहीं लीड कहाँ से आती हैं",
+  "Fast, mobile-first site in 7–14 days": "7–14 दिन में तेज़, मोबाइल-फ़र्स्ट साइट",
+  "AI chat + WhatsApp button convert visitors": "AI चैट + WhatsApp बटन विज़िटर को कस्टमर बनाते हैं",
+  "Local SEO and Google Business setup": "लोकल SEO और Google Business सेटअप",
+  "Every enquiry tracked to its source": "हर पूछताछ का सोर्स ट्रैक",
+  "Share your details": "अपनी जानकारी भेजें",
+  "Services, photos, prices – we do the writing.": "सेवाएँ, फ़ोटो, कीमतें – लिखने का काम हमारा।",
+  "Design preview": "डिज़ाइन प्रीव्यू",
+  "See your homepage design within days.": "कुछ ही दिनों में अपना होमपेज डिज़ाइन देखें।",
+  "Domain, hosting, SSL, SEO and AI chat set up.": "डोमेन, होस्टिंग, SSL, SEO और AI चैट सेटअप।",
+  "Leads to your WhatsApp": "लीड आपके WhatsApp पर",
+  "Every enquiry lands in your CRM and phone.": "हर पूछताछ आपके CRM और फ़ोन तक पहुँचती है।",
+  "Desktop & mobile design": "डेस्कटॉप और मोबाइल डिज़ाइन",
+  "A clean, fast site that works beautifully on phones.":
+    "फ़ोन पर बढ़िया चलने वाली साफ़, तेज़ साइट।",
+  "Enquiry alert": "पूछताछ अलर्ट",
+  "Website enquiries arrive on WhatsApp in seconds.":
+    "वेबसाइट की पूछताछ सेकंडों में WhatsApp पर आती है।",
+  "Website that doesn't convert": "कस्टमर न लाने वाली वेबसाइट",
+  "Visitors leave without enquiring or booking.": "विज़िटर बिना पूछताछ या बुकिंग के चले जाते हैं।",
+  "Slow & not mobile-friendly": "धीमी और मोबाइल के लिए ठीक नहीं",
+  "Most of your visitors are on phones.": "आपके ज़्यादातर विज़िटर फ़ोन पर होते हैं।",
+  "No local SEO, no reviews, no structured data.": "न लोकल SEO, न रिव्यू, न structured data।",
+  "Real estate projects": "रियल एस्टेट प्रोजेक्ट",
+  "Restaurants & cafés": "रेस्टोरेंट और कैफ़े",
+  "Local services": "लोकल सेवाएँ",
+  "Days to launch": "लॉन्च में दिन",
+  Mobile: "मोबाइल",
+  "First design": "फ़र्स्ट डिज़ाइन",
+  "AI chat": "AI चैट",
+  "Built in, 24/7": "बिल्ट-इन, 24/7",
+  "Business website": "बिज़नेस वेबसाइट",
+  "+ small monthly hosting & care plan – in your quotation":
+    "+ छोटा मासिक होस्टिंग और केयर प्लान – आपके कोटेशन में",
+  "Up to 6 pages, mobile-first": "6 पेज तक, मोबाइल-फ़र्स्ट",
+  "AI chat + WhatsApp button": "AI चैट + WhatsApp बटन",
+  "Local SEO & Google setup": "लोकल SEO और Google सेटअप",
+  "Hosting, SSL & updates": "होस्टिंग, SSL और अपडेट",
+  "Premium website": "प्रीमियम वेबसाइट",
+  "Up to 15 pages + blog": "15 पेज तक + ब्लॉग",
+  "Booking & lead forms to CRM": "बुकिंग और लीड फ़ॉर्म CRM तक",
+  "Analytics & ad tracking": "एनालिटिक्स और ऐड ट्रैकिंग",
+  "Speed & SEO optimisation": "स्पीड और SEO ऑप्टिमाइज़ेशन",
+  "Expensive shoots for every ad": "हर ऐड के लिए महँगे शूट",
+  "Same creative runs for months": "वही क्रिएटिव महीनों तक",
+  "English-only ads": "सिर्फ़ अंग्रेज़ी ऐड",
+  "No variants to test": "टेस्ट करने के लिए कोई वेरिएंट नहीं",
+  "AI video ads without a shoot": "बिना शूट के AI वीडियो ऐड",
+  "Fresh creatives every month": "हर महीने नए क्रिएटिव",
+  "Telugu & English voice-overs": "तेलुगु और अंग्रेज़ी वॉइस-ओवर",
+  "Multiple variants to find the winner": "सबसे अच्छा ढूँढने के लिए कई वेरिएंट",
+  "Share your offer": "अपना ऑफ़र बताएँ",
+  "Product, audience and key message.": "प्रोडक्ट, ऑडियंस और मुख्य मैसेज।",
+  "We write it and show you the frames.": "हम लिखते हैं और आपको फ़्रेम दिखाते हैं।",
+  "First cut in 5 days": "5 दिन में पहला कट",
+  "Reels, Shorts and feed sizes.": "Reels, Shorts और फ़ीड साइज़।",
+  "Test & improve": "टेस्ट और सुधार",
+  "Variants for A/B testing; we refresh monthly.": "A/B टेस्टिंग के लिए वेरिएंट; हर महीने नए।",
+  "Storyboard frames": "स्टोरीबोर्ड फ़्रेम",
+  "Hook, problem, solution and offer – scene by scene.":
+    "हुक, समस्या, समाधान और ऑफ़र – सीन दर सीन।",
+  "Ad variants": "ऐड वेरिएंट",
+  "Different hooks and formats ready for testing.":
+    "टेस्टिंग के लिए तैयार अलग-अलग हुक और फ़ॉर्मेट।",
+  "Video shoots are expensive": "वीडियो शूट महँगे हैं",
+  "Crews, locations and edits for every new ad.": "हर नए ऐड के लिए क्रू, लोकेशन और एडिटिंग।",
+  "Ads go stale fast": "ऐड जल्दी पुराने हो जाते हैं",
+  "You need fresh creatives every few weeks.": "हर कुछ हफ़्तों में नए क्रिएटिव चाहिए।",
+  "One version for everyone": "सबके लिए एक ही वर्ज़न",
+  "No Telugu, no variants to test what works.":
+    "न तेलुगु, न यह जाँचने के लिए वेरिएंट कि क्या काम करता है।",
+  "Real estate launches": "रियल एस्टेट लॉन्च",
+  "Formats: Reels · Shorts · Feed": "फ़ॉर्मेट: Reels · Shorts · Feed",
+  "+ English voice-overs": "+ अंग्रेज़ी वॉइस-ओवर",
+  "Single video": "एक वीडियो",
+  "15–30 sec AI video ad": "15–30 सेकंड का AI वीडियो ऐड",
+  "Script + voice-over": "स्क्रिप्ट + वॉइस-ओवर",
+  "2 revisions": "2 रिवीज़न",
+  "Reels / Shorts / Feed sizes": "Reels / Shorts / Feed साइज़",
+  "Monthly pack": "मासिक पैक",
+  "4 videos a month": "महीने में 4 वीडियो",
+  "Variants for A/B testing": "A/B टेस्टिंग के लिए वेरिएंट",
+  "Telugu & English": "तेलुगु और अंग्रेज़ी",
+  "Ad-ready exports": "ऐड के लिए तैयार एक्सपोर्ट",
+  "5 days": "5 दिन",
+  "First cut delivered": "पहला कट डिलीवर",
 };

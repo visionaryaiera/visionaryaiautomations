@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { getServiceBySlug } from "@/lib/services";
+import { localeLinks, SITE } from "@/lib/seo";
 
 const service = getServiceBySlug("whatsapp-chatbot")!;
 
@@ -15,17 +16,9 @@ export const Route = createFileRoute("/services/whatsapp-chatbot")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: service.seoTitle },
       { name: "twitter:description", content: service.seoDescription },
-      {
-        property: "og:url",
-        content: "https://www.visionaryaiautomations.com/services/whatsapp-chatbot",
-      },
+      { property: "og:url", content: `${SITE}/services/whatsapp-chatbot` },
     ],
-    links: [
-      {
-        rel: "canonical",
-        href: "https://www.visionaryaiautomations.com/services/whatsapp-chatbot",
-      },
-    ],
+    links: localeLinks("whatsapp-chatbot", "en"),
   }),
   component: () => <ServicePage service={service} />,
 });

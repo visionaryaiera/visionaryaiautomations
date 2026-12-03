@@ -21,11 +21,6 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/"/>
   </url>
-  <url><loc>https://www.visionaryaiautomations.com/services/ai-automation</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/services/whatsapp-chatbot</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/services/voice-agent</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/services/ai-business-website</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/services/ai-video-ads</loc></url>
   <url>
     <loc>https://www.visionaryaiautomations.com/trial</loc>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/trial"/>
@@ -47,8 +42,153 @@
     <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/trial"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/trial"/>
   </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/services/ai-automation</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/services/ai-automation</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/services/ai-automation</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-automation"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/services/whatsapp-chatbot</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/services/whatsapp-chatbot</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/services/whatsapp-chatbot</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/whatsapp-chatbot"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/whatsapp-chatbot"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/services/voice-agent</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/services/voice-agent</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/services/voice-agent</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/voice-agent"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/voice-agent"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/services/ai-business-website</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/services/ai-business-website</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/services/ai-business-website</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-business-website"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-business-website"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/services/ai-video-ads</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/services/ai-video-ads</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/services/ai-video-ads</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/services/ai-video-ads"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/services/ai-video-ads"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/ai-chatbot-for-clinics-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/ai-chatbot-for-clinics-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-clinics-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/ai-chatbot-for-real-estate-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/ai-chatbot-for-real-estate-hyderabad</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/ai-chatbot-for-real-estate-hyderabad"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad"/>
+  </url>
   <url><loc>https://www.visionaryaiautomations.com/privacy</loc></url>
   <url><loc>https://www.visionaryaiautomations.com/terms</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/ai-chatbot-for-clinics-hyderabad</loc></url>
-  <url><loc>https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad</loc></url>
 </urlset>

@@ -9,6 +9,10 @@ export const TRANSLATED_FILES = [
   "src/components/site/Pricing.tsx",
   "src/components/site/WhatsAppButton.tsx",
   "src/routes/trial.tsx",
+  "src/components/site/ServicePage.tsx",
+  "src/components/site/IndustryPage.tsx",
+  "src/lib/services.ts",
+  "src/lib/serviceExtras.ts",
 ];
 
 /** Strings that must be translated: t("…"), m("…"), Section/FooterCol props and WhatsAppButton labels. */
@@ -30,7 +34,13 @@ const KEYS = [
     ),
   ),
 ];
-const SKIP = new Set(["Visionary AI Automations", "WhatsApp"]); // brand names stay as they are
+// Brand names, a phone number and the published price units used as-is stay untranslated.
+const SKIP = new Set([
+  "Visionary AI Automations",
+  "WhatsApp",
+  "WhatsApp +91 94910 71248",
+  "visionary-client.com",
+]);
 
 test("every marked string has te + hi translations", () => {
   assert.ok(KEYS.length > 150, `found ${KEYS.length} keys`);

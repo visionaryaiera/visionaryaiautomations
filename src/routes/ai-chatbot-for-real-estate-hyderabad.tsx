@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { IndustryPage, INDUSTRIES } from "@/components/site/IndustryPage";
+import { localeLinks, SITE } from "@/lib/seo";
 
 const data = INDUSTRIES.realestate;
-const url = "https://www.visionaryaiautomations.com/ai-chatbot-for-real-estate-hyderabad";
+const url = `${SITE}/ai-chatbot-for-real-estate-hyderabad`;
 
 export const Route = createFileRoute("/ai-chatbot-for-real-estate-hyderabad")({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/ai-chatbot-for-real-estate-hyderabad")({
       { property: "og:type", content: "website" },
       { property: "og:url", content: url },
     ],
-    links: [{ rel: "canonical", href: url }],
+    links: localeLinks("realestate", "en"),
   }),
   component: () => <IndustryPage data={data} />,
 });

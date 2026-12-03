@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { getServiceBySlug } from "@/lib/services";
+import { localeLinks, SITE } from "@/lib/seo";
 
 const service = getServiceBySlug("ai-business-website")!;
 
@@ -15,17 +16,9 @@ export const Route = createFileRoute("/services/ai-business-website")({
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: service.seoTitle },
       { name: "twitter:description", content: service.seoDescription },
-      {
-        property: "og:url",
-        content: "https://www.visionaryaiautomations.com/services/ai-business-website",
-      },
+      { property: "og:url", content: `${SITE}/services/ai-business-website` },
     ],
-    links: [
-      {
-        rel: "canonical",
-        href: "https://www.visionaryaiautomations.com/services/ai-business-website",
-      },
-    ],
+    links: localeLinks("ai-business-website", "en"),
   }),
   component: () => <ServicePage service={service} />,
 });
