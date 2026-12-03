@@ -1,141 +1,337 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, Send, Volume2 } from "lucide-react";
-import { answer, greeting, MAX_INPUT } from "@/lib/demo/faqEngine";
+import { Mic, MicOff, PhoneOff, Send, Volume2, VolumeX, RotateCcw, Trash2 } from "lucide-react";
+import { MAX_INPUT } from "@/lib/demo/faqEngine";
 import type { Industry } from "@/lib/demo/industries";
+import { LANGS, localeOf, type Lang } from "@/lib/demo/lang";
+import { newSession, opening, respond, setLang, type Mode, type Session } from "@/lib/demo/session";
+import {
+  VM0,
+  micShouldRun,
+  pickVoice,
+  speakTimeoutMs,
+  speechText,
+  vnext,
+  type VEvent,
+  type VM,
+} from "@/lib/demo/voice";
 
 // Browser-only voice demo: Web Speech API (recognition + synthesis). No phone numbers, no paid STT/TTS,
 // no recordings stored. Recognition may be processed by the browser vendor; support varies by device.
 const LIMIT_MS = 5 * 60_000;
-const LANGS = [
-  { id: "en-IN", label: "English" },
-  { id: "te-IN", label: "Telugu" },
-  { id: "hi-IN", label: "Hindi" },
-];
+const SILENCE_MS = 9_000; // stop listening after this long with no speech
+const MAX_RETRIES = 2; // silent / network retries before pausing (never loops forever)
 
-type Line = { who: "caller" | "agent"; text: string };
+type Line = { who: "caller" | "agent"; text: string; link?: string };
+type RecResult = { isFinal: boolean; 0: { transcript: string } };
 type Rec = {
   lang: string;
   interimResults: boolean;
   continuous: boolean;
+  maxAlternatives: number;
   start: () => void;
   stop: () => void;
-  onresult: ((e: { results: { 0: { transcript: string } }[] & { length: number } }) => void) | null;
+  abort: () => void;
+  onresult: ((e: { resultIndex: number; results: ArrayLike<RecResult> }) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onspeechstart: (() => void) | null;
+};
+type RecCtor = new () => Rec;
+const recCtor = (): RecCtor | undefined => {
+  if (typeof window === "undefined") return undefined;
+  const w = window as unknown as { SpeechRecognition?: RecCtor; webkitSpeechRecognition?: RecCtor };
+  return w.SpeechRecognition || w.webkitSpeechRecognition;
+};
+
+const STATUS: Record<VM["s"], { label: string; cls: string }> = {
+  idle: { label: "Ready", cls: "bg-zinc-700 text-zinc-200" },
+  listening: { label: "Listening…", cls: "bg-emerald-500/20 text-emerald-300" },
+  processing: { label: "Thinking…", cls: "bg-sky-500/20 text-sky-300" },
+  speaking: { label: "Speaking…", cls: "bg-violet-500/20 text-violet-300" },
+  paused: { label: "Mic paused", cls: "bg-amber-500/20 text-amber-300" },
+  error: { label: "Error", cls: "bg-rose-500/20 text-rose-300" },
+  ended: { label: "Conversation ended", cls: "bg-zinc-700 text-zinc-300" },
 };
 
 export function VoiceDemo({ b }: { b: Industry }) {
-  const [lang, setLang] = useState("en-IN");
+  const [mode, setMode] = useState<Mode>("business");
+  const [vm, setVm] = useState<VM>(VM0);
+  const vmRef = useRef<VM>(VM0);
   const [lines, setLines] = useState<Line[]>([]);
-  const [listening, setListening] = useState(false);
+  const [interim, setInterim] = useState("");
   const [note, setNote] = useState("");
-  const [supported, setSupported] = useState({ rec: false, tts: false });
   const [typed, setTyped] = useState("");
-  const rec = useRef<Rec | null>(null);
+  const [rate, setRate] = useState(1);
+  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [support, setSupport] = useState({ rec: false, tts: false });
+  const session = useRef<Session>(newSession());
+  const [lang, setLangState] = useState<Lang>("en");
+  const token = useRef(0); // bumps on End / Clear / mode change → late callbacks are ignored
+  const retries = useRef(0);
   const started = useRef<number | null>(null);
+  const speakTimer = useRef<number | null>(null);
+  const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
+  const rateRef = useRef(1);
+  voicesRef.current = voices;
+  rateRef.current = rate;
 
+  const go = (e: VEvent) => {
+    vmRef.current = vnext(vmRef.current, e);
+    setVm(vmRef.current);
+  };
+
+  // Feature detection + voices (they load asynchronously in Chrome).
   useEffect(() => {
-    const w = window as unknown as {
-      SpeechRecognition?: new () => Rec;
-      webkitSpeechRecognition?: new () => Rec;
-    };
-    setSupported({
-      rec: !!(w.SpeechRecognition || w.webkitSpeechRecognition),
-      tts: "speechSynthesis" in window,
-    });
+    const tts = "speechSynthesis" in window;
+    setSupport({ rec: !!recCtor(), tts });
+    if (!tts) return;
+    const load = () => setVoices(window.speechSynthesis.getVoices());
+    load();
+    window.speechSynthesis.addEventListener("voiceschanged", load);
     return () => {
-      rec.current?.stop();
-      window.speechSynthesis?.cancel();
+      window.speechSynthesis.removeEventListener("voiceschanged", load);
+      window.speechSynthesis.cancel();
     };
   }, []);
 
-  useEffect(() => {
+  const reset = (m: Mode = mode) => {
+    token.current++;
+    if (speakTimer.current) window.clearTimeout(speakTimer.current);
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    session.current = { ...newSession(m, session.current.lang, session.current.langLocked) };
+    vmRef.current = VM0;
+    setVm(VM0);
     setLines([]);
-  }, [b]);
+    setInterim("");
+    setNote("");
+  };
+  // New sample business → fresh conversation.
+  useEffect(() => reset(), [b]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const speak = (text: string) => {
-    if (!("speechSynthesis" in window)) return;
+  const canSpeak = support.tts && !!pickVoice(voices, lang);
+
+  const finishSpeaking = (tk: number) => {
+    if (tk !== token.current) return;
+    if (speakTimer.current) window.clearTimeout(speakTimer.current);
+    speakTimer.current = null;
+    go("SPOKEN");
+  };
+
+  // Reads refs, not render values: this also runs from recogniser callbacks created on earlier renders.
+  const say = (text: string, l: Lang) => {
+    const tk = token.current;
+    const voice = "speechSynthesis" in window ? pickVoice(voicesRef.current, l) : null;
+    if (!voice) return finishSpeaking(tk); // text only — never a wrong-language voice
+    const rate = rateRef.current;
+    const spoken = speechText(text, l);
+    if (!spoken) return finishSpeaking(tk);
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text.replace(/\p{Extended_Pictographic}|•/gu, ""));
-    u.lang = lang;
-    const v = window.speechSynthesis.getVoices().find((x) => x.lang === lang);
-    if (v) u.voice = v;
-    else if (lang !== "en-IN")
-      setNote("No voice for this language on your device — reading in the default voice.");
+    const u = new SpeechSynthesisUtterance(spoken);
+    u.voice = voice;
+    u.lang = voice.lang;
+    u.rate = rate;
+    u.pitch = 1;
+    u.onend = () => finishSpeaking(tk);
+    u.onerror = () => finishSpeaking(tk);
+    go("SPEAK");
     window.speechSynthesis.speak(u);
+    speakTimer.current = window.setTimeout(
+      () => {
+        window.speechSynthesis.cancel();
+        finishSpeaking(tk);
+      },
+      speakTimeoutMs(spoken, rate),
+    );
   };
 
   const overLimit = () => started.current !== null && Date.now() - started.current > LIMIT_MS;
 
-  const reply = (heard: string) => {
+  const handle = (heard: string) => {
     const text = heard.trim().slice(0, MAX_INPUT);
     if (!text) return;
-    const r = answer(text, b);
-    const out = r.slots ? `${r.text} ${r.slots.slice(0, 2).join(" or ")}?` : r.text;
-    setLines((l) => [...l, { who: "caller", text }, { who: "agent", text: out }]);
-    speak(out);
+    if (overLimit()) {
+      setNote("Demo limit reached (5 minutes). Start a free trial for more.");
+      return go("END");
+    }
+    const r = respond(session.current, text, b);
+    session.current = r.s;
+    if (r.s.lang !== lang) setLangState(r.s.lang);
+    if (!r.turn) return; // duplicate final transcript → ignored
+    go("HEARD");
+    const { reply } = r.turn;
+    const out = reply.slots ? `${reply.text} ${reply.slots.join(", ")}?` : reply.text;
+    setLines((l) => [...l, { who: "caller", text }, { who: "agent", text: out, link: reply.link }]);
+    say(out, r.s.lang);
   };
+
+  // Microphone: runs ONLY while the machine is "listening"; leaving that state aborts it.
+  useEffect(() => {
+    if (!micShouldRun(vm)) return;
+    const R = recCtor();
+    if (!R) {
+      setNote(
+        "Voice input isn't supported in this browser — type below (Chrome or Edge work best).",
+      );
+      go("MUTE");
+      return;
+    }
+    const tk = token.current;
+    let heard = false;
+    let errored = false;
+    const r = new R();
+    r.lang = localeOf(lang);
+    r.interimResults = true;
+    r.continuous = false;
+    r.maxAlternatives = 1;
+    const silence = window.setTimeout(() => r.stop(), SILENCE_MS);
+    r.onresult = (e) => {
+      if (tk !== token.current) return;
+      let fin = "";
+      let mid = "";
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const res = e.results[i];
+        if (res.isFinal) fin += res[0].transcript;
+        else mid += res[0].transcript;
+      }
+      setInterim(mid);
+      if (fin.trim()) {
+        heard = true;
+        retries.current = 0;
+        setInterim("");
+        handle(fin);
+      }
+    };
+    r.onerror = (e) => {
+      if (tk !== token.current || e.error === "aborted") return;
+      errored = true;
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") {
+        setNote("Microphone permission was blocked. Allow it in the address bar, or type below.");
+        go("ERROR");
+      } else if (e.error === "language-not-supported") {
+        setNote("This browser can't recognise this language. Try English, or type below.");
+        go("ERROR");
+      } else if (e.error === "no-speech" || e.error === "network") {
+        errored = false; // handled by onend retry logic
+        if (e.error === "network") setNote("Network problem with voice input — retrying…");
+      } else {
+        setNote(`Voice input unavailable (${e.error}). You can type below.`);
+        go("ERROR");
+      }
+    };
+    r.onend = () => {
+      window.clearTimeout(silence);
+      setInterim("");
+      if (tk !== token.current || heard || errored) return;
+      if (!micShouldRun(vmRef.current)) return;
+      if (retries.current < MAX_RETRIES) {
+        retries.current++;
+        // restart by re-entering "listening" (fresh recogniser)
+        vmRef.current = { ...vmRef.current };
+        setVm(vmRef.current);
+      } else {
+        retries.current = 0;
+        setNote("I didn't hear anything, so the mic is paused. Tap Unmute to talk again.");
+        go("NO_SPEECH");
+      }
+    };
+    try {
+      r.start();
+    } catch {
+      setNote("Couldn't start the microphone. Type below instead.");
+      go("ERROR");
+    }
+    return () => {
+      window.clearTimeout(silence);
+      r.onresult = null;
+      r.onerror = null;
+      r.onend = null;
+      try {
+        r.abort();
+      } catch {
+        /* already stopped */
+      }
+    };
+  }, [vm, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const start = () => {
     setNote("");
     if (overLimit()) return setNote("Demo limit reached (5 minutes). Start a free trial for more.");
     started.current ??= Date.now();
-    if (!lines.length) {
-      const g = greeting(b).text;
-      setLines([{ who: "agent", text: g }]);
-      speak(g);
-    }
-    const w = window as unknown as {
-      SpeechRecognition?: new () => Rec;
-      webkitSpeechRecognition?: new () => Rec;
-    };
-    const R = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!R)
-      return setNote(
-        "Voice input isn't supported in this browser — type below instead (Chrome or Edge work best).",
-      );
-    const r = new R();
-    r.lang = lang;
-    r.interimResults = false;
-    r.continuous = false;
-    r.onresult = (e) => reply(e.results[e.results.length - 1][0].transcript);
-    r.onerror = (e) =>
+    token.current++;
+    retries.current = 0;
+    go("START");
+    if (!support.rec)
       setNote(
-        e.error === "not-allowed" || e.error === "service-not-allowed"
-          ? "Microphone permission was blocked. Allow it in the address bar, or type below."
-          : e.error === "no-speech"
-            ? "Didn't hear anything — tap the mic and speak again."
-            : `Voice input unavailable (${e.error}). You can type below.`,
+        "Voice input isn't supported in this browser — type below (Chrome or Edge work best).",
       );
-    r.onend = () => setListening(false);
-    rec.current = r;
-    try {
-      r.start();
-      setListening(true);
-    } catch {
-      setNote("Couldn't start the microphone. Type below instead.");
+    if (!lines.length) {
+      const g = opening(session.current, b);
+      setLines([{ who: "agent", text: g.text }]);
+      go("HEARD"); // stop the mic while greeting
+      say(g.text, session.current.lang);
     }
+  };
+  const end = () => {
+    token.current++;
+    if (speakTimer.current) window.clearTimeout(speakTimer.current);
+    window.speechSynthesis?.cancel();
+    setInterim("");
+    go("END");
+  };
+  const stopSpeaking = () => {
+    window.speechSynthesis?.cancel();
+    finishSpeaking(token.current);
+  };
+  const chooseLang = (l: Lang) => {
+    session.current = setLang(session.current, l);
+    setLangState(l);
+    setNote("");
+  };
+  const chooseMode = (m: Mode) => {
+    setMode(m);
+    reset(m);
   };
 
-  const stop = () => {
-    rec.current?.stop();
-    window.speechSynthesis?.cancel();
-    setListening(false);
-  };
+  const active = vm.active;
+  const st = STATUS[vm.s];
+  const btn =
+    "inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs text-zinc-200 hover:bg-white/5 disabled:opacity-40";
 
   return (
-    <div className="grid gap-6 md:grid-cols-[minmax(0,360px)_1fr]">
+    <div className="grid gap-6 md:grid-cols-[minmax(0,380px)_1fr]">
       <div className="rounded-3xl border border-white/5 bg-surface p-6 text-center">
+        <div
+          className="mb-3 inline-flex rounded-full border border-white/10 p-0.5 text-xs"
+          role="group"
+          aria-label="Who answers"
+        >
+          {(
+            [
+              ["business", "Sample business"],
+              ["vai", "Our AI sales assistant"],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => chooseMode(id)}
+              aria-pressed={mode === id}
+              className={`rounded-full px-3 py-1 ${mode === id ? "bg-white/10 text-white" : "text-zinc-400"}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
         <p className="text-sm text-zinc-400">Calling (browser demo)</p>
         <p className="mt-1 text-lg font-semibold">
-          {b.emoji} {b.business}
+          {mode === "vai" ? "🤖 Visionary AI Automations" : `${b.emoji} ${b.business}`}
         </p>
-        <div className="mt-4 flex justify-center gap-1.5">
+        <div className="mt-4 flex justify-center gap-1.5" role="group" aria-label="Language">
           {LANGS.map((l) => (
             <button
               key={l.id}
               type="button"
-              onClick={() => setLang(l.id)}
+              onClick={() => chooseLang(l.id)}
               aria-pressed={lang === l.id}
               className={`rounded-full px-3 py-1 text-xs ${lang === l.id ? "bg-accent-cyan text-canvas" : "border border-white/10 text-zinc-300"}`}
             >
@@ -143,19 +339,77 @@ export function VoiceDemo({ b }: { b: Industry }) {
             </button>
           ))}
         </div>
+        {support.tts && voices.length > 0 && !canSpeak && (
+          <p className="mt-2 text-[11px] text-amber-300">
+            No {LANGS.find((l) => l.id === lang)?.label} voice on this device — replies show as
+            text.
+          </p>
+        )}
+
         <button
           type="button"
-          onClick={listening ? stop : start}
-          aria-label={listening ? "Stop" : "Start talking"}
-          className={`mx-auto mt-6 flex size-24 items-center justify-center rounded-full text-white shadow-xl transition ${listening ? "animate-pulse bg-rose-500" : "bg-[#25D366] hover:scale-105"}`}
+          onClick={active ? end : start}
+          aria-label={active ? "End conversation" : "Start voice conversation"}
+          className={`mx-auto mt-5 flex size-24 items-center justify-center rounded-full text-white shadow-xl transition ${active ? "bg-rose-500 hover:bg-rose-600" : "bg-[#25D366] hover:scale-105"} ${vm.s === "listening" ? "animate-pulse" : ""}`}
         >
-          {listening ? <Square className="size-8" /> : <Mic className="size-9" />}
+          {active ? <PhoneOff className="size-9" /> : <Mic className="size-9" />}
         </button>
-        <p className="mt-3 text-xs text-zinc-400">
-          {listening ? "Listening… speak now" : "Tap to talk"}
+        <p className="mt-2 text-xs text-zinc-400">
+          {active ? "Tap to end" : "Tap to start talking"}
         </p>
+        <p
+          className={`mx-auto mt-2 w-fit rounded-full px-3 py-1 text-xs font-medium ${st.cls}`}
+          role="status"
+          aria-live="polite"
+        >
+          {st.label}
+        </p>
+
+        <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+          <button
+            type="button"
+            className={btn}
+            disabled={vm.s !== "speaking"}
+            onClick={stopSpeaking}
+          >
+            <VolumeX className="size-3.5" /> Stop speaking
+          </button>
+          <button
+            type="button"
+            className={btn}
+            disabled={!active}
+            onClick={() => go(vm.muted ? "UNMUTE" : "MUTE")}
+            aria-pressed={vm.muted}
+          >
+            {vm.muted ? <Mic className="size-3.5" /> : <MicOff className="size-3.5" />}
+            {vm.muted ? "Unmute" : "Mute mic"}
+          </button>
+          {vm.s === "error" && (
+            <button type="button" className={btn} onClick={() => (active ? go("RETRY") : start())}>
+              <RotateCcw className="size-3.5" /> Retry
+            </button>
+          )}
+          <button type="button" className={btn} onClick={() => reset()} disabled={!lines.length}>
+            <Trash2 className="size-3.5" /> Clear
+          </button>
+        </div>
+        <label className="mt-3 flex items-center justify-center gap-2 text-[11px] text-zinc-500">
+          Speed
+          <input
+            type="range"
+            min={0.8}
+            max={1.2}
+            step={0.1}
+            value={rate}
+            onChange={(e) => setRate(Number(e.target.value))}
+            aria-label="Speaking speed"
+            className="w-24 accent-cyan-400"
+          />
+          {rate.toFixed(1)}×
+        </label>
+
         {note && <p className="mt-3 text-xs text-amber-300">{note}</p>}
-        {!supported.tts && (
+        {!support.tts && (
           <p className="mt-2 text-xs text-zinc-500">
             Spoken replies aren't supported here; replies show as text.
           </p>
@@ -163,10 +417,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            if (overLimit())
-              return setNote("Demo limit reached (5 minutes). Start a free trial for more.");
             started.current ??= Date.now();
-            reply(typed);
+            handle(typed);
             setTyped("");
           }}
           className="mt-5 flex gap-2"
@@ -188,28 +440,44 @@ export function VoiceDemo({ b }: { b: Industry }) {
           </button>
         </form>
         <p className="mt-4 text-[11px] text-zinc-500">
-          Not a phone call. Uses your browser's speech features; nothing is recorded or stored by
-          us.
+          Not a phone call. Rule-based demo using your browser's speech features (no paid AI);
+          nothing is recorded or stored by us.
         </p>
       </div>
       <div className="rounded-3xl border border-white/5 bg-surface p-6">
         <h2 className="flex items-center gap-2 text-base font-semibold">
           <Volume2 className="size-4 text-accent-cyan" /> Live transcript
         </h2>
-        <div className="mt-3 max-h-[420px] space-y-2 overflow-y-auto text-sm" aria-live="polite">
+        <div className="mt-3 max-h-[460px] space-y-2 overflow-y-auto text-sm" aria-live="polite">
           {lines.length === 0 && (
             <p className="text-zinc-500">
-              Tap the mic and ask about prices, timings, location or booking.
+              {mode === "vai"
+                ? "Tap the mic and ask about WhatsApp AI, voice agents, websites, CRM, prices or a demo — in English, తెలుగు or हिन्दी."
+                : "Tap the mic and ask about prices, timings, location or booking — in English, తెలుగు or हिन्दी."}
             </p>
           )}
           {lines.map((l, i) => (
-            <p key={i} className={l.who === "agent" ? "text-zinc-100" : "text-accent-cyan"}>
+            <p
+              key={i}
+              className={`whitespace-pre-line ${l.who === "agent" ? "text-zinc-100" : "text-accent-cyan"}`}
+            >
               <span className="text-xs uppercase tracking-wide text-zinc-500">
                 {l.who === "agent" ? "AI agent" : "Caller"}:{" "}
               </span>
               {l.text}
+              {l.link && (
+                <a
+                  href={l.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ml-1 text-accent-cyan underline"
+                >
+                  {l.link.replace(/^https?:\/\//, "")}
+                </a>
+              )}
             </p>
           ))}
+          {interim && <p className="italic text-zinc-500">Caller: {interim}…</p>}
         </div>
       </div>
     </div>

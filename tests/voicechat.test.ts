@@ -1,0 +1,239 @@
+// Multilingual engine, sales assistant, session context and voice helpers. Run: npm test (no browser, no network).
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { INDUSTRIES, getIndustry } from "../src/lib/demo/industries.ts";
+import { answer, detectIntent } from "../src/lib/demo/faqEngine.ts";
+import { canonical, detectScript, editDistance } from "../src/lib/demo/lang.ts";
+import { newSession, respond, matchSlot, cleanName } from "../src/lib/demo/session.ts";
+import {
+  detectServices,
+  newVaiCtx,
+  vaiAnswer,
+  startingPrices,
+} from "../src/lib/demo/vaiServices.ts";
+import { SERVICE_EXTRAS } from "../src/lib/serviceExtras.ts";
+import { VM0, vnext, micShouldRun, pickVoice, speechText } from "../src/lib/demo/voice.ts";
+
+const clinic = getIndustry("clinic");
+
+test("language detection + canonical mapping (script, romanised, typos)", () => {
+  assert.equal(detectScript("ధర ఎంత?"), "te");
+  assert.equal(detectScript("कितना है"), "hi");
+  assert.equal(detectScript("rate entha"), null);
+  assert.match(canonical("ధరలు ఎంత?"), /price/);
+  assert.match(canonical("मुझे दाम बताओ"), /price/);
+  assert.equal(editDistance("pirce", "price"), 1);
+  for (const [q, intent] of [
+    ["ధర ఎంత?", "price"],
+    ["ధరలు చెప్పండి", "price"],
+    ["మీ టైమింగ్స్ ఏంటి", "timings"],
+    ["క్లినిక్ ఎక్కడ ఉంది", "location"],
+    ["అపాయింట్‌మెంట్ కావాలి", "booking"],
+    ["कितना खर्च होगा", "price"],
+    ["आप कब खुलते हैं", "timings"],
+    ["क्लिनिक कहाँ है", "location"],
+    ["अपॉइंटमेंट बुक करना है", "booking"],
+    ["rate entha", "price"],
+    ["kitna lagega", "price"],
+    ["clinic ekkada", "location"],
+    ["pirce list", "price"],
+    ["need an appoinment", "booking"],
+    ["what are your timmings", "timings"],
+    ["price cheppandi", "price"],
+    ["mujhe price chahiye", "price"],
+    ["staff tho matladali", "human"],
+  ] as const)
+    assert.equal(detectIntent(q), intent, q);
+});
+
+test("replies follow the language; facts still come only from business data", () => {
+  for (const b of INDUSTRIES) {
+    const te = answer("ధరలు ఎంత?", b, "te");
+    assert.equal(te.intent, "price");
+    assert.match(te.text, /మా ధరలు/);
+    for (const s of b.services) assert.ok(te.text.includes(s.price));
+    const hi = answer("समय क्या है", b, "hi");
+    assert.equal(hi.intent, "timings");
+    assert.ok(hi.text.includes(b.timings));
+    const u = answer("rocket fuel on mars", b, "te");
+    assert.equal(u.intent, "unknown");
+    assert.ok(!/₹/.test(u.text), "fallback never shows a price");
+  }
+});
+
+test("session: context, slot by voice, name capture, duplicates, clarification → human", () => {
+  let s = newSession("business", "en");
+  let r = respond(s, "I want to book", clinic, 1000);
+  assert.ok(r.turn?.reply.slots?.length);
+  s = r.s;
+  r = respond(s, "tomorrow 11", clinic, 2000);
+  assert.match(r.turn!.reply.text, /Tomorrow 11:00 AM/);
+  s = r.s;
+  r = respond(s, "my name is Ravi", clinic, 3000);
+  assert.match(r.turn!.reply.text, /Booked! Ravi/);
+  assert.match(r.turn!.note!, /sample/);
+  s = r.s;
+  // duplicate final transcript within 2.5 s → ignored
+  r = respond(s, "timings", clinic, 4000);
+  assert.ok(r.turn);
+  const dup = respond(r.s, "Timings!", clinic, 5000);
+  assert.equal(dup.turn, null);
+  // same question later is answered again
+  assert.ok(respond(r.s, "timings", clinic, 9000).turn);
+  // two unknowns → clarification, then human handover offer
+  s = newSession("business", "en");
+  r = respond(s, "blah blah", clinic, 1);
+  assert.match(r.turn!.reply.text, /Do you want prices/);
+  r = respond(r.s, "zzz qqq", clinic, 5000);
+  assert.match(r.turn!.reply.text, /connect you to our staff/);
+  // auto language from script, but a manual choice is respected
+  r = respond(newSession("business", "en"), "ధర ఎంత", clinic, 1);
+  assert.equal(r.s.lang, "te");
+  r = respond(newSession("business", "en", true), "ధర ఎంత", clinic, 1);
+  assert.equal(r.s.lang, "en");
+  assert.match(r.turn!.reply.text, /Here are our prices/);
+  // topic change while asked for a name is not taken as the name
+  s = { ...newSession(), awaitName: "Today 5:00 PM" };
+  r = respond(s, "where are you", clinic, 1);
+  assert.equal(r.turn!.reply.intent, "location");
+  assert.equal(matchSlot("today 6 30", clinic.slots), "Today 6:30 PM");
+  assert.equal(matchSlot("రేపు 4", clinic.slots), "Tomorrow 4:00 PM");
+  assert.equal(matchSlot("next week", clinic.slots), null);
+  assert.equal(cleanName("నా పేరు రవి"), "రవి");
+});
+
+test("sales assistant: service detection in te / hi / en / mixed", () => {
+  const ids = (q: string) => detectServices(q).map((s) => s.id);
+  assert.deepEqual(ids("మా బిజినెస్‌కి WhatsApp AI కావాలి"), ["whatsapp"]);
+  assert.deepEqual(ids("I need a voice agent"), ["voice"]);
+  assert.deepEqual(ids("मुझे CRM चाहिए"), ["crm"]);
+  assert.deepEqual(ids("whatsapp chatbot"), ["whatsapp"]);
+  assert.deepEqual(ids("video ads kavali"), ["video"]);
+  assert.deepEqual(ids("AI receptionist for my clinic"), ["voice"]);
+  assert.deepEqual(ids("వెబ్‌సైట్ కావాలి"), ["website"]);
+  assert.deepEqual(ids("website chatbot"), ["chatbot"]);
+  assert.deepEqual(ids("lead management"), ["crm"]);
+  assert.deepEqual(ids("business automation"), ["automation"]);
+  assert.deepEqual(ids("promotional videos"), ["video"]);
+  assert.deepEqual(ids("calling agent"), ["voice"]);
+  assert.deepEqual(new Set(ids("website and whatsapp bot")), new Set(["website", "whatsapp"]));
+});
+
+test("sales assistant: flow, one question at a time, no repeated intro, prices only published", () => {
+  let ctx = newVaiCtx();
+  let r = vaiAnswer("మా బిజినెస్‌కి WhatsApp AI కావాలి", ctx, "te");
+  assert.match(r.reply.text, /WhatsApp AI ద్వారా/);
+  assert.match(r.reply.text, /మీది ఏ రకమైన బిజినెస్\?/);
+  ctx = r.ctx;
+  r = vaiAnswer("dental clinic", ctx, "te");
+  assert.match(r.reply.text, /ఎక్కువగా ఏమి అడుగుతారు/);
+  assert.deepEqual(r.ctx.answers.whatsapp, ["dental clinic"]);
+  ctx = r.ctx;
+  r = vaiAnswer("WhatsApp AI price entha", ctx, "te");
+  assert.equal(r.reply.intent, "price");
+  for (const c of SERVICE_EXTRAS["whatsapp-chatbot"].pricing)
+    assert.ok(r.reply.text.includes(c.price));
+  assert.ok(!r.reply.text.includes("WhatsApp AI ద్వారా"), "no repeated introduction");
+
+  r = vaiAnswer("I need a voice agent", newVaiCtx(), "en");
+  assert.match(r.reply.text, /inbound calls, outbound calls, or both\?/);
+  r = vaiAnswer("both, about 100 calls a day", r.ctx, "en");
+  assert.match(r.reply.text, /Which languages/);
+
+  // service without a published price → never a number
+  r = vaiAnswer("CRM price", newVaiCtx(), "en");
+  assert.match(r.reply.text, /depends on your requirement/);
+  assert.ok(!/₹/.test(r.reply.text));
+  r = vaiAnswer("how much does it cost", newVaiCtx(), "en");
+  const all = Object.values(SERVICE_EXTRAS).flatMap((e) =>
+    e.pricing.map((p) => p.price.replace("from ", "")),
+  );
+  for (const x of r.reply.text.match(/₹[\d,]+/g) || [])
+    assert.ok(all.includes(x), `${x} is published`);
+  assert.equal(startingPrices().length, 5);
+
+  // demo / trial / human → direct action, verified routes only
+  const routes = readFileSync(new URL("../src/lib/demo/registry.ts", import.meta.url), "utf8");
+  r = vaiAnswer("show me the CRM demo", newVaiCtx(), "en");
+  assert.equal(r.reply.link, "https://visionaryaiautomations.com/demo/crm");
+  for (const id of [
+    "whatsapp",
+    "voice",
+    "chatbot",
+    "crm",
+    "automation",
+    "website",
+    "social-media",
+    "ads",
+  ])
+    assert.ok(routes.includes(`id: "${id}"`));
+  assert.match(vaiAnswer("free trial", newVaiCtx(), "hi").reply.link!, /\/trial$/);
+  r = vaiAnswer("talk to a real person", newVaiCtx(), "en");
+  assert.equal(r.reply.intent, "human");
+  assert.match(r.reply.link!, /wa\.me\/919491071248/);
+  // unknown twice → team
+  r = vaiAnswer("blue elephant", newVaiCtx(), "en");
+  assert.equal(r.reply.intent, "unknown");
+  assert.match(vaiAnswer("purple sky", r.ctx, "en").reply.text, /Our team can help/);
+  // greeting only once
+  r = vaiAnswer("hello", newVaiCtx(), "en");
+  assert.match(r.reply.text, /I'm the Visionary AI Automations assistant/);
+  assert.match(vaiAnswer("hi", r.ctx, "en").reply.text, /Hello again/);
+});
+
+test("voice state machine: mic never runs while speaking; end stops everything", () => {
+  let m = vnext(VM0, "START");
+  assert.ok(micShouldRun(m));
+  m = vnext(m, "HEARD");
+  assert.ok(!micShouldRun(m));
+  m = vnext(m, "SPEAK");
+  assert.equal(m.s, "speaking");
+  assert.ok(!micShouldRun(m), "no self-listening");
+  m = vnext(m, "SPOKEN");
+  assert.equal(m.s, "listening");
+  m = vnext(vnext(m, "MUTE"), "HEARD");
+  m = vnext(vnext(m, "SPEAK"), "SPOKEN");
+  assert.equal(m.s, "paused", "muted stays muted after a reply");
+  m = vnext(m, "UNMUTE");
+  assert.equal(m.s, "listening");
+  assert.equal(vnext(m, "NO_SPEECH").s, "paused");
+  m = vnext(m, "END");
+  assert.equal(m.s, "ended");
+  assert.ok(!micShouldRun(vnext(m, "SPOKEN")), "late speech end after End never restarts the mic");
+  assert.ok(!micShouldRun(vnext(m, "RETRY")));
+  // typed message without a voice session
+  const t = vnext(vnext(vnext(VM0, "HEARD"), "SPEAK"), "SPOKEN");
+  assert.equal(t.s, "idle");
+});
+
+test("voice selection never reads Telugu / Hindi with an English voice", () => {
+  const voices = [
+    { lang: "en-US", name: "Google US English" },
+    { lang: "en_IN", name: "Rishi" },
+    { lang: "hi-IN", name: "Google हिन्दी" },
+  ];
+  assert.equal(pickVoice(voices, "en")?.name, "Rishi");
+  assert.equal(pickVoice(voices, "hi")?.name, "Google हिन्दी");
+  assert.equal(pickVoice(voices, "te"), null);
+  assert.equal(pickVoice([{ lang: "en-GB", name: "x" }], "en")?.name, "x");
+});
+
+test("speech text: no emoji / links / brackets / symbols; rupees; short lists", () => {
+  const s = speechText(
+    "Here are our prices:\n• Consultation — ₹300\n• Cleaning — ₹800\n• Root canal — from ₹4,500\n• Braces — from ₹35,000",
+  );
+  assert.ok(!/[•₹—]/.test(s));
+  assert.match(s, /300 rupees/);
+  assert.match(s, /4500 rupees/);
+  assert.ok(!s.includes("35000"), "list cut to 3 items");
+  assert.match(s, /and more/);
+  const t = speechText(
+    "✅ Booked! (Simulation — no real booking was made.) We are open Mon–Sat 10 AM – 8 PM. See https://x.com/demo 24/7",
+  );
+  assert.ok(!/Simulation|https|✅|\(/.test(t));
+  assert.match(t, /Monday to Saturday 10 A?M? ?to 8 PM|Monday to Saturday 10 AM to 8 PM/);
+  assert.match(t, /24\/7/);
+  assert.match(speechText("₹4,999", "te"), /4999 రూపాయలు/);
+  assert.match(speechText("Our CRM and AI", "en"), /C R M and A\.I\./);
+});

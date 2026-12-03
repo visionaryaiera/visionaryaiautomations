@@ -1,34 +1,58 @@
 import { useEffect, useRef, useState } from "react";
 import { Send, CheckCheck, MessageCircle, X } from "lucide-react";
-import { answer, greeting, MAX_INPUT, type EngineReply } from "@/lib/demo/faqEngine";
+import { MAX_INPUT, type EngineReply } from "@/lib/demo/faqEngine";
 import type { Industry } from "@/lib/demo/industries";
+import { LANGS, type Lang } from "@/lib/demo/lang";
+import {
+  newSession,
+  opening,
+  pickSlot as pickSlotTurn,
+  respond,
+  setLang,
+  type Mode,
+  type Session,
+  type Turn,
+} from "@/lib/demo/session";
 
-type Msg = { from: "user" | "bot" | "system"; text: string; quick?: string[]; slots?: string[] };
+type Msg = {
+  from: "user" | "bot" | "system";
+  text: string;
+  quick?: string[];
+  slots?: string[];
+  link?: string;
+};
 
 /** Chat flow shared by the WhatsApp and website-chatbot demos. Session-only state, no network. */
 function useChat(b: Industry) {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [typing, setTyping] = useState(false);
-  const [awaitName, setAwaitName] = useState<string | null>(null); // slot waiting for a name
+  const [mode, setModeState] = useState<Mode>("business");
+  const [lang, setLangState] = useState<Lang>("en");
+  const session = useRef<Session>(newSession());
   // Replies are queued (never dropped): each one appears 650 ms after the previous reply.
   const timers = useRef<number[]>([]);
   const nextAt = useRef(0);
   const pending = useRef(0);
 
-  useEffect(() => {
-    const g = greeting(b);
-    setMsgs([{ from: "bot", ...g }]);
-    setAwaitName(null);
+  const clearTimers = () => {
+    timers.current.forEach((t) => window.clearTimeout(t));
+    timers.current = [];
+    pending.current = 0;
+    nextAt.current = 0;
+  };
+  const restart = (m: Mode) => {
+    clearTimers();
+    session.current = newSession(m, session.current.lang, session.current.langLocked);
+    setMsgs([{ from: "bot", ...opening(session.current, b) }]);
     setTyping(false);
-    return () => {
-      timers.current.forEach((t) => window.clearTimeout(t));
-      timers.current = [];
-      pending.current = 0;
-      nextAt.current = 0;
-    };
-  }, [b]);
+  };
 
-  const botSay = (r: Pick<Msg, "text" | "quick" | "slots">, note?: string) => {
+  useEffect(() => {
+    restart(mode);
+    return clearTimers;
+  }, [b]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const botSay = (r: Pick<EngineReply, "text" | "quick" | "slots" | "link">, note?: string) => {
     setTyping(true);
     pending.current++;
     const now = Date.now();
@@ -39,44 +63,102 @@ function useChat(b: Industry) {
       if (!pending.current) setTyping(false);
       setMsgs((m) => [
         ...m,
-        { from: "bot", ...r },
+        { from: "bot", text: r.text, quick: r.quick, slots: r.slots, link: r.link },
         ...(note ? [{ from: "system" as const, text: note }] : []),
       ]);
     }, nextAt.current - now);
     timers.current.push(id);
+  };
+  const play = (turn: Turn | null) => {
+    if (turn) botSay(turn.reply, turn.note);
   };
 
   const send = (raw: string) => {
     const text = raw.trim().slice(0, MAX_INPUT);
     if (!text) return;
     setMsgs((m) => [...m, { from: "user", text }]);
-    if (awaitName) {
-      const name = text.slice(0, 40);
-      setAwaitName(null);
-      botSay(
-        {
-          text: `✅ Booked! ${name}, your slot is ${awaitName} at ${b.business}.
-You'll get a reminder 2 hours before. (Simulation — no real booking was made.)`,
-          quick: ["Location", "Thanks"],
-        },
-        `Lead captured → CRM: ${name} · ${awaitName} · source: chat (sample)`,
-      );
-      return;
-    }
-    const r: EngineReply = answer(text, b);
-    botSay(
-      r,
-      r.intent === "human" ? "Team alert sent → staff takes over this chat (preview)" : undefined,
-    );
+    const r = respond(session.current, text, b);
+    session.current = r.s;
+    setLangState(r.s.lang);
+    play(r.turn);
   };
 
   const pickSlot = (slot: string) => {
     setMsgs((m) => [...m, { from: "user", text: slot }]);
-    setAwaitName(slot);
-    botSay({ text: `Great choice — ${slot}. May I have your name to confirm?` });
+    const r = pickSlotTurn(session.current, slot, b);
+    session.current = r.s;
+    play(r.turn);
   };
 
-  return { msgs, typing, send, pickSlot };
+  const chooseLang = (l: Lang) => {
+    session.current = setLang(session.current, l);
+    setLangState(l);
+  };
+  const chooseMode = (m: Mode) => {
+    setModeState(m);
+    restart(m);
+  };
+
+  return { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode };
+}
+
+/** Language + "who answers" switches shown above each chat demo. */
+function ChatControls({
+  lang,
+  onLang,
+  mode,
+  onMode,
+}: {
+  lang: Lang;
+  onLang: (l: Lang) => void;
+  mode: Mode;
+  onMode: (m: Mode) => void;
+}) {
+  const pill = (on: boolean) =>
+    `rounded-full px-2.5 py-1 ${on ? "bg-white/10 text-white" : "text-zinc-400 hover:text-zinc-200"}`;
+  return (
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div
+        className="inline-flex rounded-full border border-white/10 p-0.5"
+        role="group"
+        aria-label="Who answers"
+      >
+        <button
+          type="button"
+          aria-pressed={mode === "business"}
+          className={pill(mode === "business")}
+          onClick={() => onMode("business")}
+        >
+          Sample business
+        </button>
+        <button
+          type="button"
+          aria-pressed={mode === "vai"}
+          className={pill(mode === "vai")}
+          onClick={() => onMode("vai")}
+        >
+          Our AI sales assistant
+        </button>
+      </div>
+      <div
+        className="inline-flex rounded-full border border-white/10 p-0.5"
+        role="group"
+        aria-label="Reply language"
+      >
+        {LANGS.map((l) => (
+          <button
+            key={l.id}
+            type="button"
+            aria-pressed={lang === l.id}
+            className={pill(lang === l.id)}
+            onClick={() => onLang(l.id)}
+          >
+            {l.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
 }
 
 function Bubbles({
@@ -122,6 +204,16 @@ function Bubbles({
               }`}
             >
               {m.text}
+              {m.link && (
+                <a
+                  href={m.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block break-all text-xs font-medium underline opacity-90"
+                >
+                  {m.link.replace(/^https?:\/\//, "")}
+                </a>
+              )}
               {m.from === "user" && theme === "wa" && (
                 <CheckCheck className="ml-1 inline size-3.5 text-sky-300" />
               )}
@@ -193,93 +285,118 @@ function Composer({ onSend, dark }: { onSend: (t: string) => void; dark: boolean
 }
 
 export function WhatsAppSim({ b }: { b: Industry }) {
-  const { msgs, typing, send, pickSlot } = useChat(b);
+  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode } = useChat(b);
+  const title = mode === "vai" ? "Visionary AI Automations" : b.business;
   return (
-    <div className="grid gap-6 md:grid-cols-[minmax(0,380px)_1fr]">
-      <div className="mx-auto flex h-[560px] w-full max-w-[380px] flex-col overflow-hidden rounded-[2rem] border-4 border-zinc-800 bg-[#0b141a] shadow-2xl">
-        <div className="flex items-center gap-3 bg-[#202c33] px-4 py-3">
-          <span
-            className="flex size-9 items-center justify-center rounded-full text-lg"
-            style={{ background: b.color }}
-          >
-            {b.emoji}
-          </span>
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-white">{b.business}</p>
-            <p className="text-[11px] text-emerald-300">
-              {typing ? "typing…" : "online · AI assistant (demo)"}
-            </p>
+    <div>
+      <ChatControls lang={lang} onLang={chooseLang} mode={mode} onMode={chooseMode} />
+      <div className="grid gap-6 md:grid-cols-[minmax(0,380px)_1fr]">
+        <div className="mx-auto flex h-[560px] w-full max-w-[380px] flex-col overflow-hidden rounded-[2rem] border-4 border-zinc-800 bg-[#0b141a] shadow-2xl">
+          <div className="flex items-center gap-3 bg-[#202c33] px-4 py-3">
+            <span
+              className="flex size-9 items-center justify-center rounded-full text-lg"
+              style={{ background: b.color }}
+            >
+              {mode === "vai" ? "🤖" : b.emoji}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-white">{title}</p>
+              <p className="text-[11px] text-emerald-300">
+                {typing ? "typing…" : "online · AI assistant (demo)"}
+              </p>
+            </div>
           </div>
+          <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="wa" />
+          <Composer onSend={send} dark />
         </div>
-        <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="wa" />
-        <Composer onSend={send} dark />
+        <Tips b={b} mode={mode} />
       </div>
-      <Tips b={b} />
     </div>
   );
 }
 
 export function WebChatSim({ b }: { b: Industry }) {
-  const { msgs, typing, send, pickSlot } = useChat(b);
+  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode } = useChat(b);
   const [open, setOpen] = useState(true);
   return (
-    <div className="relative h-[600px] overflow-hidden rounded-3xl border border-white/10 bg-white">
-      <div className="h-full overflow-hidden p-6 text-zinc-800">
-        <div className="flex items-center justify-between border-b pb-3">
-          <p className="font-semibold" style={{ color: b.color }}>
-            {b.emoji} {b.business}
+    <div>
+      <ChatControls lang={lang} onLang={chooseLang} mode={mode} onMode={chooseMode} />
+      <div className="relative h-[600px] overflow-hidden rounded-3xl border border-white/10 bg-white">
+        <div className="h-full overflow-hidden p-6 text-zinc-800">
+          <div className="flex items-center justify-between border-b pb-3">
+            <p className="font-semibold" style={{ color: b.color }}>
+              {b.emoji} {b.business}
+            </p>
+            <div className="hidden gap-4 text-xs text-zinc-500 sm:flex">
+              <span>Home</span>
+              <span>Services</span>
+              <span>Contact</span>
+            </div>
+          </div>
+          <h3 className="mt-10 max-w-md text-3xl font-bold">
+            Sample website for {b.label.toLowerCase()} businesses
+          </h3>
+          <p className="mt-3 max-w-md text-sm text-zinc-500">
+            {b.location} · {b.timings}
           </p>
-          <div className="hidden gap-4 text-xs text-zinc-500 sm:flex">
-            <span>Home</span>
-            <span>Services</span>
-            <span>Contact</span>
+          <div className="mt-6 grid max-w-md grid-cols-2 gap-2 text-sm">
+            {b.services.map((s) => (
+              <div key={s.name} className="rounded-xl bg-zinc-100 p-3">
+                <p className="font-medium">{s.name}</p>
+                <p className="text-zinc-500">{s.price}</p>
+              </div>
+            ))}
           </div>
         </div>
-        <h3 className="mt-10 max-w-md text-3xl font-bold">
-          Sample website for {b.label.toLowerCase()} businesses
-        </h3>
-        <p className="mt-3 max-w-md text-sm text-zinc-500">
-          {b.location} · {b.timings}
-        </p>
-        <div className="mt-6 grid max-w-md grid-cols-2 gap-2 text-sm">
-          {b.services.map((s) => (
-            <div key={s.name} className="rounded-xl bg-zinc-100 p-3">
-              <p className="font-medium">{s.name}</p>
-              <p className="text-zinc-500">{s.price}</p>
+        {open ? (
+          <div className="absolute bottom-4 right-4 flex h-[440px] w-[min(340px,calc(100%-2rem))] flex-col overflow-hidden rounded-2xl bg-zinc-50 shadow-2xl ring-1 ring-black/10">
+            <div
+              className="flex items-center justify-between px-4 py-3 text-white"
+              style={{ background: b.color }}
+            >
+              <p className="text-sm font-semibold">Chat with us · AI (demo)</p>
+              <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>
+                <X className="size-4" />
+              </button>
             </div>
-          ))}
-        </div>
-      </div>
-      {open ? (
-        <div className="absolute bottom-4 right-4 flex h-[440px] w-[min(340px,calc(100%-2rem))] flex-col overflow-hidden rounded-2xl bg-zinc-50 shadow-2xl ring-1 ring-black/10">
-          <div
-            className="flex items-center justify-between px-4 py-3 text-white"
+            <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="web" />
+            <Composer onSend={send} dark={false} />
+          </div>
+        ) : (
+          <button
+            type="button"
+            aria-label="Open chat"
+            onClick={() => setOpen(true)}
+            className="absolute bottom-4 right-4 inline-flex size-14 items-center justify-center rounded-full text-white shadow-xl"
             style={{ background: b.color }}
           >
-            <p className="text-sm font-semibold">Chat with us · AI (demo)</p>
-            <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>
-              <X className="size-4" />
-            </button>
-          </div>
-          <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="web" />
-          <Composer onSend={send} dark={false} />
-        </div>
-      ) : (
-        <button
-          type="button"
-          aria-label="Open chat"
-          onClick={() => setOpen(true)}
-          className="absolute bottom-4 right-4 inline-flex size-14 items-center justify-center rounded-full text-white shadow-xl"
-          style={{ background: b.color }}
-        >
-          <MessageCircle className="size-6" />
-        </button>
-      )}
+            <MessageCircle className="size-6" />
+          </button>
+        )}
+      </div>
     </div>
   );
 }
 
-function Tips({ b }: { b: Industry }) {
+function Tips({ b, mode }: { b: Industry; mode: Mode }) {
+  if (mode === "vai")
+    return (
+      <div className="rounded-3xl border border-white/5 bg-surface p-6 text-sm text-zinc-300">
+        <h2 className="text-base font-semibold text-white">Try asking</h2>
+        <ul className="mt-3 space-y-1.5">
+          <li>• "I need a WhatsApp bot for my clinic"</li>
+          <li>• "మా బిజినెస్‌కి WhatsApp AI కావాలి"</li>
+          <li>• "मुझे CRM चाहिए"</li>
+          <li>• "voice agent price entha?"</li>
+          <li>• "Show me the website demo" / "free trial"</li>
+          <li>• "Talk to your team"</li>
+        </ul>
+        <p className="mt-4 text-xs text-zinc-500">
+          Rule-based preview of our sales assistant: it answers only from our published services and
+          prices, asks one question at a time and never guesses. Nothing you type is stored or sent.
+        </p>
+      </div>
+    );
   return (
     <div className="rounded-3xl border border-white/5 bg-surface p-6 text-sm text-zinc-300">
       <h2 className="text-base font-semibold text-white">Try asking</h2>
@@ -289,6 +406,7 @@ function Tips({ b }: { b: Industry }) {
         <li>• "{b.faqs[0].q}"</li>
         <li>• "Book a slot" → pick a time → give a name</li>
         <li>• "Talk to staff" (human handover)</li>
+        <li>• In Telugu or Hindi: "ధర ఎంత?" / "कितना है?" / "rate entha?"</li>
         <li>• Something it doesn't know — it says so instead of guessing</li>
       </ul>
       <p className="mt-4 text-xs text-zinc-500">

@@ -1,7 +1,9 @@
 // Zero-cost business knowledge engine (runs in the browser, no AI API).
-// Flow: input validation → intent matching → business FAQ search → template reply → safe fallback.
+// Flow: normalise → Telugu/Hindi/romanised/typo mapping → intent scoring → business FAQ search →
+// template reply in the customer's language → clarification → safe fallback.
 // It only ever answers from the business data it is given; it never invents prices or policies.
 import type { Industry } from "./industries";
+import { canonical, hasWord, normalise as norm, type Lang } from "./lang.ts";
 
 export type Intent =
   | "greeting"
@@ -20,11 +22,13 @@ export interface EngineReply {
   text: string;
   quick?: string[]; // suggested quick replies
   slots?: string[]; // booking slots to show
+  link?: string; // action link: shown in chat, never read aloud
 }
 
 export const MAX_INPUT = 300;
 
-// English + common romanised Telugu / Hindi words.
+// English + common romanised Telugu / Hindi words (native script is mapped to these by lang.ts).
+// Order = tie-break priority.
 const INTENTS: { intent: Intent; words: string[] }[] = [
   {
     intent: "human",
@@ -54,78 +58,155 @@ const INTENTS: { intent: Intent; words: string[] }[] = [
       "fee",
       "fees",
       "charge",
+      "charges",
       "rate",
       "how much",
-      "entha",
-      "enta",
-      "kitna",
-      "dhara",
       "budget",
       "menu",
     ],
   },
   {
     intent: "timings",
-    words: [
-      "timing",
-      "timings",
-      "open",
-      "close",
-      "hours",
-      "time",
-      "when",
-      "eppudu",
-      "kab",
-      "today open",
-    ],
+    words: ["timing", "timings", "open", "close", "hours", "time", "when", "today open"],
   },
   {
     intent: "location",
-    words: ["where", "location", "address", "map", "direction", "ekkada", "kahan", "near"],
+    words: ["where", "location", "address", "map", "direction", "directions", "near"],
   },
-  { intent: "thanks", words: ["thanks", "thank you", "thx", "ok thanks", "dhanyavad", "great"] },
+  { intent: "thanks", words: ["thanks", "thank you", "thx", "ok thanks", "great"] },
   {
     intent: "greeting",
-    words: ["hi", "hello", "hey", "namaste", "namaskaram", "good morning", "good evening", "hii"],
+    words: ["hi", "hello", "hey", "hii", "good morning", "good evening"],
   },
 ];
 
-export function normalise(s: string): string {
-  return String(s || "")
-    .toLowerCase()
-    .slice(0, MAX_INPUT)
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+export const normalise = (s: string) => norm(s, MAX_INPUT);
 
-const hasWord = (text: string, w: string) =>
-  w.includes(" ") ? text.includes(w) : new RegExp(`(^|\\s)${w}(\\s|$)`).test(text);
-
+/** Highest-scoring intent (number of matched keywords); ties go to the earlier intent. */
 export function detectIntent(text: string): Intent {
-  for (const { intent, words } of INTENTS) if (words.some((w) => hasWord(text, w))) return intent;
-  return "unknown";
+  const t = canonical(text);
+  let best: { intent: Intent; score: number } = { intent: "unknown", score: 0 };
+  for (const { intent, words } of INTENTS) {
+    const score = words.filter((w) => hasWord(t, w)).length;
+    if (score > best.score) best = { intent, score };
+  }
+  return best.intent;
 }
+
+// Fixed reply templates. Business data (names, prices, timings) is inserted as given.
+const T = {
+  en: {
+    hello: (b: Industry) =>
+      `Hello! 👋 Welcome to ${b.business}. I can share prices, timings and location, or book a slot for you. How can I help?`,
+    helloQuick: ["Prices", "Timings", "Book a slot", "Talk to staff"],
+    empty: "Please type your question 🙂",
+    prices: "Here are our prices:",
+    service: (n: string, p: string) => `${n}: ${p}. Would you like to book a slot?`,
+    timings: (t: string) => `We are open ${t}.`,
+    location: (l: string) =>
+      `We are in ${l}. (Sample address — a real assistant shares your Google Maps link.)`,
+    booking: "Sure! Pick a slot that suits you:",
+    human:
+      "No problem — I've alerted our team and someone will reply here shortly. (In a live setup your staff gets this chat with the full history.)",
+    thanks: "You're welcome! 😊 Anything else I can help with?",
+    unknown:
+      "Sorry, I don't have that information yet. Do you want prices, timings, location or a booking? I can also pass your question to our team.",
+    escalate: "Our team can answer this one properly. Shall I connect you to our staff?",
+    pick: (s: string) => `Great choice — ${s}. May I have your name to confirm?`,
+    booked: (n: string, s: string, biz: string) =>
+      `✅ Booked! ${n}, your slot is ${s} at ${biz}.\nYou'll get a reminder 2 hours before. (Simulation — no real booking was made.)`,
+    q: {
+      prices: "Prices",
+      all: "All prices",
+      timings: "Timings",
+      location: "Location",
+      book: "Book a slot",
+      staff: "Talk to staff",
+      thanks: "Thanks",
+    },
+  },
+  te: {
+    hello: (b: Industry) =>
+      `నమస్కారం! 👋 ${b.business} కి స్వాగతం. ధరలు, టైమింగ్స్, అడ్రస్ చెప్పగలను, లేదా మీకు slot బుక్ చేయగలను. ఎలా సహాయం చేయాలి?`,
+    helloQuick: ["ధరలు", "టైమింగ్స్", "Slot బుక్ చేయండి", "స్టాఫ్‌తో మాట్లాడాలి"],
+    empty: "దయచేసి మీ ప్రశ్న టైప్ చేయండి 🙂",
+    prices: "మా ధరలు:",
+    service: (n: string, p: string) => `${n}: ${p}. Slot బుక్ చేయమంటారా?`,
+    timings: (t: string) => `మా టైమింగ్స్: ${t}.`,
+    location: (l: string) =>
+      `మేము ${l} లో ఉన్నాము. (ఇది sample అడ్రస్ — అసలు assistant మీ Google Maps link పంపుతుంది.)`,
+    booking: "తప్పకుండా! మీకు సరిపోయే slot ఎంచుకోండి:",
+    human:
+      "సరే — మా టీమ్‌కి తెలియజేశాను, త్వరలో ఎవరో ఇక్కడ reply ఇస్తారు. (Live setup లో ఈ chat పూర్తి history తో మీ staff కి వెళ్తుంది.)",
+    thanks: "మీకు స్వాగతం! 😊 ఇంకేమైనా సహాయం కావాలా?",
+    unknown:
+      "క్షమించండి, ఆ సమాచారం నా దగ్గర ఇంకా లేదు. మీకు ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ గురించి కావాలా? లేదా మీ ప్రశ్నను మా టీమ్‌కి పంపగలను.",
+    escalate: "ఈ ప్రశ్నకు మా టీమ్ సరిగ్గా సమాధానం ఇస్తుంది. స్టాఫ్‌తో కనెక్ట్ చేయమంటారా?",
+    pick: (s: string) => `మంచి ఎంపిక — ${s}. Confirm చేయడానికి మీ పేరు చెప్పగలరా?`,
+    booked: (n: string, s: string, biz: string) =>
+      `✅ బుక్ అయింది! ${n}, మీ slot ${s}, ${biz} లో.\n2 గంటల ముందు reminder వస్తుంది. (ఇది simulation — నిజమైన బుకింగ్ జరగలేదు.)`,
+    q: {
+      prices: "ధరలు",
+      all: "అన్ని ధరలు",
+      timings: "టైమింగ్స్",
+      location: "అడ్రస్",
+      book: "Slot బుక్ చేయండి",
+      staff: "స్టాఫ్‌తో మాట్లాడాలి",
+      thanks: "థాంక్స్",
+    },
+  },
+  hi: {
+    hello: (b: Industry) =>
+      `नमस्ते! 👋 ${b.business} में आपका स्वागत है। मैं दाम, समय और पता बता सकता हूँ, या आपके लिए slot बुक कर सकता हूँ। बताइए, कैसे मदद करूँ?`,
+    helloQuick: ["दाम", "समय", "Slot बुक करें", "स्टाफ से बात"],
+    empty: "कृपया अपना सवाल लिखिए 🙂",
+    prices: "हमारे दाम:",
+    service: (n: string, p: string) => `${n}: ${p}। क्या slot बुक करें?`,
+    timings: (t: string) => `हमारा समय: ${t}।`,
+    location: (l: string) =>
+      `हम ${l} में हैं। (यह sample पता है — असली assistant आपका Google Maps link भेजता है।)`,
+    booking: "ज़रूर! अपनी सुविधा का slot चुनिए:",
+    human:
+      "ठीक है — मैंने हमारी टीम को बता दिया है, जल्द ही कोई यहाँ जवाब देगा। (Live setup में यह chat पूरी history के साथ आपके staff को मिलती है।)",
+    thanks: "आपका स्वागत है! 😊 और कुछ मदद चाहिए?",
+    unknown:
+      "माफ़ कीजिए, यह जानकारी अभी मेरे पास नहीं है। क्या आपको दाम, समय, पता या बुकिंग के बारे में जानना है? या मैं आपका सवाल हमारी टीम को भेज सकता हूँ।",
+    escalate: "इस सवाल का सही जवाब हमारी टीम देगी। क्या मैं आपको स्टाफ से जोड़ दूँ?",
+    pick: (s: string) => `बढ़िया — ${s}। Confirm करने के लिए अपना नाम बताइए?`,
+    booked: (n: string, s: string, biz: string) =>
+      `✅ बुक हो गया! ${n}, आपका slot ${s} है, ${biz} में।\n2 घंटे पहले reminder मिलेगा। (यह simulation है — असली बुकिंग नहीं हुई।)`,
+    q: {
+      prices: "दाम",
+      all: "सारे दाम",
+      timings: "समय",
+      location: "पता",
+      book: "Slot बुक करें",
+      staff: "स्टाफ से बात",
+      thanks: "धन्यवाद",
+    },
+  },
+};
+export const texts = (lang: Lang = "en") => T[lang] ?? T.en;
 
 const list = (b: Industry) => b.services.map((s) => `• ${s.name} — ${s.price}`).join("\n");
 
-export function greeting(b: Industry): EngineReply {
-  return {
-    intent: "greeting",
-    text: `Hello! 👋 Welcome to ${b.business}. I can share prices, timings and location, or book a slot for you. How can I help?`,
-    quick: ["Prices", "Timings", "Book a slot", "Talk to staff"],
-  };
+export function greeting(b: Industry, lang: Lang = "en"): EngineReply {
+  const t = texts(lang);
+  return { intent: "greeting", text: t.hello(b), quick: t.helloQuick };
 }
 
+const serviceWords = (b: Industry) =>
+  b.services.flatMap((s) =>
+    normalise(s.name)
+      .split(" ")
+      .filter((w) => w.length > 3),
+  );
+
 /** Answers one message for the given sample business. Pure function — no network, no storage. */
-export function answer(input: string, b: Industry): EngineReply {
-  const text = normalise(input);
-  if (!text)
-    return {
-      intent: "unknown",
-      text: "Please type your question 🙂",
-      quick: ["Prices", "Timings"],
-    };
+export function answer(input: string, b: Industry, lang: Lang = "en"): EngineReply {
+  const t = texts(lang);
+  const text = canonical(input.slice(0, MAX_INPUT), serviceWords(b));
+  if (!text) return { intent: "unknown", text: t.empty, quick: [t.q.prices, t.q.timings] };
 
   // 1. A specific service mentioned → its price.
   const svc = b.services.find((s) =>
@@ -144,50 +225,31 @@ export function answer(input: string, b: Industry): EngineReply {
 
   const intent = detectIntent(text);
   if (best.score > 0 && intent !== "booking" && intent !== "human")
-    return { intent: "faq", text: best.a, quick: ["Book a slot", "Prices"] };
+    return { intent: "faq", text: best.a, quick: [t.q.book, t.q.prices] };
   if (svc && (intent === "price" || intent === "unknown"))
     return {
       intent: "service",
-      text: `${svc.name}: ${svc.price}. Would you like to book a slot?`,
-      quick: ["Book a slot", "All prices"],
+      text: t.service(svc.name, svc.price),
+      quick: [t.q.book, t.q.all],
     };
 
   switch (intent) {
     case "greeting":
-      return greeting(b);
+      return greeting(b, lang);
     case "price":
-      return {
-        intent,
-        text: `Here are our prices:\n${list(b)}`,
-        quick: ["Book a slot", "Location"],
-      };
+      return { intent, text: `${t.prices}\n${list(b)}`, quick: [t.q.book, t.q.location] };
     case "timings":
-      return { intent, text: `We are open ${b.timings}.`, quick: ["Book a slot", "Location"] };
+      return { intent, text: t.timings(b.timings), quick: [t.q.book, t.q.location] };
     case "location":
-      return {
-        intent,
-        text: `We are in ${b.location}. (Sample address — a real assistant shares your Google Maps link.)`,
-        quick: ["Timings", "Book a slot"],
-      };
+      return { intent, text: t.location(b.location), quick: [t.q.timings, t.q.book] };
     case "booking":
-      return { intent, text: "Sure! Pick a slot that suits you:", slots: b.slots };
+      return { intent, text: t.booking, slots: b.slots };
     case "human":
-      return {
-        intent,
-        text: "No problem — I've alerted our team and someone will reply here shortly. (In a live setup your staff gets this chat with the full history.)",
-      };
+      return { intent, text: t.human };
     case "thanks":
-      return {
-        intent,
-        text: "You're welcome! 😊 Anything else I can help with?",
-        quick: ["Prices", "Book a slot"],
-      };
+      return { intent, text: t.thanks, quick: [t.q.prices, t.q.book] };
     default:
-      // 3. Safe fallback — never guess.
-      return {
-        intent: "unknown",
-        text: "Sorry, I don't have that information yet. I can pass your question to our team, or you can ask about prices, timings, location or booking.",
-        quick: ["Talk to staff", "Prices", "Book a slot"],
-      };
+      // 3. Clarification + safe fallback — never guess.
+      return { intent: "unknown", text: t.unknown, quick: [t.q.staff, t.q.prices, t.q.book] };
   }
 }

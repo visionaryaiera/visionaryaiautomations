@@ -1,0 +1,220 @@
+// Lightweight multilingual input layer for the zero-cost demo engines (browser only, no AI, no network).
+// Telugu / Hindi script words, romanised Telugu / Hindi and common typos are mapped to canonical English
+// keywords, so the existing keyword matching understands them. Nothing here invents an answer.
+
+export type Lang = "en" | "te" | "hi";
+export const LANGS: { id: Lang; label: string; locale: string }[] = [
+  { id: "en", label: "English", locale: "en-IN" },
+  { id: "te", label: "తెలుగు", locale: "te-IN" },
+  { id: "hi", label: "हिन्दी", locale: "hi-IN" },
+];
+export const localeOf = (l: Lang) => LANGS.find((x) => x.id === l)!.locale;
+
+/** Script of the text: Telugu → te, Devanagari → hi, otherwise null (English or romanised). */
+export function detectScript(text: string): Lang | null {
+  const te = (text.match(/[ఀ-౿]/g) || []).length;
+  const hi = (text.match(/[ऀ-ॿ]/g) || []).length;
+  if (!te && !hi) return null;
+  return te >= hi ? "te" : "hi";
+}
+
+/** Lower-case, keep letters + combining marks (Telugu / Hindi vowel signs) + digits. */
+export function normalise(s: string, max = 300): string {
+  return String(s || "")
+    .toLowerCase()
+    .slice(0, max)
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Native-script words are matched as prefixes (Telugu / Hindi add suffixes: ధరలు, బుకింగ్‌కి …).
+const NATIVE: [string, string][] = [
+  // Telugu
+  ["ధర", "price"],
+  ["రేటు", "price"],
+  ["రేట్", "price"],
+  ["ఖర్చు", "cost"],
+  ["ఫీజు", "fees"],
+  ["ఎంత", "how much"],
+  ["ప్రైస్", "price"],
+  ["టైమింగ్", "timings"],
+  ["సమయ", "timings"],
+  ["ఎప్పుడు", "when"],
+  ["ఎన్ని గంటల", "timings"],
+  ["ఎక్కడ", "where"],
+  ["అడ్రస్", "address"],
+  ["చిరునామా", "address"],
+  ["లొకేషన్", "location"],
+  ["బుక్", "book"],
+  ["బుకింగ్", "booking"],
+  ["అపాయింట్", "appointment"],
+  ["స్లాట్", "slot"],
+  ["ధన్యవాద", "thanks"],
+  ["థాంక్", "thanks"],
+  ["నమస్కార", "hello"],
+  ["నమస్తే", "hello"],
+  ["హలో", "hello"],
+  ["హాయ్", "hello"],
+  ["మనిషి", "human"],
+  ["స్టాఫ్", "staff"],
+  ["మేనేజర్", "manager"],
+  ["మాట్లాడ", "talk to"],
+  ["ఈరోజు", "today"],
+  ["ఈ రోజు", "today"],
+  ["రేపు", "tomorrow"],
+  ["డెమో", "demo"],
+  ["ట్రయల్", "trial"],
+  ["ఫ్రీ", "free"],
+  ["ఉచిత", "free"],
+  // Hindi
+  ["कीमत", "price"],
+  ["क़ीमत", "price"],
+  ["दाम", "price"],
+  ["रेट", "price"],
+  ["प्राइस", "price"],
+  ["फीस", "fees"],
+  ["खर्च", "cost"],
+  ["कितन", "how much"],
+  ["समय", "timings"],
+  ["टाइमिंग", "timings"],
+  ["कब", "when"],
+  ["कहाँ", "where"],
+  ["कहां", "where"],
+  ["पता", "address"],
+  ["एड्रेस", "address"],
+  ["लोकेशन", "location"],
+  ["बुक", "book"],
+  ["बुकिंग", "booking"],
+  ["अपॉइंट", "appointment"],
+  ["स्लॉट", "slot"],
+  ["धन्यवाद", "thanks"],
+  ["शुक्रिया", "thanks"],
+  ["थैंक", "thanks"],
+  ["नमस्ते", "hello"],
+  ["नमस्कार", "hello"],
+  ["हेलो", "hello"],
+  ["हैलो", "hello"],
+  ["इंसान", "human"],
+  ["स्टाफ", "staff"],
+  ["मैनेजर", "manager"],
+  ["बात", "talk to"],
+  ["आज", "today"],
+  ["कल", "tomorrow"],
+  ["डेमो", "demo"],
+  ["ट्रायल", "trial"],
+  ["फ्री", "free"],
+  ["मुफ्त", "free"],
+];
+
+// Romanised Telugu / Hindi (whole words).
+const ROMAN: Record<string, string> = {
+  entha: "how much",
+  enta: "how much",
+  enthaa: "how much",
+  dhara: "price",
+  dharalu: "price",
+  kharchu: "cost",
+  kitna: "how much",
+  kitne: "how much",
+  kitni: "how much",
+  keemat: "price",
+  kimat: "price",
+  daam: "price",
+  samayam: "timings",
+  samay: "timings",
+  eppudu: "when",
+  kab: "when",
+  ekkada: "where",
+  kahan: "where",
+  kidhar: "where",
+  dhanyavad: "thanks",
+  dhanyavadalu: "thanks",
+  shukriya: "thanks",
+  namaste: "hello",
+  namaskaram: "hello",
+  repu: "tomorrow",
+  eroju: "today",
+  aaj: "today",
+};
+
+// English keyword vocabulary for typo tolerance (only words of 5+ letters, never short ambiguous ones).
+const VOCAB = [
+  "price",
+  "prices",
+  "pricing",
+  "charges",
+  "timing",
+  "timings",
+  "location",
+  "address",
+  "directions",
+  "appointment",
+  "booking",
+  "schedule",
+  "thanks",
+  "hello",
+  "manager",
+  "callback",
+  "whatsapp",
+  "website",
+  "automation",
+  "chatbot",
+  "receptionist",
+  "insurance",
+  "parking",
+];
+
+/** Optimal-string-alignment distance (Levenshtein + adjacent transposition), early exit above `max`. */
+export function editDistance(a: string, b: string, max = 2): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+/** Closest vocabulary word for a typo, or null. `extra` adds business words (service names…). */
+export function fuzzyWord(w: string, extra: string[] = []): string | null {
+  if (w.length < 5 || !/^[a-z]+$/.test(w) || VOCAB.includes(w) || extra.includes(w)) return null;
+  const max = w.length >= 8 ? 2 : 1;
+  let best: { v: string; d: number } | null = null;
+  for (const v of [...VOCAB, ...extra]) {
+    if (v.length < 5 || v === w) continue;
+    const d = editDistance(w, v, max);
+    if (d <= max && (!best || d < best.d)) best = { v, d };
+  }
+  return best?.v ?? null;
+}
+
+/**
+ * Normalised text plus canonical English keywords for every Telugu / Hindi / romanised / misspelt word found.
+ * Example: "ధరలు ఎంత?" → "ధరలు ఎంత price how much".
+ */
+export function canonical(input: string, extraVocab: string[] = []): string {
+  const text = normalise(input);
+  if (!text) return "";
+  const add = new Set<string>();
+  for (const [k, v] of NATIVE) {
+    if (k.includes(" ") ? text.includes(k) : text.split(" ").some((t) => t.startsWith(k)))
+      add.add(v);
+  }
+  for (const t of text.split(" ")) {
+    if (ROMAN[t]) add.add(ROMAN[t]);
+    else {
+      const f = fuzzyWord(t, extraVocab);
+      if (f) add.add(f);
+    }
+  }
+  return add.size ? `${text} ${[...add].join(" ")}` : text;
+}
+
+/** Whole-word / phrase match on canonical text (works for Unicode words too). */
+export const hasWord = (text: string, w: string) => ` ${text} `.includes(` ${w} `);
