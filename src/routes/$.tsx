@@ -3,26 +3,26 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 // Old / guessed URLs (and links Google found earlier) -> the right page with a permanent redirect,
 // so search engines stop reporting 404s. Anything else falls through to the 404 page.
 const REDIRECTS: Record<string, string> = {
-  "home": "/",
-  "index": "/",
+  home: "/",
+  index: "/",
   "index.html": "/",
-  "about": "/#about",
+  about: "/#about",
   "about-us": "/#about",
-  "contact": "/#contact",
+  contact: "/#contact",
   "contact-us": "/#contact",
-  "pricing": "/#pricing",
-  "plans": "/#pricing",
-  "portfolio": "/#portfolio",
-  "work": "/#portfolio",
+  pricing: "/#pricing",
+  plans: "/#pricing",
+  portfolio: "/#portfolio",
+  work: "/#portfolio",
   "case-studies": "/#portfolio",
-  "industries": "/#industries",
-  "faq": "/#faq",
-  "showcase": "/#showcase",
-  "process": "/#process",
-  "blog": "/",
+  industries: "/#industries",
+  faq: "/#faq",
+  showcase: "/#showcase",
+  process: "/#process",
+  blog: "/",
   "free-trial": "/trial",
-  "demo": "/trial",
-  "book": "/trial",
+  demo: "/trial",
+  book: "/trial",
   "privacy-policy": "/privacy",
   "terms-of-service": "/terms",
   "terms-and-conditions": "/terms",
@@ -38,15 +38,26 @@ const REDIRECTS: Record<string, string> = {
   "services/website": "/services/ai-business-website",
   "services/websites": "/services/ai-business-website",
   "services/web-development": "/services/ai-business-website",
-  "website": "/services/ai-business-website",
+  website: "/services/ai-business-website",
   "services/video-ads": "/services/ai-video-ads",
   "services/video": "/services/ai-video-ads",
   "video-ads": "/services/ai-video-ads",
+  // Old site URLs still reported as 404 in Search Console (Dec 2026)
+  "services/ai-voice-agents": "/services/voice-agent",
+  "services/crm-automation": "/services/ai-automation",
+  "services/ecommerce-websites": "/services/ai-business-website",
+  "services/ai-video-creation": "/services/ai-video-ads",
+  "services/google-business-profile": "/services",
+  "services/facebook-instagram-ads": "/services",
+  "services/branding-logo-design": "/services",
+  quote: "/trial",
 };
 
 export const Route = createFileRoute("/$")({
   beforeLoad: ({ params }) => {
-    const key = String((params as { _splat?: string })._splat || "").replace(/\/+$/, "").toLowerCase();
+    const key = String((params as { _splat?: string })._splat || "")
+      .replace(/\/+$/, "")
+      .toLowerCase();
     // Owner shortcut: website /admin opens the CRM dashboard on the bot server.
     if (key === "admin" || key === "dashboard" || key === "crm")
       throw redirect({ href: "https://api.visionaryaiautomations.com/admin", statusCode: 302 });
