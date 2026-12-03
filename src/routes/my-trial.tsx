@@ -38,6 +38,7 @@ type Trial = {
   code: string;
   share_link: string;
   stats: { messages: number; testers: number; leads: number; avg_reply_sec: number | null };
+  ai?: { used: number; limit: number };
 };
 
 // Map the trial's free-text industry to the closest sample demo.
@@ -240,6 +241,27 @@ function MyTrial() {
                 </div>
               ))}
             </div>
+
+            {trial.ai && trial.status === "active" && (
+              <div className="mt-3 rounded-2xl border border-white/5 bg-surface p-4">
+                <div className="flex items-center justify-between text-xs text-zinc-400">
+                  <span>
+                    Smart AI replies used (simple questions are answered instantly and don't count)
+                  </span>
+                  <span className="font-medium text-zinc-200">
+                    {trial.ai.used} / {trial.ai.limit}
+                  </span>
+                </div>
+                <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div
+                    className="h-full rounded-full bg-accent-cyan"
+                    style={{
+                      width: `${Math.min(100, (trial.ai.used / Math.max(1, trial.ai.limit)) * 100)}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
 
             {trial.status === "active" && (
               <div className="mt-6 grid gap-4 md:grid-cols-2">
