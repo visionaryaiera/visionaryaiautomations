@@ -365,10 +365,18 @@ export function VoiceDemo({ b }: { b: Industry }) {
             </button>
           ))}
         </div>
-        {support.tts && voices.length > 0 && !canSpeak && (
-          <p className="mt-2 text-[11px] text-amber-300">
+        {!canSpeak && (!support.tts || voices.length > 0) && (
+          <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
             No {LANGS.find((l) => l.id === lang)?.label} voice on this device — replies show as
             text.
+            {lang !== "en" && (
+              <>
+                {" "}
+                To hear it: Android → Settings → Text-to-speech → Google → install{" "}
+                {lang === "te" ? "Telugu" : "Hindi"}; Windows → Settings → Time &amp; language →
+                Speech → add {lang === "te" ? "Telugu" : "Hindi"}; or open this page in Chrome / Edge.
+              </>
+            )}
           </p>
         )}
 

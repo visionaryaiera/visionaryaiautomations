@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SERVICE_EXTRAS } from "@/lib/serviceExtras";
 
 /** Small showcase next to each service: auto-rotating screens (or a demo video) + one Before → After line. */
@@ -7,6 +7,25 @@ export function ServiceVisual({ slug }: { slug?: string }) {
   const shots = extra?.shots || [];
   const video = slug === "whatsapp-chatbot" ? "/showcase/whatsapp-demo.mp4" : null;
   const [i, setI] = useState(0);
+  // The demo video (1 MB) downloads only when it scrolls into view.
+  const vref = useRef<HTMLVideoElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = vref.current;
+    if (!el || inView) return;
+    if (!("IntersectionObserver" in window)) return setInView(true);
+    const io = new IntersectionObserver(
+      (es) => {
+        if (es.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [video, inView]);
   useEffect(() => {
     if (video || shots.length < 2) return;
     const t = setInterval(() => setI((x) => (x + 1) % shots.length), 3500);
@@ -18,7 +37,8 @@ export function ServiceVisual({ slug }: { slug?: string }) {
       <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-black/30">
         {video ? (
           <video
-            src={video}
+            ref={vref}
+            src={inView ? video : undefined}
             poster={shots[0]?.src}
             autoPlay
             muted

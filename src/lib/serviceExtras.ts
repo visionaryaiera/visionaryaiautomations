@@ -59,12 +59,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     shots: [
       {
-        src: "/showcase/chatbot-1.png",
+        src: "/showcase/chatbot-1.webp",
         title: m("WhatsApp conversation"),
         desc: m("Your customers chat naturally and book in under a minute."),
       },
       {
-        src: "/showcase/chatbot-2.png",
+        src: "/showcase/chatbot-2.webp",
         title: m("Leads dashboard"),
         desc: m("Every lead scored hot / warm / cold with source and next step."),
       },
@@ -154,12 +154,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     shots: [
       {
-        src: "/showcase/voice-1.png",
+        src: "/showcase/voice-1.webp",
         title: m("Live call transcript"),
         desc: m("See exactly what the AI said and what the customer wanted."),
       },
       {
-        src: "/showcase/voice-2.png",
+        src: "/showcase/voice-2.webp",
         title: m("Call summary alert"),
         desc: m("Your team gets the outcome and next step on WhatsApp."),
       },
@@ -248,12 +248,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     shots: [
       {
-        src: "/showcase/automation-1.png",
+        src: "/showcase/automation-1.webp",
         title: m("Lead workflow"),
         desc: m("New enquiry \u2192 qualify \u2192 CRM \u2192 team alert, fully automatic."),
       },
       {
-        src: "/showcase/automation-2.png",
+        src: "/showcase/automation-2.webp",
         title: m("Daily summary on WhatsApp"),
         desc: m("Leads, bookings and follow-ups in one message every morning."),
       },
@@ -329,12 +329,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     shots: [
       {
-        src: "/showcase/website-1.png",
+        src: "/showcase/website-1.webp",
         title: m("Desktop & mobile design"),
         desc: m("A clean, fast site that works beautifully on phones."),
       },
       {
-        src: "/showcase/website-2.png",
+        src: "/showcase/website-2.webp",
         title: m("Enquiry alert"),
         desc: m("Website enquiries arrive on WhatsApp in seconds."),
       },
@@ -408,12 +408,12 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     shots: [
       {
-        src: "/showcase/video-1.png",
+        src: "/showcase/video-1.webp",
         title: m("Storyboard frames"),
         desc: m("Hook, problem, solution and offer \u2013 scene by scene."),
       },
       {
-        src: "/showcase/video-2.png",
+        src: "/showcase/video-2.webp",
         title: m("Ad variants"),
         desc: m("Different hooks and formats ready for testing."),
       },

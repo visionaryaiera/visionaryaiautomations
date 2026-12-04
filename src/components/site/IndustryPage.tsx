@@ -68,8 +68,8 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
     ],
     shots: [
-      { src: "/showcase/chatbot-1.png", title: m("Patient books an appointment at 10:42 PM") },
-      { src: "/showcase/chatbot-2.png", title: m("Every enquiry scored and tracked") },
+      { src: "/showcase/chatbot-1.webp", title: m("Patient books an appointment at 10:42 PM") },
+      { src: "/showcase/chatbot-2.webp", title: m("Every enquiry scored and tracked") },
     ],
     faq: [
       {
@@ -135,10 +135,10 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
     ],
     shots: [
       {
-        src: "/showcase/voice-1.png",
+        src: "/showcase/voice-1.webp",
         title: m("AI qualifies a 2BHK buyer and books a site visit"),
       },
-      { src: "/showcase/automation-2.png", title: m("Daily summary of leads on WhatsApp") },
+      { src: "/showcase/automation-2.webp", title: m("Daily summary of leads on WhatsApp") },
     ],
     faq: [
       {
