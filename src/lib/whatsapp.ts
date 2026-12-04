@@ -152,6 +152,8 @@ export function trackWhatsAppClick(source: string, service: ServiceKey = "genera
   }
   try {
     window.fbq?.("trackCustom", "WhatsAppClick", { source, service });
+    // Meta standard event: lets WhatsApp ads optimise for people who start a chat (custom event above kept for old audiences).
+    window.fbq?.("track", "Contact", { content_name: service, source });
   } catch {
     /* no-op */
   }

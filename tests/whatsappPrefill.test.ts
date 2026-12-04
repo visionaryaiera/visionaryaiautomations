@@ -29,3 +29,21 @@ test("placeholder Google Forms are never linked (service pages fall back to What
   assert.equal(isValidFormUrl("https://docs.google.com/forms/d/e/1FAIpQLSc_WEBSITE_PLACEHOLDER/viewform"), false);
   assert.equal(isValidFormUrl("https://forms.gle/abc123"), true);
 });
+
+test("WhatsApp clicks send GA4 whatsapp_click + Meta WhatsAppClick and the standard Contact event", async () => {
+  const { trackWhatsAppClick } = await import("../src/lib/whatsapp.ts");
+  const calls: unknown[][] = [];
+  const g = globalThis as unknown as { window?: unknown };
+  g.window = { gtag: (...a: unknown[]) => calls.push(["gtag", ...a]), fbq: (...a: unknown[]) => calls.push(["fbq", ...a]) };
+  try {
+    trackWhatsAppClick("service-page-voice-agent-requirements", "voice-agent");
+  } finally {
+    delete g.window;
+  }
+  assert.deepEqual(calls.map((c) => c.slice(0, 3)), [
+    ["gtag", "event", "whatsapp_click"],
+    ["fbq", "trackCustom", "WhatsAppClick"],
+    ["fbq", "track", "Contact"],
+  ]);
+  assert.deepEqual(calls[2][3], { content_name: "voice-agent", source: "service-page-voice-agent-requirements" });
+});

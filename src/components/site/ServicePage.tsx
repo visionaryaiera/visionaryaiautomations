@@ -12,7 +12,7 @@ import {
 import { WhatsAppButton } from "./WhatsAppButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { realFormUrl, trackFormClick } from "@/lib/forms";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
 import type { ServiceMeta } from "@/lib/services";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
@@ -93,7 +93,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           href={formUrl}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => trackFormClick(`service-page-${service.slug}`, service.key)}
+          onClick={() =>
+            realForm
+              ? trackFormClick(`service-page-${service.slug}`, service.key)
+              : trackWhatsAppClick(`service-page-${service.slug}-requirements`, service.key)
+          }
           className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-colors hover:bg-white/10"
         >
           {t("Send requirements")}
