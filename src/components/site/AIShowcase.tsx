@@ -16,7 +16,9 @@ import {
 } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
 import type { ServiceKey } from "@/lib/whatsapp";
-import { getFormUrl, trackFormClick } from "@/lib/forms";
+import { realFormUrl, trackFormClick } from "@/lib/forms";
+import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
+import { useLang } from "@/i18n";
 
 type Slide = {
   key: string;
@@ -352,6 +354,7 @@ const SLIDES: Slide[] = [
 ];
 
 export function AIShowcase() {
+  const lang = useLang();
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -398,10 +401,14 @@ export function AIShowcase() {
                   variant="primary"
                 />
                 <a
-                  href={getFormUrl(slide.service)}
+                  href={realFormUrl(slide.service) ?? buildWhatsAppUrl(slide.service, lang)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackFormClick(`showcase-${slide.key}`, slide.service)}
+                  onClick={() =>
+                    realFormUrl(slide.service)
+                      ? trackFormClick(`showcase-${slide.key}`, slide.service)
+                      : trackWhatsAppClick(`showcase-${slide.key}-requirements`, slide.service)
+                  }
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-colors hover:bg-white/10"
                 >
                   <ExternalLink className="size-4" />
@@ -434,12 +441,17 @@ export function AIShowcase() {
                   key={s.key}
                   onClick={() => setActive(i)}
                   aria-label={`Go to ${s.eyebrow}`}
-                  className={`h-1.5 rounded-full transition-all ${
-                    i === active
-                      ? "w-8 bg-gradient-to-r from-accent-blue to-accent-purple"
-                      : "w-3 bg-white/15 hover:bg-white/30"
-                  }`}
-                />
+                  className="group flex h-6 min-w-6 items-center justify-center"
+                >
+                  {/* small visual bar inside a 24 px touch target */}
+                  <span
+                    className={`block h-1.5 rounded-full transition-all ${
+                      i === active
+                        ? "w-8 bg-gradient-to-r from-accent-blue to-accent-purple"
+                        : "w-3 bg-white/15 group-hover:bg-white/30"
+                    }`}
+                  />
+                </button>
               ))}
             </div>
           </div>

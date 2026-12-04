@@ -47,3 +47,11 @@ test("WhatsApp clicks send GA4 whatsapp_click + Meta WhatsAppClick and the stand
   ]);
   assert.deepEqual(calls[2][3], { content_name: "voice-agent", source: "service-page-voice-agent-requirements" });
 });
+
+test("no component links a Google Form directly (only via realFormUrl, which skips placeholders)", async () => {
+  const { readdirSync, readFileSync, statSync } = await import("node:fs");
+  const walk = (d: string): string[] =>
+    readdirSync(d).flatMap((f) => (statSync(`${d}/${f}`).isDirectory() ? walk(`${d}/${f}`) : [`${d}/${f}`]));
+  const bad = walk("src/components").filter((f) => /getFormUrl\(/.test(readFileSync(f, "utf8")));
+  assert.deepEqual(bad, []);
+});

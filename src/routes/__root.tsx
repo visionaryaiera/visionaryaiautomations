@@ -77,6 +77,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap";
+// A stylesheet added by script does not block rendering; text shows in the system font until Inter arrives (display=swap).
+const FONT_LOADER = `(function(){var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(FONT_CSS)};document.head.appendChild(l);})();`;
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -131,10 +135,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap",
-      },
+      // Inter is loaded without blocking the first paint (see FONT_LOADER in RootShell); preload starts the fetch early.
+      { rel: "preload", as: "style", href: FONT_CSS },
     ],
   }),
   shellComponent: RootShell,
@@ -149,6 +151,10 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={langOfPath(pathname)}>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: FONT_LOADER }} />
+        <noscript>
+          <link rel="stylesheet" href={FONT_CSS} />
+        </noscript>
       </head>
       <body>
         {children}

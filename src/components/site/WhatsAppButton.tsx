@@ -70,7 +70,7 @@ export function WhatsAppButton({
         )}
       </a>
       {showReplyNote && variant !== "floating" && (
-        <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+        <span className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
           <span className="relative inline-flex size-1.5">
             <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
             <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />

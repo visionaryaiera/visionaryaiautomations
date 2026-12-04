@@ -54,7 +54,7 @@ import {
   trackWhatsAppClick,
   type ServiceKey,
 } from "@/lib/whatsapp";
-import { getFormUrl, trackFormClick } from "@/lib/forms";
+import { realFormUrl, trackFormClick } from "@/lib/forms";
 import { AIShowcase } from "./AIShowcase";
 import { Pricing } from "./Pricing";
 import { getServiceByKey } from "@/lib/services";
@@ -497,10 +497,9 @@ export default function Landing() {
               </span>
             </motion.div>
 
+            {/* No entrance animation: the hero heading is the LCP element, so it must paint with the HTML. */}
             <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+              initial={false}
               className="mt-8 text-balance text-center text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl md:text-7xl"
             >
               {t("Automate. Scale. Grow.")}{" "}
@@ -510,9 +509,7 @@ export default function Landing() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              initial={false}
               className="mx-auto mt-6 max-w-[52ch] text-pretty text-center text-base sm:text-lg text-zinc-400"
             >
               {t(
@@ -529,7 +526,7 @@ export default function Landing() {
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
                 <Link
                   to={lp("/trial")}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white ring-1 ring-[#25D366]/60 transition hover:bg-[#20BF5B] sm:w-auto"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-canvas ring-1 ring-[#25D366]/60 transition hover:bg-[#20BF5B] sm:w-auto"
                 >
                   {t("Start 3-day free trial")}
                 </Link>
@@ -546,7 +543,7 @@ export default function Landing() {
                   {t("See pricing")}
                 </a>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
                 <span className="relative inline-flex size-1.5">
                   <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
                   <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
@@ -604,7 +601,7 @@ export default function Landing() {
 
         {/* 20-second explainer video (loads only when played) */}
         <section className="mx-auto max-w-4xl px-6 pb-16">
-          <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-500">
+          <p className="mb-2 text-center text-[10px] font-medium uppercase tracking-[0.25em] text-zinc-400">
             {t("See it in 20 seconds")}
           </p>
           <h2 className="mb-6 text-center text-2xl font-semibold tracking-tight text-white sm:text-3xl">
@@ -714,7 +711,7 @@ export default function Landing() {
                 },
               ].map((g) => (
                 <div key={g.title}>
-                  <h4 className={`text-sm font-semibold ${g.color}`}>{t(g.title)}</h4>
+                  <h3 className={`text-sm font-semibold ${g.color}`}>{t(g.title)}</h3>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {g.items.map((it) => (
                       <span
@@ -788,20 +785,25 @@ export default function Landing() {
                             className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-all hover:border-accent-blue/40 hover:bg-white/10 hover:text-white"
                           >
                             {t("Learn More")}
+                            <span className="sr-only"> — {t(getServiceByKey(s.key)!.name)}</span>
                             <ArrowRight className="size-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                           </a>
                         ) : null}
                         <a
-                          href={getFormUrl(s.key)}
+                          href={realFormUrl(s.key) ?? buildWhatsAppUrl(s.key, lang)}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onClick={() => trackFormClick(`service-${s.key}`, s.key)}
+                          onClick={() =>
+                            realFormUrl(s.key)
+                              ? trackFormClick(`service-${s.key}`, s.key)
+                              : trackWhatsAppClick(`service-${s.key}-requirements`, s.key)
+                          }
                           className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 text-sm font-semibold text-zinc-400 transition-colors hover:text-white"
                         >
                           {t("Submit Requirements")}
                         </a>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
                         <span className="relative inline-flex size-1.5">
                           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
                           <span className="relative inline-block size-1.5 rounded-full bg-[#25D366]" />
@@ -1210,6 +1212,7 @@ export default function Landing() {
                 required
               />
               <select
+                aria-label={t("Service required…")}
                 value={lead.service}
                 onChange={(e) => setLead({ ...lead, service: e.target.value as ServiceKey })}
                 className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 outline-none focus:border-accent-electric/60"
