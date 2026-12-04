@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { captureAttribution, type Attribution } from "@/lib/demo/attribution";
 import { CheckCircle2, MessageCircle, Clock, Sparkles, ArrowLeft } from "lucide-react";
 import { m, useT, useLang } from "@/i18n";
@@ -47,15 +47,88 @@ export const Route = createFileRoute("/trial")({
 
 type Result = { code: string; link: string; ends_at: string; existing?: boolean };
 
-const FIELDS: {
+type Field = {
   name: string;
   label: string;
   placeholder: string;
   required?: boolean;
   area?: boolean;
   type?: string;
+  hint?: string;
   options?: [string, string][];
+};
+
+/** Business types: each brings 3–4 short questions a good front desk must know + example services. */
+const INDUSTRIES: {
+  id: string;
+  label: string;
+  match: RegExp;
+  services: string;
+  questions: [string, string][];
 }[] = [
+  {
+    id: "clinic",
+    label: m("Clinic / Hospital"),
+    match: /clinic|hospital|dental|doctor|health|derma|physio/i,
+    services: "Consultation ₹500\nTeeth cleaning ₹800\nRoot canal ₹4,500",
+    questions: [
+      [m("Doctors & specialties"), "Dr. Priya (BDS, 10 yrs), Dr. Kiran (Orthodontist)"],
+      [m("How do patients book?"), "WhatsApp or call; walk-ins till 7 PM"],
+      [m("Emergency or after-hours help?"), "Emergency number +91…; no Sunday OPD"],
+    ],
+  },
+  {
+    id: "real-estate",
+    label: m("Real estate"),
+    match: /real ?estate|property|builder|realty|plots?|villa/i,
+    services: "2BHK at Kompally from ₹55 L\n3BHK at Kompally from ₹78 L\nOpen plots, Shadnagar from ₹18 L",
+    questions: [
+      [m("Projects & areas"), "Green Meadows (Kompally), Sunrise Plots (Shadnagar)"],
+      [m("Property types"), "2/3 BHK flats, open plots, villas"],
+      [m("Site visit timings"), "Daily 10 AM – 6 PM, free pickup on weekends"],
+    ],
+  },
+  {
+    id: "coaching",
+    label: m("Coaching / Education"),
+    match: /coach|tuition|school|academy|institute|education|training|class/i,
+    services: "Spoken English (2 months) ₹6,000\nIELTS (6 weeks) ₹12,000",
+    questions: [
+      [m("Batch timings & duration"), "Morning 7–9 AM, evening 6–8 PM; 8 weeks"],
+      [m("Online or offline?"), "Both; online on Zoom"],
+      [m("Free demo class?"), "Yes, every Saturday 11 AM"],
+    ],
+  },
+  {
+    id: "restaurant",
+    label: m("Restaurant / Café"),
+    match: /restaurant|cafe|café|food|bakery|hotel|cloud kitchen|catering/i,
+    services: "Chicken biryani ₹280\nVeg meals ₹150\nFamily pack (4) ₹999",
+    questions: [
+      [m("Dine-in, takeaway or delivery?"), "All three; delivery within 5 km"],
+      [m("Table booking?"), "Yes, for 6+ people"],
+      [m("Veg / non-veg / special diets"), "Both; Jain food on request"],
+    ],
+  },
+  {
+    id: "salon",
+    label: m("Salon / Spa"),
+    match: /salon|spa|beauty|parlou?r|makeup|grooming/i,
+    services: "Haircut ₹300\nFacial ₹1,200\nBridal makeup from ₹15,000",
+    questions: [
+      [m("Walk-in or appointment?"), "Both; appointments get priority"],
+      [m("Packages or memberships?"), "Monthly membership ₹2,999"],
+      [m("For men, women or both?"), "Unisex"],
+    ],
+  },
+  { id: "other", label: m("Other"), match: /$^/, services: "", questions: [] },
+];
+
+const DEFAULT_SERVICES = "Service A ₹1,000\nService B ₹2,500\nPackage from ₹5,000";
+
+const STEP_TITLES = [m("Your business"), m("What customers ask"), m("Fine-tune (optional)")];
+
+const STEP1: Field[] = [
   {
     name: "business_name",
     label: m("Business name"),
@@ -71,17 +144,6 @@ const FIELDS: {
     type: "tel",
   },
   {
-    name: "industry",
-    label: m("Industry"),
-    placeholder: "Dental clinic / Real estate / Coaching…",
-  },
-  {
-    name: "description",
-    label: m("About your business (optional)"),
-    placeholder: "Family dental clinic since 2015, 3 doctors, known for painless treatment.",
-    area: true,
-  },
-  {
     name: "preferred_lang",
     label: m("Preferred reply language"),
     placeholder: "",
@@ -92,20 +154,63 @@ const FIELDS: {
       ["hi", "हिन्दी (Hindi)"],
     ],
   },
+];
+
+const STEP2_AFTER: Field[] = [
   { name: "location", label: m("Location / address"), placeholder: "Dilsukhnagar, Hyderabad" },
-  { name: "timings", label: m("Working hours"), placeholder: "Mon–Sat 10 AM – 8 PM" },
   {
-    name: "services",
-    label: m("Services & prices"),
-    placeholder: "Teeth cleaning ₹800\nRoot canal ₹4,500\nBraces from ₹35,000",
-    required: true,
-    area: true,
+    name: "maps_link",
+    label: m("Google Maps link (optional)"),
+    placeholder: "https://maps.app.goo.gl/…",
+    type: "url",
+  },
+  { name: "timings", label: m("Working hours"), placeholder: "Mon–Sat 10 AM – 8 PM" },
+  { name: "holidays", label: m("Holidays / closed days"), placeholder: "Sunday closed" },
+  {
+    name: "web_link",
+    label: m("Website or Instagram (optional)"),
+    placeholder: "instagram.com/sridental",
   },
   {
     name: "faqs",
-    label: m("Common customer questions & answers (optional)"),
+    label: m("Top 3 questions customers ask — with your answers"),
     placeholder:
-      "Do you accept insurance? Yes, most major insurers.\nIs parking available? Yes, free parking.",
+      "Is parking available? Yes, free parking.\nDo you accept cards / UPI? Yes, all.\nDo you give a home service? No, only at our clinic.",
+    area: true,
+    hint: m("This is what makes your AI sound like your own staff."),
+  },
+];
+
+const STEP3: Field[] = [
+  {
+    name: "booking_method",
+    label: m("How should customers book or order?"),
+    placeholder: "Book on WhatsApp — we confirm by call",
+  },
+  {
+    name: "tone",
+    label: m("Reply style"),
+    placeholder: "",
+    options: [
+      ["friendly", m("Friendly & warm")],
+      ["formal", m("Formal & polite")],
+    ],
+  },
+  {
+    name: "do_not_say",
+    label: m("Things your AI must never say or promise"),
+    placeholder: "No discounts. No medical advice. Don't promise same-day slots.",
+    area: true,
+  },
+  {
+    name: "extras",
+    label: m("Payment, parking & other useful details"),
+    placeholder: "UPI & cards accepted · Free parking · Wheelchair access",
+  },
+  {
+    name: "description",
+    label: m("About your business (optional)"),
+    placeholder: "Family dental clinic since 2015, 3 doctors, known for painless treatment.",
     area: true,
   },
   {
@@ -116,6 +221,30 @@ const FIELDS: {
   },
 ];
 
+/** Rough "how well will the AI know you" score, 0–100, from what is filled in. */
+function knowledgeScore(fd: FormData, industryId: string): number {
+  const has = (k: string, min = 2) => String(fd.get(k) || "").trim().length >= min;
+  let s = 0;
+  if (has("business_name")) s += 10;
+  if (industryId && (industryId !== "other" || has("industry_other"))) s += 10;
+  const services = String(fd.get("services") || "").trim();
+  if (services.length >= 10) s += 15;
+  if (services.split("\n").filter((l) => l.trim()).length >= 3) s += 5;
+  if (has("location")) s += 8;
+  if (has("timings")) s += 8;
+  if (has("faqs", 20)) s += 14;
+  const qs = [0, 1, 2].filter((i) => has(`iq_${i}`)).length;
+  s += industryId === "other" ? (has("description", 20) ? 12 : 0) : qs * 4;
+  if (has("maps_link") || has("web_link")) s += 5;
+  if (has("booking_method")) s += 5;
+  if (has("holidays")) s += 3;
+  if (has("do_not_say") || has("extras")) s += 5;
+  return Math.min(100, s);
+}
+
+const inputCls =
+  "mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 placeholder:text-zinc-500 focus:border-accent-cyan focus:outline-none";
+
 export function TrialPage() {
   const t = useT();
   const lang = useLang();
@@ -123,19 +252,81 @@ export function TrialPage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [attr, setAttr] = useState<Attribution>({});
-  const [preIndustry, setPreIndustry] = useState("");
+  const [industryId, setIndustryId] = useState("");
+  const [otherIndustry, setOtherIndustry] = useState("");
+  const [step, setStep] = useState(0);
+  const [score, setScore] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const stepRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const industry = INDUSTRIES.find((i) => i.id === industryId);
+
   useEffect(() => {
     setAttr(captureAttribution());
     // Coming from a live demo: keep the business type the visitor was exploring.
     const q = new URLSearchParams(window.location.search).get("industry");
-    if (q) setPreIndustry(q.replace(/[^\p{L}\p{N} &/-]/gu, "").slice(0, 60));
+    if (q) {
+      const clean = q.replace(/[^\p{L}\p{N} &/-]/gu, "").slice(0, 60);
+      const hit = INDUSTRIES.find((i) => i.match.test(clean));
+      setIndustryId(hit ? hit.id : "other");
+      if (!hit) setOtherIndustry(clean);
+    }
   }, []);
+
+  const rescore = () => {
+    if (formRef.current) setScore(knowledgeScore(new FormData(formRef.current), industryId));
+  };
+  useEffect(rescore, [industryId, otherIndustry]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /** Checks the required fields of one step; shows the browser's message on the first problem. */
+  function stepValid(n: number): boolean {
+    const box = stepRefs.current[n];
+    if (!box) return true;
+    if (n === 0 && !industryId) {
+      setError(t("Please choose your business type."));
+      return false;
+    }
+    if (n === 0 && industryId === "other" && otherIndustry.trim().length < 2) {
+      setError(t("Please type your business type."));
+      return false;
+    }
+    for (const el of box.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+      if (!el.checkValidity()) {
+        setError(t("Please fill in the highlighted field."));
+        el.reportValidity();
+        return false;
+      }
+    }
+    setError("");
+    return true;
+  }
+
+  function next() {
+    if (!stepValid(step)) return;
+    setStep(step + 1);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    for (let n = 0; n < STEP_TITLES.length; n++) {
+      if (!stepValid(n)) {
+        setStep(n);
+        return;
+      }
+    }
     setBusy(true);
     setError("");
-    const body = Object.fromEntries(new FormData(e.currentTarget).entries());
+    const fd = new FormData(e.currentTarget);
+    // Industry answers travel as one readable block ("Question: answer").
+    const details = (industry?.questions || [])
+      .map(([q], i) => [q, String(fd.get(`iq_${i}`) || "").trim()])
+      .filter(([, a]) => a)
+      .map(([q, a]) => `${q}: ${a}`)
+      .join("\n");
+    const body: Record<string, string> = {};
+    for (const [k, v] of fd.entries()) if (!/^iq_\d$|^industry_other$/.test(k)) body[k] = String(v);
+    body.industry = industryId === "other" ? otherIndustry.trim() : industry?.label || "";
+    if (details) body.industry_details = details;
     try {
       const r = await fetch(API, {
         method: "POST",
@@ -159,6 +350,47 @@ export function TrialPage() {
       setBusy(false);
     }
   }
+
+  const renderField = (f: Field, placeholder = f.placeholder) => (
+    <label key={f.name} className="block">
+      <span className="text-sm text-zinc-300">
+        {t(f.label)} {f.required && <span className="text-rose-400">*</span>}
+      </span>
+      {f.options ? (
+        <select name={f.name} defaultValue={f.options[0][0]} className={inputCls}>
+          {f.options.map(([v, l]) => (
+            <option key={v} value={v} className="bg-surface">
+              {t(l)}
+            </option>
+          ))}
+        </select>
+      ) : f.area ? (
+        <textarea
+          name={f.name}
+          required={f.required}
+          placeholder={placeholder}
+          rows={4}
+          className={inputCls}
+        />
+      ) : (
+        <input
+          name={f.name}
+          type={f.type || "text"}
+          required={f.required}
+          placeholder={placeholder}
+          className={inputCls}
+        />
+      )}
+      {f.hint && <span className="mt-1 block text-xs text-zinc-400">{t(f.hint)}</span>}
+    </label>
+  );
+
+  const scoreTip =
+    score >= 85
+      ? t("Excellent — your AI will answer like your own staff.")
+      : score >= 60
+        ? t("Good. Add your top customer questions to make it even sharper.")
+        : t("Add services, timings and common questions so your AI gives exact answers.");
 
   return (
     <main className="min-h-screen bg-canvas px-4 py-16 text-neutral-100 sm:px-6">
@@ -247,87 +479,202 @@ export function TrialPage() {
           </div>
         ) : (
           <form
+            ref={formRef}
             onSubmit={submit}
+            onInput={rescore}
+            noValidate
             className="mt-10 space-y-5 rounded-3xl border border-white/5 bg-surface p-6 sm:p-8"
           >
-            {FIELDS.map((f) => (
-              <label key={f.name} className="block">
-                <span className="text-sm text-zinc-300">
-                  {t(f.label)} {f.required && <span className="text-rose-400">*</span>}
-                </span>
-                {f.options ? (
-                  <select
-                    name={f.name}
-                    defaultValue=""
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 focus:border-accent-cyan focus:outline-none"
-                  >
-                    {f.options.map(([v, l]) => (
-                      <option key={v} value={v} className="bg-surface">
-                        {t(l)}
-                      </option>
-                    ))}
-                  </select>
-                ) : f.area ? (
-                  <textarea
-                    name={f.name}
-                    required={f.required}
-                    placeholder={f.placeholder}
-                    rows={4}
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 placeholder:text-zinc-600 focus:border-accent-cyan focus:outline-none"
-                  />
-                ) : (
+            <ol className="flex gap-2 text-xs" aria-label={t("Steps")}>
+              {STEP_TITLES.map((s, n) => (
+                <li
+                  key={s}
+                  aria-current={n === step ? "step" : undefined}
+                  className={`flex-1 rounded-full border px-3 py-1.5 text-center ${n === step ? "border-accent-cyan text-accent-cyan" : n < step ? "border-[#25D366]/40 text-[#25D366]" : "border-white/10 text-zinc-400"}`}
+                >
+                  {n + 1}. {t(s)}
+                </li>
+              ))}
+            </ol>
+
+            <div>
+              <div className="flex justify-between text-xs text-zinc-300">
+                <span>{t("How well your AI will know your business")}</span>
+                <span className="font-semibold text-neutral-100">{score}%</span>
+              </div>
+              <div
+                className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10"
+                role="progressbar"
+                aria-valuenow={score}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label={t("How well your AI will know your business")}
+              >
+                <div
+                  className={`h-full rounded-full transition-all ${score >= 85 ? "bg-[#25D366]" : "bg-accent-cyan"}`}
+                  style={{ width: `${score}%` }}
+                />
+              </div>
+              <p className="mt-1.5 text-xs text-zinc-400">{scoreTip}</p>
+            </div>
+
+            <div
+              ref={(el) => {
+                stepRefs.current[0] = el;
+              }}
+              className={step === 0 ? "space-y-5" : "hidden"}
+            >
+              {STEP1.slice(0, 3).map((f) => renderField(f))}
+              <fieldset>
+                <legend className="text-sm text-zinc-300">
+                  {t("Business type")} <span className="text-rose-400">*</span>
+                </legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {INDUSTRIES.map((i) => (
+                    <button
+                      key={i.id}
+                      type="button"
+                      aria-pressed={industryId === i.id}
+                      onClick={() => {
+                        setIndustryId(i.id);
+                        setError("");
+                      }}
+                      className={`rounded-full border px-4 py-2 text-sm transition ${industryId === i.id ? "border-accent-cyan bg-accent-cyan/15 text-neutral-100" : "border-white/10 text-zinc-300 hover:border-white/30"}`}
+                    >
+                      {t(i.label)}
+                    </button>
+                  ))}
+                </div>
+                {industryId === "other" && (
                   <input
-                    key={f.name === "industry" ? `industry-${preIndustry}` : f.name}
-                    name={f.name}
-                    type={f.type || "text"}
-                    required={f.required}
-                    placeholder={f.placeholder}
-                    defaultValue={f.name === "industry" ? preIndustry : undefined}
-                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 placeholder:text-zinc-600 focus:border-accent-cyan focus:outline-none"
+                    name="industry_other"
+                    value={otherIndustry}
+                    onChange={(e) => setOtherIndustry(e.target.value.slice(0, 60))}
+                    placeholder={t("e.g. Gym, Interior design, Car showroom")}
+                    aria-label={t("Your business type")}
+                    className={inputCls}
                   />
                 )}
-              </label>
-            ))}
-            {Object.entries(attr).map(([k, v]) => (
-              <input key={k} type="hidden" name={k} value={v} />
-            ))}
-            <input
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              className="hidden"
-              aria-hidden="true"
-            />
-            <label className="flex items-start gap-3 text-sm text-zinc-300">
-              <input
-                type="checkbox"
-                name="consent"
-                required
-                className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
-              />
-              <span>
-                {t(
-                  "I agree that Visionary AI Automations may contact me on WhatsApp about this trial.",
-                )}{" "}
-                <span className="text-rose-400">*</span>
-              </span>
-            </label>
-            <label className="flex items-start gap-3 text-sm text-zinc-400">
-              <input
-                type="checkbox"
-                name="consent_marketing"
-                className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
-              />
-              <span>{t("Also send me occasional offers and tips (optional).")}</span>
-            </label>
-            {error && <p className="text-sm text-rose-400">{error}</p>}
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20BF5B] disabled:opacity-60"
+              </fieldset>
+              {renderField(STEP1[3])}
+            </div>
+
+            <div
+              ref={(el) => {
+                stepRefs.current[1] = el;
+              }}
+              className={step === 1 ? "space-y-5" : "hidden"}
             >
-              {busy ? t("Creating your demo…") : t("Start my free 3-day trial")}
-            </button>
+              <div>
+                {renderField(
+                  {
+                    name: "services",
+                    label: m("Services & prices"),
+                    placeholder: "",
+                    required: true,
+                    area: true,
+                  },
+                  industry?.services || DEFAULT_SERVICES,
+                )}
+                <label className="mt-2 flex items-start gap-3 text-sm text-zinc-300">
+                  <input
+                    type="checkbox"
+                    name="price_on_request"
+                    className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
+                  />
+                  <span>
+                    {t(
+                      "My prices change case by case — the AI should never quote a price, only offer a callback.",
+                    )}
+                  </span>
+                </label>
+              </div>
+              {industry?.questions.map(([q, ph], i) => (
+                <label key={`${industry.id}-${i}`} className="block">
+                  <span className="text-sm text-zinc-300">{t(q)}</span>
+                  <input name={`iq_${i}`} placeholder={ph} className={inputCls} />
+                </label>
+              ))}
+              {STEP2_AFTER.map((f) => renderField(f))}
+            </div>
+
+            <div
+              ref={(el) => {
+                stepRefs.current[2] = el;
+              }}
+              className={step === 2 ? "space-y-5" : "hidden"}
+            >
+              <p className="text-sm text-zinc-400">
+                {t("All optional — skip anything you like. More detail means sharper replies.")}
+              </p>
+              {STEP3.map((f) => renderField(f))}
+              {Object.entries(attr).map(([k, v]) => (
+                <input key={k} type="hidden" name={k} value={v} />
+              ))}
+              <input
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
+              <label className="flex items-start gap-3 text-sm text-zinc-300">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  required
+                  className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
+                />
+                <span>
+                  {t(
+                    "I agree that Visionary AI Automations may contact me on WhatsApp about this trial.",
+                  )}{" "}
+                  <span className="text-rose-400">*</span>
+                </span>
+              </label>
+              <label className="flex items-start gap-3 text-sm text-zinc-400">
+                <input
+                  type="checkbox"
+                  name="consent_marketing"
+                  className="mt-0.5 size-4 shrink-0 accent-[#25D366]"
+                />
+                <span>{t("Also send me occasional offers and tips (optional).")}</span>
+              </label>
+            </div>
+
+            {error && (
+              <p role="alert" className="text-sm text-rose-400">
+                {error}
+              </p>
+            )}
+            <div className="flex gap-3">
+              {step > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setStep(step - 1)}
+                  className="rounded-full border border-white/15 px-6 py-3.5 text-sm font-semibold text-zinc-200 hover:border-white/30"
+                >
+                  {t("Back")}
+                </button>
+              )}
+              {step < STEP_TITLES.length - 1 ? (
+                <button
+                  type="button"
+                  onClick={next}
+                  className="flex-1 rounded-full bg-accent-cyan px-6 py-3.5 text-sm font-semibold text-canvas transition hover:opacity-90"
+                >
+                  {t("Next")}
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={busy}
+                  className="flex-1 rounded-full bg-[#25D366] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#20BF5B] disabled:opacity-60"
+                >
+                  {busy ? t("Creating your demo…") : t("Start my free 3-day trial")}
+                </button>
+              )}
+            </div>
             <p className="text-xs text-zinc-500">
               {t(
                 "We only use your details to run this trial. One free trial per business. See our",
