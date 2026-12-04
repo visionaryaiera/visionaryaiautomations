@@ -195,6 +195,39 @@ export function matchSlot(input: string, slots: string[]): string | null {
   return best?.slot ?? null;
 }
 
+// Parts of the day as hour ranges [from, to) for slot choice without an exact time ("tomorrow evening").
+const PARTS: Record<string, [number, number]> = {
+  morning: [5, 12],
+  afternoon: [12, 16],
+  evening: [16, 21],
+  night: [19, 24],
+};
+const slotHour = (slot: string): number | null => {
+  const m = /(\d{1,2})(?::\d{2})?\s*(AM|PM)/i.exec(slot);
+  if (!m) return null;
+  const h = Number(m[1]) % 12;
+  return m[2].toUpperCase() === "PM" ? h + 12 : h;
+};
+/**
+ * Slots that fit a day and / or part of the day without an exact time: "రేపు ఉదయం", "कल शाम", "Saturday".
+ * Returns null when the message names neither (or has a number — then matchSlot decides).
+ * Only ever returns slots from the business's own list: times are never invented.
+ */
+export function slotsFor(input: string, slots: string[]): string[] | null {
+  const c = canonical(input);
+  if (/\d/.test(normalise(input))) return null;
+  const day = DAYS.find((d) => hasWord(c, d)) ?? null;
+  const part = Object.keys(PARTS).find((p) => hasWord(c, p)) ?? null;
+  if (!day && !part) return null;
+  return slots.filter((slot) => {
+    const st = normalise(slot).split(" ");
+    if (day && !st.includes(day)) return false;
+    if (!part) return true;
+    const h = slotHour(slot);
+    return h !== null && h >= PARTS[part][0] && h < PARTS[part][1];
+  });
+}
+
 /** Strip "my name is", "naa peru", "मेरा नाम … है" etc. */
 export function cleanName(input: string): string {
   return input
@@ -375,6 +408,13 @@ export function respond(
   }
 
   // Name for a chosen slot (unless the customer clearly changed the subject).
+  // A business question ("parking ఉందా", "root canal price") is answered, never taken as the name.
+  const isQuestion = () => ["faq", "service"].includes(answer(text, b, s.lang).intent);
+  if (s.awaitName && (intent === "unknown" || intent === "greeting") && !yn && isQuestion()) {
+    // answer it, then ask for the name again (the chosen slot stays reserved in the conversation)
+    const a = answer(text, b, s.lang);
+    return finish(s, { reply: { ...a, text: `${a.text} ${t.pick(s.awaitName)}` } }, t.again);
+  }
   if (s.awaitName && (intent === "unknown" || intent === "greeting") && !yn) {
     const name = cleanName(text) || text.slice(0, 40);
     const slot = s.awaitName;
@@ -403,6 +443,24 @@ export function respond(
       return finish(
         { ...s, awaitSlot: true, awaitName: null, offer: null, unknowns: 0 },
         { reply: { intent: "booking", text: t.slotNA, slots: b.slots } },
+        t.again,
+        t.slotsAgain,
+      );
+  }
+
+  // A day / part of the day without an exact time, while choosing a slot or asking to book:
+  // "tomorrow morning", "రేపు సాయంత్రం", "कल शाम को", "book on Saturday".
+  if ((s.awaitSlot || intent === "booking") && ["booking", "unknown", "greeting"].includes(intent) && !yn) {
+    const fit = slotsFor(text, b.slots);
+    if (fit && fit.length === 1) return pickSlot({ ...s, awaitName: null }, fit[0], b);
+    if (fit)
+      return finish(
+        { ...s, awaitSlot: true, awaitName: null, offer: null, unknowns: 0 },
+        {
+          reply: fit.length
+            ? { intent: "booking", text: t.slotsFit, slots: fit }
+            : { intent: "booking", text: t.slotNA, slots: b.slots },
+        },
         t.again,
         t.slotsAgain,
       );

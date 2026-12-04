@@ -287,11 +287,9 @@ test("real caller conversation (live bug 3 Dec): no repeated replies, yes/no, ov
   assert.ok(ok.reply.slots?.length, "okay to 'book?' → slots");
   assert.match(ask("tomorrow 11").reply.text, /Tomorrow 11:00 AM/);
   assert.match(ask("Ravi").reply.text, /Booked! Ravi/);
-  assert.match(
-    ask("is the doctor available today").reply.text,
-    /Pick a slot/,
-    "availability → booking",
-  );
+  const avail = ask("is the doctor available today").reply;
+  assert.match(avail.text, /Pick a slot|slots match/, "availability → booking");
+  assert.ok(avail.slots?.length && avail.slots.every((x) => x.startsWith("Today")), "only today's slots");
   ask("no");
   const bye = ask("no");
   assert.equal(bye.end, true, "no to 'anything else?' ends the call");
@@ -422,4 +420,46 @@ test("audit 3 Dec: sales mode — yes means the active service's demo; timelines
   const d = talk("clinic", "vai", "en", ["whatsapp ai", "show me the demo", "yes"]);
   assert.match(d[2].reply.text, /free 3-day trial/, "yes after a demo moves on to the trial");
   assert.ok(!/As I said/.test(d[2].reply.text));
+});
+
+test("audit 4 Dec: slot by part of the day, open / closed words, FAQ answers in the caller's language", () => {
+  const clinic = getIndustry("clinic");
+  const run = (lang: "en" | "te" | "hi", lines: string[], b = clinic) => {
+    let s = newSession("business", lang, true);
+    let t = 0;
+    return lines.map((q) => {
+      t += 5000;
+      const r = respond(s, q, b, t);
+      s = r.s;
+      return r.turn!.reply;
+    });
+  };
+  // "tomorrow morning" / "రేపు ఉదయం" / "कल शाम" after the slot list → the one fitting slot
+  assert.match(run("en", ["book", "tomorrow morning"])[1].text, /Tomorrow 11:00 AM/);
+  assert.match(run("te", ["బుక్ చేయాలి", "రేపు ఉదయం"])[1].text, /Tomorrow 11:00 AM/);
+  assert.match(run("hi", ["बुक करना है", "कल शाम"])[1].text, /Tomorrow 4:00 PM/);
+  // several fit → only those; none fit → polite "not free" + the real list (never invented)
+  const today = run("en", ["book", "today evening"])[1];
+  assert.deepEqual(today.slots, ["Today 5:00 PM", "Today 6:30 PM"]);
+  const none = run("en", ["book", "tomorrow morning"], getIndustry("realestate"))[1];
+  assert.match(none.text, /isn't free/);
+  assert.deepEqual(none.slots, getIndustry("realestate").slots);
+  assert.match(run("en", ["book", "saturday evening"], getIndustry("realestate"))[1].text, /Saturday 4:00 PM/);
+  // "is it open on Sunday" is a timings question, not a booking
+  for (const [lang, q] of [["hi", "रविवार को खुले हैं?"], ["hi", "रविवार को खुला है"], ["te", "ఆదివారం తెరిచి ఉంటుందా"]] as const)
+    assert.match(run(lang, [q])[0].text, /Sunday closed/, q);
+  // waiting for the name: a business question is answered, not booked as the name
+  const q = run("te", ["బుక్ చేయాలి", "రేపు ఉదయం", "parking ఉందా", "కిరణ్"]);
+  assert.match(q[2].text, /parking ఉంది/);
+  assert.doesNotMatch(q[2].text, /బుక్ అయింది/);
+  assert.match(q[3].text, /బుక్ అయింది! కిరణ్/);
+  // FAQ answers follow the caller's language (translation only)
+  assert.match(run("te", ["parking ఉందా"])[0].text, /parking ఉంది/);
+  assert.match(run("hi", ["insurance लेते हैं"])[0].text, /insurance cards लिए जाते हैं/);
+  assert.match(run("en", ["is parking available"])[0].text, /^Yes, free parking/);
+  for (const ind of INDUSTRIES)
+    for (const f of ind.faqs) {
+      assert.equal(detectScript(f.te!), "te", f.a);
+      assert.equal(detectScript(f.hi!), "hi", f.a);
+    }
 });

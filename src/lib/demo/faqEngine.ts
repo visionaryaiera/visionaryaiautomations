@@ -160,6 +160,7 @@ const T = {
       `Let me put it simply. You can ask things like “${ex(b)} price”, “are you open on Sunday” or “book tomorrow”. What would you like to know?`,
     slotNA: "Sorry, that time isn't free. These slots are available:",
     slotsAgain: "Here are the free slots again — which one suits you?",
+    slotsFit: "These free slots match — which one suits you?",
     later:
       "Sure, take your time. 🙂 You can message us on WhatsApp anytime or come back here. Anything else I can help with?",
     filler: "Take your time 🙂 You can ask about prices, timings, location or a booking.",
@@ -209,6 +210,7 @@ const T = {
       `సులభంగా చెప్తాను. మీరు “${ex(b)} ధర ఎంత”, “ఆదివారం తెరిచి ఉంటారా”, “రేపు బుక్ చేయండి” లాంటివి అడగవచ్చు. ఏమి తెలుసుకోవాలి?`,
     slotNA: "క్షమించండి, ఆ టైమ్ ఖాళీ లేదు. ఈ slots ఖాళీగా ఉన్నాయి:",
     slotsAgain: "ఖాళీ slots మళ్ళీ ఇవే — ఏది సరిపోతుంది?",
+    slotsFit: "ఆ సమయానికి సరిపోయే ఖాళీ slots ఇవే — ఏది కావాలి?",
     later:
       "సరే, నెమ్మదిగా ఆలోచించండి. 🙂 ఎప్పుడైనా WhatsApp లో message చేయండి లేదా ఇక్కడికి రండి. ఇంకేమైనా సహాయం కావాలా?",
     filler: "పర్వాలేదు 🙂 ధరలు, టైమింగ్స్, అడ్రస్ లేదా బుకింగ్ గురించి అడగండి.",
@@ -258,6 +260,7 @@ const T = {
       `आसान तरीके से पूछिए — जैसे “${ex(b)} का दाम”, “रविवार को खुले हैं?” या “कल बुक करो”। क्या जानना है?`,
     slotNA: "माफ़ कीजिए, वह समय खाली नहीं है। ये slots उपलब्ध हैं:",
     slotsAgain: "खाली slots फिर से ये हैं — कौन सा ठीक रहेगा?",
+    slotsFit: "उस समय के लिए ये खाली slots हैं — कौन सा चाहिए?",
     later:
       "ठीक है, आराम से सोचिए। 🙂 कभी भी WhatsApp पर message करें या यहाँ वापस आएँ। और कुछ मदद चाहिए?",
     filler: "कोई बात नहीं 🙂 दाम, समय, पता या बुकिंग के बारे में पूछिए।",
@@ -311,7 +314,7 @@ export function answer(input: string, b: Industry, lang: Lang = "en"): EngineRep
   let best: { score: number; a: string } = { score: 0, a: "" };
   for (const f of b.faqs) {
     const score = f.keys.filter((k) => hasWord(text, k)).length;
-    if (score > best.score) best = { score, a: f.a };
+    if (score > best.score) best = { score, a: (lang !== "en" && f[lang]) || f.a };
   }
 
   const intent = detectIntent(text);

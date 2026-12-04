@@ -2,6 +2,9 @@
 export interface DemoFaq {
   q: string;
   a: string;
+  /** Same answer in Telugu / Hindi (translation only — no new facts). */
+  te?: string;
+  hi?: string;
   keys: string[];
 }
 
@@ -42,16 +45,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Do you accept insurance?",
         a: "Yes, most major health insurance cards are accepted. Please bring your card.",
+        te: "అవును, చాలా పెద్ద health insurance cards తీసుకుంటాము. మీ card తీసుకురండి.",
+        hi: "हाँ, ज़्यादातर बड़े health insurance cards लिए जाते हैं। अपना card साथ लाइए।",
         keys: ["insurance", "claim", "cashless"],
       },
       {
         q: "Is parking available?",
         a: "Yes, free parking is available in front of the clinic.",
+        te: "అవును, clinic ముందు free parking ఉంది.",
+        hi: "हाँ, clinic के सामने free parking है।",
         keys: ["parking", "park", "bike", "car"],
       },
       {
         q: "Is root canal painful?",
         a: "It is done under local anaesthesia, so most patients feel little or no pain.",
+        te: "ఇది local anaesthesia తో చేస్తాము, కాబట్టి చాలామందికి నొప్పి చాలా తక్కువ లేదా అస్సలు ఉండదు.",
+        hi: "यह local anaesthesia में किया जाता है, इसलिए ज़्यादातर patients को बहुत कम या बिल्कुल दर्द नहीं होता।",
         keys: ["pain", "painful", "hurt", "noppi"],
       },
     ],
@@ -83,16 +92,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Is it RERA approved?",
         a: "Yes, the sample project lists its RERA number on the brochure. Ask us for the brochure.",
+        te: "అవును, sample project RERA number brochure లో ఉంది. Brochure కోసం మమ్మల్ని అడగండి.",
+        hi: "हाँ, sample project का RERA number brochure पर है। Brochure के लिए हमसे पूछिए।",
         keys: ["rera", "approved", "approval", "legal"],
       },
       {
         q: "Do you help with home loans?",
         a: "Yes, we work with leading banks and help with the loan paperwork.",
+        te: "అవును, పెద్ద banks తో పనిచేస్తాము, loan paperwork లో సహాయం చేస్తాము.",
+        hi: "हाँ, हम बड़े banks के साथ काम करते हैं और loan paperwork में मदद करते हैं।",
         keys: ["loan", "bank", "emi", "finance"],
       },
       {
         q: "When is possession?",
         a: "Ready-to-move and under-construction options are both available. Possession dates are in the brochure.",
+        te: "Ready-to-move, under-construction రెండు options ఉన్నాయి. Possession తేదీలు brochure లో ఉన్నాయి.",
+        hi: "Ready-to-move और under-construction दोनों options हैं। Possession की तारीखें brochure में हैं।",
         keys: ["possession", "ready", "handover", "completion"],
       },
     ],
@@ -129,16 +144,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Do you deliver?",
         a: "Yes, we deliver within 5 km. Delivery is free above ₹500.",
+        te: "అవును, 5 km లోపు delivery చేస్తాము. ₹500 పైన delivery free.",
+        hi: "हाँ, हम 5 km तक delivery करते हैं। ₹500 से ऊपर delivery free है।",
         keys: ["deliver", "delivery", "home", "parcel"],
       },
       {
         q: "Do you take table bookings?",
         a: "Yes, you can book a table here in the chat.",
+        te: "అవును, ఇక్కడే chat లో table book చేయొచ్చు.",
+        hi: "हाँ, आप यहीं chat में table book कर सकते हैं।",
         keys: ["table", "reserve", "reservation", "seat"],
       },
       {
         q: "Do you have veg options?",
         a: "Yes, we have a full veg menu cooked in a separate kitchen.",
+        te: "అవును, వేరే kitchen లో వండే పూర్తి veg menu ఉంది.",
+        hi: "हाँ, अलग kitchen में बना पूरा veg menu है।",
         keys: ["veg", "vegetarian", "jain"],
       },
     ],
@@ -175,16 +196,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Do you have women stylists?",
         a: "Yes, we have both women and men stylists.",
+        te: "అవును, మహిళా, పురుష stylists ఇద్దరూ ఉన్నారు.",
+        hi: "हाँ, हमारे पास महिला और पुरुष दोनों stylists हैं।",
         keys: ["women", "lady", "female", "stylist"],
       },
       {
         q: "Which products do you use?",
         a: "We use professional salon brands; ask the stylist for options.",
+        te: "Professional salon brands వాడతాము; options కోసం stylist ని అడగండి.",
+        hi: "हम professional salon brands इस्तेमाल करते हैं; options के लिए stylist से पूछिए।",
         keys: ["product", "brand", "chemical"],
       },
       {
         q: "Do you do home service?",
         a: "Bridal packages include home service. Other services are in the salon.",
+        te: "Bridal packages లో home service ఉంటుంది. మిగతా services salon లోనే.",
+        hi: "Bridal packages में home service शामिल है। बाकी services salon में होती हैं।",
         keys: ["home", "visit", "doorstep"],
       },
     ],
@@ -216,16 +243,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Are online classes available?",
         a: "Yes, every batch has an online option with recorded sessions.",
+        te: "అవును, ప్రతి batch కి recorded sessions తో online option ఉంది.",
+        hi: "हाँ, हर batch में recorded sessions के साथ online option है।",
         keys: ["online", "zoom", "recorded", "live"],
       },
       {
         q: "What are the batch timings?",
         a: "Morning 7 AM, evening 6 PM and weekend batches are available.",
+        te: "ఉదయం 7 AM, సాయంత్రం 6 PM, weekend batches ఉన్నాయి.",
+        hi: "सुबह 7 AM, शाम 6 PM और weekend batches उपलब्ध हैं।",
         keys: ["batch", "timing", "morning", "evening", "weekend"],
       },
       {
         q: "Do you give study material?",
         a: "Yes, printed notes and practice tests are included in the fee.",
+        te: "అవును, printed notes, practice tests fee లోనే ఉంటాయి.",
+        hi: "हाँ, printed notes और practice tests fee में शामिल हैं।",
         keys: ["material", "notes", "books", "test"],
       },
     ],
@@ -257,16 +290,22 @@ export const INDUSTRIES: Industry[] = [
       {
         q: "Can I return or exchange?",
         a: "Exchange within 7 days with the bill and tags. Sale items are final.",
+        te: "Bill, tags తో 7 రోజుల్లో exchange చేయొచ్చు. Sale items తిరిగి తీసుకోము.",
+        hi: "Bill और tags के साथ 7 दिन में exchange हो सकता है। Sale items वापस नहीं होते।",
         keys: ["return", "exchange", "refund", "replace"],
       },
       {
         q: "Do you have COD?",
         a: "Yes, cash on delivery is available within Hyderabad.",
+        te: "అవును, Hyderabad లో cash on delivery ఉంది.",
+        hi: "हाँ, Hyderabad में cash on delivery उपलब्ध है।",
         keys: ["cod", "cash", "payment", "upi", "pay"],
       },
       {
         q: "Do you have new arrivals?",
         a: "New stock arrives every week. We can send photos here on WhatsApp.",
+        te: "ప్రతి వారం కొత్త stock వస్తుంది. ఇక్కడే WhatsApp లో photos పంపగలము.",
+        hi: "हर हफ़्ते नया stock आता है। हम यहीं WhatsApp पर photos भेज सकते हैं।",
         keys: ["new", "arrival", "latest", "collection", "stock"],
       },
     ],
