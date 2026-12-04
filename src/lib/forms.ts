@@ -87,6 +87,12 @@ export function getFormUrl(key: ServiceKey = "general"): string {
   return overrides[key] || overrides.general || GOOGLE_FORMS[key] || GOOGLE_FORMS.general;
 }
 
+/** A real (non-placeholder) Google Form for this service, or null when none is set up yet. */
+export function realFormUrl(key: ServiceKey = "general"): string | null {
+  const url = getFormUrl(key);
+  return url && isValidFormUrl(url) ? url : null;
+}
+
 export function trackFormClick(source: string, service: ServiceKey = "general") {
   if (typeof window === "undefined") return;
   try {

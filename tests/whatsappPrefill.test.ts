@@ -21,3 +21,11 @@ test("localized URL keeps the business number", () => {
   assert.match(decodeURIComponent(u), /నమస్తే/);
   assert.match(decodeURIComponent(buildWhatsAppUrl("voice-agent", "hi")), /AI Voice Agent चाहिए/);
 });
+
+test("placeholder Google Forms are never linked (service pages fall back to WhatsApp)", async () => {
+  const { realFormUrl, isValidFormUrl } = await import("../src/lib/forms.ts");
+  for (const k of ["ai-automation", "whatsapp-chatbot", "voice-agent", "website", "video-ads", "general"] as const)
+    assert.equal(realFormUrl(k), null, k);
+  assert.equal(isValidFormUrl("https://docs.google.com/forms/d/e/1FAIpQLSc_WEBSITE_PLACEHOLDER/viewform"), false);
+  assert.equal(isValidFormUrl("https://forms.gle/abc123"), true);
+});

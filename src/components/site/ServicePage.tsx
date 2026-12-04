@@ -11,7 +11,8 @@ import {
 } from "@/components/ui/accordion";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { LanguageSwitcher } from "./LanguageSwitcher";
-import { getFormUrl, trackFormClick } from "@/lib/forms";
+import { realFormUrl, trackFormClick } from "@/lib/forms";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import type { ServiceMeta } from "@/lib/services";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
@@ -57,11 +58,13 @@ function trackServiceView(slug: string) {
 export function ServicePage({ service }: { service: ServiceMeta }) {
   const accent = accentClasses[service.accent] ?? accentClasses.blue;
   const Icon = service.icon;
-  const formUrl = getFormUrl(service.key);
+  // Until a real Google Form is set up, "Send requirements" opens WhatsApp with this service's requirement template.
+  const realForm = realFormUrl(service.key);
   const extra = SERVICE_EXTRAS[service.slug];
   const facts = extra?.facts ?? service.results;
   const t = useT();
   const lang = useLang();
+  const formUrl = realForm ?? buildWhatsAppUrl(service.key, lang);
   // Prices stay as published; only the words around them are translated.
   const unitText = (u: string) => (u.startsWith(" ") ? " " : "") + t(u.trim());
   const priceText = (p: string) => p.replace(/^from /, `${t(m("from"))} `);
