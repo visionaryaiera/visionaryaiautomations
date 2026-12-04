@@ -32,7 +32,7 @@ let current: Lang = "en";
 const subs = new Set<() => void>();
 const emit = () => subs.forEach((f) => f());
 /** Language fixed by the URL (/te, /hi). Undefined on pages without locale URLs. */
-const urlLang = (path: string): Lang | null =>
+export const urlLang = (path: string): Lang | null =>
   /^\/te(\/|$)/.test(path) ? "te" : /^\/hi(\/|$)/.test(path) ? "hi" : null;
 /** Keeps <html lang> right: the URL language wins on /te and /hi pages. */
 export function syncHtmlLang(path?: string) {

@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { GlobalWhatsAppLayer } from "../components/site/WhatsAppButton";
-import { initLang, syncHtmlLang } from "../i18n";
+import { initLang, LangContext, syncHtmlLang, urlLang } from "../i18n";
 import { langOfPath } from "../lib/seo";
 import { AnalyticsLoader } from "../components/site/AnalyticsLoader";
 
@@ -187,7 +187,10 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <AnalyticsLoader />
-      <GlobalWhatsAppLayer />
+      {/* /te and /hi pages: floating buttons and their WhatsApp message in the page language */}
+      <LangContext.Provider value={urlLang(pathname)}>
+        <GlobalWhatsAppLayer />
+      </LangContext.Provider>
     </QueryClientProvider>
   );
 }

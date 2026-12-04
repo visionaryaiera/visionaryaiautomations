@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { MessageCircle, ArrowRight, Phone } from "lucide-react";
 import { buildWhatsAppUrl, trackWhatsAppClick, type ServiceKey } from "@/lib/whatsapp";
-import { useT } from "@/i18n";
+import { useLang, useT } from "@/i18n";
 
 type Variant = "primary" | "ghost" | "card" | "sticky" | "floating" | "light";
 
@@ -42,8 +42,10 @@ export function WhatsAppButton({
   fullWidth = false,
   icon = true,
 }: Props) {
-  const href = buildWhatsAppUrl(serviceKey);
+  const lang = useLang();
+  const href = buildWhatsAppUrl(serviceKey, lang);
   const t = useT();
+  const ariaLabel = /whatsapp/i.test(label) ? t(label) : `${t(label)} — WhatsApp`;
 
   return (
     <div
@@ -53,7 +55,7 @@ export function WhatsAppButton({
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label={`${label} on WhatsApp`}
+        aria-label={ariaLabel}
         onClick={() => trackWhatsAppClick(source, serviceKey)}
         className={`${base} ${variants[variant]} ${fullWidth ? "w-full" : ""} ${className}`}
       >
@@ -86,6 +88,7 @@ export function WhatsAppButton({
  */
 export function GlobalWhatsAppLayer() {
   const t = useT();
+  const lang = useLang();
   const [showSticky, setShowSticky] = useState(false);
   useEffect(() => {
     const onScroll = () => setShowSticky(window.scrollY > 400);
@@ -94,7 +97,7 @@ export function GlobalWhatsAppLayer() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const floatHref = buildWhatsAppUrl("general");
+  const floatHref = buildWhatsAppUrl("general", lang);
 
   return (
     <>
@@ -103,7 +106,7 @@ export function GlobalWhatsAppLayer() {
         href={floatHref}
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Chat on WhatsApp — typically replies in minutes"
+        aria-label={t("Chat on WhatsApp — typically replies in minutes")}
         onClick={() => trackWhatsAppClick("floating", "general")}
         className="group fixed bottom-5 right-5 z-[60] inline-flex size-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_10px_40px_-5px_rgba(37,211,102,0.7)] transition-transform hover:scale-110"
       >
@@ -117,7 +120,7 @@ export function GlobalWhatsAppLayer() {
       {/* Floating Call button */}
       <a
         href="tel:+919491071248"
-        aria-label="Call Visionary AI Automations"
+        aria-label={t("Call Visionary AI Automations")}
         onClick={() => trackWhatsAppClick("floating-call", "general")}
         className="group fixed bottom-24 right-5 z-[60] inline-flex size-12 items-center justify-center rounded-full bg-accent-blue text-white shadow-[0_10px_40px_-5px_rgba(59,130,246,0.6)] transition-transform hover:scale-110"
       >

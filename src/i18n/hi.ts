@@ -1014,4 +1014,6 @@ export const hi: Record<string, string> = {
   "Preferred reply language": "Reply की पसंदीदा भाषा",
   "Same as the customer (auto)": "Customer की भाषा में (auto)",
   "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "आपके 72 घंटे तब शुरू होते हैं जब आप registered WhatsApp number से code भेजते हैं, इंतज़ार के दौरान नहीं।",
+  "Chat on WhatsApp — typically replies in minutes": "WhatsApp पर chat करें — आमतौर पर कुछ मिनटों में जवाब",
+  "Call Visionary AI Automations": "Visionary AI Automations को call करें",
 };

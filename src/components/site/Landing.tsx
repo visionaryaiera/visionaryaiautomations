@@ -457,7 +457,7 @@ export default function Landing() {
                 </a>
               ))}
               <a
-                href={buildWhatsAppUrl("general")}
+                href={buildWhatsAppUrl("general", lang)}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => {
@@ -1086,7 +1086,7 @@ export default function Landing() {
                     {services.map((s) => (
                       <a
                         key={s.key}
-                        href={buildWhatsAppUrl(s.key)}
+                        href={buildWhatsAppUrl(s.key, lang)}
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackWhatsAppClick(`contact-${s.key}`, s.key)}
@@ -1119,7 +1119,7 @@ export default function Landing() {
                   icon: MessageCircle,
                   label: m("WhatsApp"),
                   value: WHATSAPP_DISPLAY,
-                  href: buildWhatsAppUrl("general"),
+                  href: buildWhatsAppUrl("general", lang),
                   track: "contact-tile-whatsapp",
                 },
                 {
@@ -1140,7 +1140,7 @@ export default function Landing() {
                   icon: MessageCircle,
                   label: m("Availability"),
                   value: m("AI 24/7 · Team Mon–Sat 7 AM–7 PM"),
-                  href: buildWhatsAppUrl("general"),
+                  href: buildWhatsAppUrl("general", lang),
                   track: "contact-tile-availability",
                 },
               ].map((c) => (
@@ -1230,7 +1230,7 @@ export default function Landing() {
                   {t("Book Free Consultation")}
                 </button>
                 <a
-                  href={buildWhatsAppUrl("general")}
+                  href={buildWhatsAppUrl("general", lang)}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick("lead-form-direct", "general")}

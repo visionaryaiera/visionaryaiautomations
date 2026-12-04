@@ -73,9 +73,61 @@ What you need:
 Requirements:`,
 };
 
-export function buildWhatsAppUrl(key: ServiceKey = "general"): string {
+// Line-by-line Telugu / Hindi versions of the prefilled messages (product names stay in English).
+export const PREFILL_LINES: Record<"te" | "hi", Record<string, string>> = {
+  te: {
+    "Hello Visionary AI Automations,": "నమస్తే Visionary AI Automations,",
+    "I am interested in AI Automation for my business.": "నా business కి AI Automation పై ఆసక్తి ఉంది.",
+    "I need a WhatsApp AI Chatbot.": "నాకు WhatsApp AI Chatbot కావాలి.",
+    "I need an AI Voice Agent.": "నాకు AI Voice Agent కావాలి.",
+    "I need a Professional AI Business Website.": "నాకు Professional AI Business Website కావాలి.",
+    "I need AI Video Ads for my business.": "నా business కి AI Video Ads కావాలి.",
+    "I would like to book a free consultation.": "Free consultation book చేయాలనుకుంటున్నాను.",
+    "Business Name:": "Business పేరు:",
+    "Current Process:": "ప్రస్తుత process:",
+    "Automation Goals:": "Automation లక్ష్యాలు:",
+    "Requirements:": "అవసరాలు:",
+    "Business Type:": "Business రకం:",
+    "Expected Features:": "కావాల్సిన features:",
+    "Website Type:": "Website రకం:",
+    "Pages Required:": "కావాల్సిన pages:",
+    "Special Features:": "ప్రత్యేక features:",
+    "Video Type:": "Video రకం:",
+    "Duration:": "నిడివి:",
+    "What you need:": "నాకు ఏం కావాలి:",
+  },
+  hi: {
+    "Hello Visionary AI Automations,": "नमस्ते Visionary AI Automations,",
+    "I am interested in AI Automation for my business.": "मुझे अपने business के लिए AI Automation में रुचि है।",
+    "I need a WhatsApp AI Chatbot.": "मुझे WhatsApp AI Chatbot चाहिए।",
+    "I need an AI Voice Agent.": "मुझे AI Voice Agent चाहिए।",
+    "I need a Professional AI Business Website.": "मुझे Professional AI Business Website चाहिए।",
+    "I need AI Video Ads for my business.": "मुझे अपने business के लिए AI Video Ads चाहिए।",
+    "I would like to book a free consultation.": "मुझे free consultation book करनी है।",
+    "Business Name:": "Business का नाम:",
+    "Current Process:": "अभी का process:",
+    "Automation Goals:": "Automation के लक्ष्य:",
+    "Requirements:": "ज़रूरतें:",
+    "Business Type:": "Business का प्रकार:",
+    "Expected Features:": "ज़रूरी features:",
+    "Website Type:": "Website का प्रकार:",
+    "Pages Required:": "ज़रूरी pages:",
+    "Special Features:": "खास features:",
+    "Video Type:": "Video का प्रकार:",
+    "Duration:": "अवधि:",
+    "What you need:": "मुझे क्या चाहिए:",
+  },
+};
+
+/** Prefilled WhatsApp text in the visitor's language (en / te / hi); unknown lines stay English. */
+export function whatsAppMessage(key: ServiceKey = "general", lang: string = "en"): string {
   const text = SERVICE_MESSAGES[key] ?? SERVICE_MESSAGES.general;
-  return `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+  const map = lang === "te" || lang === "hi" ? PREFILL_LINES[lang] : null;
+  return map ? text.split("\n").map((l) => map[l] ?? l).join("\n") : text;
+}
+
+export function buildWhatsAppUrl(key: ServiceKey = "general", lang: string = "en"): string {
+  return `${WHATSAPP_BASE}?text=${encodeURIComponent(whatsAppMessage(key, lang))}`;
 }
 
 declare global {
