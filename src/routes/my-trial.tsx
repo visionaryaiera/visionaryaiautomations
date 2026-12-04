@@ -203,6 +203,11 @@ function MyTrial() {
                 </p>
                 <p>Started {fmt(trial.starts_at)}</p>
                 <p>Ends {fmt(trial.ends_at)}</p>
+                {!trial.verified && trial.status === "active" && (
+                  <p className="mt-1 text-xs text-zinc-500">
+                    Your 72 hours restart when you send your code from your registered WhatsApp number.
+                  </p>
+                )}
               </div>
             </div>
 

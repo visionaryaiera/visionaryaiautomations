@@ -1010,4 +1010,12 @@ export const te: Record<string, string> = {
   "Ad-ready exports": "యాడ్‌కు సిద్ధమైన ఎక్స్‌పోర్ట్‌లు",
   "5 days": "5 రోజులు",
   "First cut delivered": "మొదటి కట్ డెలివరీ",
+  "Going live: what needs extra setup or approval": "Live కి వెళ్ళేటప్పుడు: ఏవి extra setup లేదా approval కావాలి",
+  "WhatsApp on your own number needs Meta's business approval – we guide you through it.": "మీ సొంత number లో WhatsApp కి Meta business approval కావాలి – దానికి మేము guide చేస్తాము.",
+  "Meta WhatsApp message and call charges are billed at cost, separately.": "Meta WhatsApp message, call charges అసలు ఖర్చుకే, విడిగా bill అవుతాయి.",
+  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.": "Voice calling, CRM మరియు ఇతర third-party integrations మీ setup కి తగ్గట్టు scope చేసి quote ఇస్తాము.",
+  "About your business (optional)": "మీ business గురించి (optional)",
+  "Preferred reply language": "Reply ఇవ్వాల్సిన భాష",
+  "Same as the customer (auto)": "Customer భాషలోనే (auto)",
+  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "మీ registered WhatsApp number నుండి code పంపినప్పుడే మీ 72 గంటలు మొదలవుతాయి, ఎదురుచూసే సమయంలో కాదు.",
 };

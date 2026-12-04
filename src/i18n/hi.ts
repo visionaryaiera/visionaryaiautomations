@@ -1006,4 +1006,12 @@ export const hi: Record<string, string> = {
   "Ad-ready exports": "ऐड के लिए तैयार एक्सपोर्ट",
   "5 days": "5 दिन",
   "First cut delivered": "पहला कट डिलीवर",
+  "Going live: what needs extra setup or approval": "Live होने पर: किन चीज़ों के लिए extra setup या approval चाहिए",
+  "WhatsApp on your own number needs Meta's business approval – we guide you through it.": "आपके अपने number पर WhatsApp के लिए Meta business approval ज़रूरी है – हम इसमें आपकी मदद करते हैं।",
+  "Meta WhatsApp message and call charges are billed at cost, separately.": "Meta WhatsApp message और call charges असल लागत पर, अलग से bill होते हैं।",
+  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.": "Voice calling, CRM और दूसरे third-party integrations आपके setup के हिसाब से scope करके quote किए जाते हैं।",
+  "About your business (optional)": "आपके business के बारे में (optional)",
+  "Preferred reply language": "Reply की पसंदीदा भाषा",
+  "Same as the customer (auto)": "Customer की भाषा में (auto)",
+  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "आपके 72 घंटे तब शुरू होते हैं जब आप registered WhatsApp number से code भेजते हैं, इंतज़ार के दौरान नहीं।",
 };

@@ -13,9 +13,21 @@ import {
   type Session,
   type Turn,
 } from "@/lib/demo/session";
+import {
+  DEMO_MSG_LIMIT,
+  DEMO_WARN_AT,
+  INVITE_CTA,
+  INVITE_DISMISS,
+  INVITE_TEXT,
+  inviteReason,
+  isMeaningful,
+  limitNote,
+  trialHref,
+} from "@/lib/demo/trialInvite";
+import { useLang } from "@/i18n";
 
 type Msg = {
-  from: "user" | "bot" | "system";
+  from: "user" | "bot" | "system" | "invite";
   text: string;
   quick?: string[];
   slots?: string[];
@@ -29,6 +41,35 @@ function useChat(b: Industry) {
   const [mode, setModeState] = useState<Mode>("business");
   const [lang, setLangState] = useState<Lang>("en");
   const session = useRef<Session>(newSession());
+  const sent = useRef(0);
+  const meaningful = useRef(0);
+  const invite = useRef({ shown: false, dismissed: false });
+  useEffect(() => {
+    try {
+      const v = JSON.parse(sessionStorage.getItem("vai_demo_invite") || "{}");
+      invite.current = { shown: !!v.shown, dismissed: !!v.dismissed };
+    } catch {
+      /* private mode: in-memory only */
+    }
+  }, []);
+  const saveInvite = () => {
+    try {
+      sessionStorage.setItem("vai_demo_invite", JSON.stringify(invite.current));
+    } catch {
+      /* ignore */
+    }
+  };
+  /** Adds a message after every queued bot reply (never interrupts an answer). */
+  const after = (msg: Msg) => {
+    const id = window.setTimeout(
+      () => {
+        timers.current = timers.current.filter((t) => t !== id);
+        setMsgs((m) => [...m, msg]);
+      },
+      Math.max(0, nextAt.current - Date.now()) + 400,
+    );
+    timers.current.push(id);
+  };
   // Replies are queued (never dropped): each one appears 650 ms after the previous reply.
   const timers = useRef<number[]>([]);
   const nextAt = useRef(0);
@@ -76,11 +117,32 @@ function useChat(b: Industry) {
   const send = (raw: string) => {
     const text = raw.trim().slice(0, MAX_INPUT);
     if (!text) return;
+    const l = session.current.lang;
+    if (sent.current >= DEMO_MSG_LIMIT) {
+      setMsgs((m) => [...m, { from: "system", text: limitNote(l, 0) }]);
+      return;
+    }
+    sent.current++;
     setMsgs((m) => [...m, { from: "user", text }]);
     const r = respond(session.current, text, b);
     session.current = r.s;
     setLangState(r.s.lang);
     play(r.turn);
+    const intent = r.turn?.reply.intent || "unknown";
+    if (isMeaningful(intent)) meaningful.current++;
+    const left = DEMO_MSG_LIMIT - sent.current;
+    if (sent.current >= DEMO_WARN_AT) after({ from: "system", text: limitNote(r.s.lang, left) });
+    const why = inviteReason({ sent: sent.current, meaningful: meaningful.current, intent, text, ...invite.current });
+    if (why) {
+      invite.current.shown = true;
+      saveInvite();
+      after({ from: "invite", text: INVITE_TEXT[r.s.lang] });
+    }
+  };
+  const dismissInvite = () => {
+    invite.current.dismissed = true;
+    saveInvite();
+    setMsgs((m) => m.filter((x) => x.from !== "invite"));
   };
 
   const pickSlot = (slot: string) => {
@@ -99,7 +161,7 @@ function useChat(b: Industry) {
     restart(m);
   };
 
-  return { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode };
+  return { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode, dismissInvite };
 }
 
 /** Language + "who answers" switches shown above each chat demo. */
@@ -167,13 +229,20 @@ function Bubbles({
   onQuick,
   onSlot,
   theme,
+  industry,
+  chatLang,
+  onDismiss,
 }: {
   msgs: Msg[];
   typing: boolean;
   onQuick: (q: string) => void;
   onSlot: (s: string) => void;
   theme: "wa" | "web";
+  industry: string;
+  chatLang: Lang;
+  onDismiss: () => void;
 }) {
+  const siteLang = useLang();
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // scroll only the chat box, never the page
@@ -183,7 +252,30 @@ function Bubbles({
   return (
     <div ref={box} className="flex-1 space-y-2 overflow-y-auto p-3" aria-live="polite">
       {msgs.map((m, i) =>
-        m.from === "system" ? (
+        m.from === "invite" ? (
+          <div
+            key={i}
+            role="note"
+            className="mx-auto max-w-[92%] rounded-2xl border border-accent-cyan/30 bg-accent-cyan/10 p-3 text-xs text-zinc-200"
+          >
+            <p>{m.text}</p>
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <a
+                href={trialHref(industry, siteLang)}
+                className="rounded-full bg-[#25D366] px-3 py-1.5 font-semibold text-white hover:bg-[#20BF5B]"
+              >
+                {INVITE_CTA[chatLang]}
+              </a>
+              <button
+                type="button"
+                onClick={onDismiss}
+                className="rounded-full px-2 py-1 text-zinc-400 hover:text-zinc-200"
+              >
+                {INVITE_DISMISS[chatLang]}
+              </button>
+            </div>
+          </div>
+        ) : m.from === "system" ? (
           <p
             key={i}
             className="mx-auto w-fit rounded-md bg-amber-400/15 px-2 py-1 text-center text-[11px] text-amber-200"
@@ -285,7 +377,8 @@ function Composer({ onSend, dark }: { onSend: (t: string) => void; dark: boolean
 }
 
 export function WhatsAppSim({ b }: { b: Industry }) {
-  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode } = useChat(b);
+  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode, dismissInvite } =
+    useChat(b);
   const title = mode === "vai" ? "Visionary AI Automations" : b.business;
   return (
     <div>
@@ -306,7 +399,16 @@ export function WhatsAppSim({ b }: { b: Industry }) {
               </p>
             </div>
           </div>
-          <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="wa" />
+          <Bubbles
+            msgs={msgs}
+            typing={typing}
+            onQuick={send}
+            onSlot={pickSlot}
+            theme="wa"
+            industry={b.label}
+            chatLang={lang}
+            onDismiss={dismissInvite}
+          />
           <Composer onSend={send} dark />
         </div>
         <Tips b={b} mode={mode} />
@@ -316,7 +418,8 @@ export function WhatsAppSim({ b }: { b: Industry }) {
 }
 
 export function WebChatSim({ b }: { b: Industry }) {
-  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode } = useChat(b);
+  const { msgs, typing, send, pickSlot, lang, chooseLang, mode, chooseMode, dismissInvite } =
+    useChat(b);
   const [open, setOpen] = useState(true);
   return (
     <div>
@@ -359,7 +462,16 @@ export function WebChatSim({ b }: { b: Industry }) {
                 <X className="size-4" />
               </button>
             </div>
-            <Bubbles msgs={msgs} typing={typing} onQuick={send} onSlot={pickSlot} theme="web" />
+            <Bubbles
+            msgs={msgs}
+            typing={typing}
+            onQuick={send}
+            onSlot={pickSlot}
+            theme="web"
+            industry={b.label}
+            chatLang={lang}
+            onDismiss={dismissInvite}
+          />
             <Composer onSend={send} dark={false} />
           </div>
         ) : (

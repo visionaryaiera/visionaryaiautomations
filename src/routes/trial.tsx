@@ -54,6 +54,7 @@ const FIELDS: {
   required?: boolean;
   area?: boolean;
   type?: string;
+  options?: [string, string][];
 }[] = [
   {
     name: "business_name",
@@ -73,6 +74,23 @@ const FIELDS: {
     name: "industry",
     label: m("Industry"),
     placeholder: "Dental clinic / Real estate / Coaching…",
+  },
+  {
+    name: "description",
+    label: m("About your business (optional)"),
+    placeholder: "Family dental clinic since 2015, 3 doctors, known for painless treatment.",
+    area: true,
+  },
+  {
+    name: "preferred_lang",
+    label: m("Preferred reply language"),
+    placeholder: "",
+    options: [
+      ["", m("Same as the customer (auto)")],
+      ["en", "English"],
+      ["te", "తెలుగు (Telugu)"],
+      ["hi", "हिन्दी (Hindi)"],
+    ],
   },
   { name: "location", label: m("Location / address"), placeholder: "Dilsukhnagar, Hyderabad" },
   { name: "timings", label: m("Working hours"), placeholder: "Mon–Sat 10 AM – 8 PM" },
@@ -105,8 +123,12 @@ export function TrialPage() {
   const [error, setError] = useState("");
   const [result, setResult] = useState<Result | null>(null);
   const [attr, setAttr] = useState<Attribution>({});
+  const [preIndustry, setPreIndustry] = useState("");
   useEffect(() => {
     setAttr(captureAttribution());
+    // Coming from a live demo: keep the business type the visitor was exploring.
+    const q = new URLSearchParams(window.location.search).get("industry");
+    if (q) setPreIndustry(q.replace(/[^\p{L}\p{N} &/-]/gu, "").slice(0, 60));
   }, []);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -214,6 +236,11 @@ export function TrialPage() {
             </p>
             <p className="mt-2 text-xs text-zinc-400">
               {t(
+                "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.",
+              )}
+            </p>
+            <p className="mt-2 text-xs text-zinc-400">
+              {t(
                 "Send the code from the WhatsApp number you entered and we'll reply with a link to your private trial dashboard.",
               )}
             </p>
@@ -228,7 +255,19 @@ export function TrialPage() {
                 <span className="text-sm text-zinc-300">
                   {t(f.label)} {f.required && <span className="text-rose-400">*</span>}
                 </span>
-                {f.area ? (
+                {f.options ? (
+                  <select
+                    name={f.name}
+                    defaultValue=""
+                    className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 focus:border-accent-cyan focus:outline-none"
+                  >
+                    {f.options.map(([v, l]) => (
+                      <option key={v} value={v} className="bg-surface">
+                        {t(l)}
+                      </option>
+                    ))}
+                  </select>
+                ) : f.area ? (
                   <textarea
                     name={f.name}
                     required={f.required}
@@ -238,10 +277,12 @@ export function TrialPage() {
                   />
                 ) : (
                   <input
+                    key={f.name === "industry" ? `industry-${preIndustry}` : f.name}
                     name={f.name}
                     type={f.type || "text"}
                     required={f.required}
                     placeholder={f.placeholder}
+                    defaultValue={f.name === "industry" ? preIndustry : undefined}
                     className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-neutral-100 placeholder:text-zinc-600 focus:border-accent-cyan focus:outline-none"
                   />
                 )}

@@ -997,6 +997,28 @@ export default function Landing() {
           desc="One-time setup price shown upfront. A small monthly support & AI usage plan is tailored to your business and shared in your personalised quotation. Every plan starts with a 3-day free trial."
         >
           <Pricing />
+          <div className="mt-8 rounded-2xl border border-white/5 bg-white/[0.02] p-5 text-sm text-zinc-400">
+            <p className="font-medium text-zinc-200">
+              {t("Going live: what needs extra setup or approval")}
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              <li>
+                •{" "}
+                {t(
+                  "WhatsApp on your own number needs Meta's business approval – we guide you through it.",
+                )}
+              </li>
+              <li>
+                • {t("Meta WhatsApp message and call charges are billed at cost, separately.")}
+              </li>
+              <li>
+                •{" "}
+                {t(
+                  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.",
+                )}
+              </li>
+            </ul>
+          </div>
         </Section>
 
         {/* FAQ */}
