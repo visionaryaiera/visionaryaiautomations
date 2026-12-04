@@ -18,7 +18,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 import type { ServiceKey } from "@/lib/whatsapp";
 import { realFormUrl, trackFormClick } from "@/lib/forms";
 import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
-import { useLang } from "@/i18n";
+import { m, useLang, useT } from "@/i18n";
 
 type Slide = {
   key: string;
@@ -274,9 +274,9 @@ const SLIDES: Slide[] = [
   {
     key: "automation",
     service: "ai-automation",
-    eyebrow: "AI Automation",
-    title: "Workflows that run your business at 3 AM.",
-    desc: "n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous.",
+    eyebrow: m("AI Automation"),
+    title: m("Workflows that run your business at 3 AM."),
+    desc: m("n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous."),
     icon: Workflow,
     accent: "blue",
     visual: <AutomationVisual />,
@@ -284,9 +284,9 @@ const SLIDES: Slide[] = [
   {
     key: "chatbot",
     service: "whatsapp-chatbot",
-    eyebrow: "WhatsApp Chatbots",
-    title: "Book, sell, and support — all in WhatsApp.",
-    desc: "Conversational commerce that closes at midnight and speaks Telugu, English & Hindi.",
+    eyebrow: m("WhatsApp Chatbots"),
+    title: m("Book, sell, and support — all in WhatsApp."),
+    desc: m("Conversational commerce that closes at midnight and speaks Telugu, English & Hindi."),
     icon: Bot,
     accent: "cyan",
     visual: <ChatVisual />,
@@ -294,9 +294,9 @@ const SLIDES: Slide[] = [
   {
     key: "voice",
     service: "voice-agent",
-    eyebrow: "AI Voice Agents",
-    title: "Human-like voice, machine-scale patience.",
-    desc: "Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls.",
+    eyebrow: m("AI Voice Agents"),
+    title: m("Human-like voice, machine-scale patience."),
+    desc: m("Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls."),
     icon: PhoneCall,
     accent: "purple",
     visual: <VoiceVisual />,
@@ -304,9 +304,9 @@ const SLIDES: Slide[] = [
   {
     key: "receptionist",
     service: "voice-agent",
-    eyebrow: "AI Receptionist",
-    title: "Your front desk, now infinite.",
-    desc: "Answers, books, verifies, and routes — indistinguishable from your best receptionist.",
+    eyebrow: m("AI Receptionist"),
+    title: m("Your front desk, now infinite."),
+    desc: m("Answers, books, verifies, and routes — indistinguishable from your best receptionist."),
     icon: Headset,
     accent: "cyan",
     visual: <ReceptionistVisual />,
@@ -314,9 +314,9 @@ const SLIDES: Slide[] = [
   {
     key: "admin",
     service: "ai-automation",
-    eyebrow: "Administrative AI",
-    title: "Back-office on autopilot.",
-    desc: "Invoices, CRM hygiene, reports, and reminders — done before your team logs in.",
+    eyebrow: m("Administrative AI"),
+    title: m("Back-office on autopilot."),
+    desc: m("Invoices, CRM hygiene, reports, and reminders — done before your team logs in."),
     icon: Sparkles,
     accent: "blue",
     visual: <AdminVisual />,
@@ -324,9 +324,9 @@ const SLIDES: Slide[] = [
   {
     key: "website",
     service: "website",
-    eyebrow: "AI Business Websites",
-    title: "Sites engineered to convert.",
-    desc: "SEO-first, fast, and stunning — with AI baked into every touchpoint.",
+    eyebrow: m("AI Business Websites"),
+    title: m("Sites engineered to convert."),
+    desc: m("SEO-first, fast, and stunning — with AI baked into every touchpoint."),
     icon: Globe,
     accent: "blue",
     visual: <WebsiteVisual />,
@@ -334,9 +334,9 @@ const SLIDES: Slide[] = [
   {
     key: "landing",
     service: "website",
-    eyebrow: "Landing Pages",
-    title: "One-page conversion machines.",
-    desc: "Purpose-built for launches, ads, and campaigns — with sub-second LCP.",
+    eyebrow: m("Landing Pages"),
+    title: m("One-page conversion machines."),
+    desc: m("Purpose-built for launches, ads, and campaigns — with sub-second LCP."),
     icon: LayoutTemplate,
     accent: "cyan",
     visual: <LandingVisual />,
@@ -344,9 +344,9 @@ const SLIDES: Slide[] = [
   {
     key: "video-ads",
     service: "video-ads",
-    eyebrow: "AI Video Ads",
-    title: "Cinema-grade ads at internet speed.",
-    desc: "CGI, UGC, product spots, and motion graphics — engineered to scroll-stop.",
+    eyebrow: m("AI Video Ads"),
+    title: m("Cinema-grade ads at internet speed."),
+    desc: m("CGI, UGC, product spots, and motion graphics — engineered to scroll-stop."),
     icon: Video,
     accent: "purple",
     visual: <VideoAdVisual />,
@@ -355,6 +355,7 @@ const SLIDES: Slide[] = [
 
 export function AIShowcase() {
   const lang = useLang();
+  const t = useT();
   const [active, setActive] = useState(0);
 
   useEffect(() => {
@@ -386,12 +387,12 @@ export function AIShowcase() {
                 className={`inline-flex items-center gap-2 rounded-full border border-accent-${slide.accent}/30 bg-accent-${slide.accent}/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-${slide.accent}`}
               >
                 <slide.icon className="size-3" />
-                {slide.eyebrow}
+                {t(slide.eyebrow)}
               </div>
               <h3 className="mt-5 text-balance text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight text-neutral-100">
-                {slide.title}
+                {t(slide.title)}
               </h3>
-              <p className="mt-4 max-w-[46ch] text-sm sm:text-base text-zinc-400">{slide.desc}</p>
+              <p className="mt-4 max-w-[46ch] text-sm sm:text-base text-zinc-400">{t(slide.desc)}</p>
 
               <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
                 <WhatsAppButton
@@ -412,7 +413,7 @@ export function AIShowcase() {
                   className="group inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 px-6 py-3.5 text-sm font-semibold text-neutral-100 backdrop-blur-md transition-colors hover:bg-white/10"
                 >
                   <ExternalLink className="size-4" />
-                  Submit Requirements
+                  {t("Submit Requirements")}
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </a>
               </div>
@@ -423,14 +424,14 @@ export function AIShowcase() {
           <div className="mt-10 flex items-center gap-3">
             <button
               onClick={prev}
-              aria-label="Previous slide"
+              aria-label={t("Previous slide")}
               className="inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-200 hover:bg-white/10"
             >
               <ChevronLeft className="size-4" />
             </button>
             <button
               onClick={next}
-              aria-label="Next slide"
+              aria-label={t("Next slide")}
               className="inline-flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-200 hover:bg-white/10"
             >
               <ChevronRight className="size-4" />
@@ -440,7 +441,7 @@ export function AIShowcase() {
                 <button
                   key={s.key}
                   onClick={() => setActive(i)}
-                  aria-label={`Go to ${s.eyebrow}`}
+                  aria-label={t(s.eyebrow)}
                   className="group flex h-6 min-w-6 items-center justify-center"
                 >
                   {/* small visual bar inside a 24 px touch target */}
