@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { SERVICE_EXTRAS } from "@/lib/serviceExtras";
+import { useT } from "@/i18n";
 
 /** Small showcase next to each service: auto-rotating screens (or a demo video) + one Before → After line. */
 export function ServiceVisual({ slug }: { slug?: string }) {
+  const t = useT();
   const extra = slug ? SERVICE_EXTRAS[slug] : undefined;
   const shots = extra?.shots || [];
   const video = slug === "whatsapp-chatbot" ? "/showcase/whatsapp-demo.mp4" : null;
@@ -68,15 +70,15 @@ export function ServiceVisual({ slug }: { slug?: string }) {
         )}
         {!video && shots[i] ? (
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-6 text-[11px] font-medium text-white">
-            {shots[i].title}
+            {t(shots[i].title)}
           </div>
         ) : null}
       </div>
       {extra.before?.[0] && extra.after?.[0] ? (
         <p className="mt-3 text-xs leading-relaxed">
-          <span className="text-rose-400/90">✕ {extra.before[0]}</span>
+          <span className="text-rose-400/90">✕ {t(extra.before[0])}</span>
           <br />
-          <span className="text-[#25D366]">✓ {extra.after[0]}</span>
+          <span className="text-[#25D366]">✓ {t(extra.after[0])}</span>
         </p>
       ) : null}
     </div>
