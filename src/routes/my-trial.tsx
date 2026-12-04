@@ -39,6 +39,7 @@ type Trial = {
   share_link: string;
   stats: { messages: number; testers: number; leads: number; avg_reply_sec: number | null };
   ai?: { used: number; limit: number };
+  learning?: { learned: number; pending: { n: number; q: string }[] };
 };
 
 // Map the trial's free-text industry to the closest sample demo.
@@ -205,7 +206,8 @@ function MyTrial() {
                 <p>Ends {fmt(trial.ends_at)}</p>
                 {!trial.verified && trial.status === "active" && (
                   <p className="mt-1 text-xs text-zinc-500">
-                    Your 72 hours restart when you send your code from your registered WhatsApp number.
+                    Your 72 hours restart when you send your code from your registered WhatsApp
+                    number.
                   </p>
                 )}
               </div>
@@ -265,6 +267,37 @@ function MyTrial() {
                     }}
                   />
                 </div>
+              </div>
+            )}
+
+            {trial.learning && trial.status === "active" && (
+              <div className="mt-3 rounded-2xl border border-white/5 bg-surface p-4 text-sm">
+                <p className="font-medium text-zinc-200">
+                  🧠 Your AI learned {trial.learning.learned} answer
+                  {trial.learning.learned === 1 ? "" : "s"} from you
+                </p>
+                {trial.learning.pending.length > 0 ? (
+                  <>
+                    <p className="mt-2 text-zinc-400">Questions it couldn't answer yet:</p>
+                    <ol className="mt-1 list-inside list-decimal text-zinc-300">
+                      {trial.learning.pending.map((p) => (
+                        <li key={p.n} value={p.n}>
+                          {p.q}
+                        </li>
+                      ))}
+                    </ol>
+                    <p className="mt-2 text-xs text-zinc-400">
+                      Teach it on WhatsApp: send{" "}
+                      <b>TEACH {trial.learning.pending[0].n} your answer</b>. Send <b>TAUGHT</b> to
+                      see what it learned, <b>UNTEACH 1</b> to remove one.
+                    </p>
+                  </>
+                ) : (
+                  <p className="mt-1 text-xs text-zinc-400">
+                    When your AI doesn't know something, we'll ask you on WhatsApp. Reply{" "}
+                    <b>TEACH</b> with the answer and it learns instantly.
+                  </p>
+                )}
               </div>
             )}
 

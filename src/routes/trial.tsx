@@ -63,6 +63,7 @@ const INDUSTRIES: {
   id: string;
   label: string;
   match: RegExp;
+  example: string;
   services: string;
   questions: [string, string][];
 }[] = [
@@ -70,6 +71,7 @@ const INDUSTRIES: {
     id: "clinic",
     label: m("Clinic / Hospital"),
     match: /clinic|hospital|dental|doctor|health|derma|physio/i,
+    example: "Sri Dental Clinic",
     services: "Consultation ₹500\nTeeth cleaning ₹800\nRoot canal ₹4,500",
     questions: [
       [m("Doctors & specialties"), "Dr. Priya (BDS, 10 yrs), Dr. Kiran (Orthodontist)"],
@@ -81,7 +83,9 @@ const INDUSTRIES: {
     id: "real-estate",
     label: m("Real estate"),
     match: /real ?estate|property|builder|realty|plots?|villa/i,
-    services: "2BHK at Kompally from ₹55 L\n3BHK at Kompally from ₹78 L\nOpen plots, Shadnagar from ₹18 L",
+    example: "Green Meadows Homes",
+    services:
+      "2BHK at Kompally from ₹55 L\n3BHK at Kompally from ₹78 L\nOpen plots, Shadnagar from ₹18 L",
     questions: [
       [m("Projects & areas"), "Green Meadows (Kompally), Sunrise Plots (Shadnagar)"],
       [m("Property types"), "2/3 BHK flats, open plots, villas"],
@@ -92,6 +96,7 @@ const INDUSTRIES: {
     id: "coaching",
     label: m("Coaching / Education"),
     match: /coach|tuition|school|academy|institute|education|training|class/i,
+    example: "Bright Future Academy",
     services: "Spoken English (2 months) ₹6,000\nIELTS (6 weeks) ₹12,000",
     questions: [
       [m("Batch timings & duration"), "Morning 7–9 AM, evening 6–8 PM; 8 weeks"],
@@ -103,6 +108,7 @@ const INDUSTRIES: {
     id: "restaurant",
     label: m("Restaurant / Café"),
     match: /restaurant|cafe|café|food|bakery|hotel|cloud kitchen|catering/i,
+    example: "Spice Route Restaurant",
     services: "Chicken biryani ₹280\nVeg meals ₹150\nFamily pack (4) ₹999",
     questions: [
       [m("Dine-in, takeaway or delivery?"), "All three; delivery within 5 km"],
@@ -114,6 +120,7 @@ const INDUSTRIES: {
     id: "salon",
     label: m("Salon / Spa"),
     match: /salon|spa|beauty|parlou?r|makeup|grooming/i,
+    example: "Glow Unisex Salon",
     services: "Haircut ₹300\nFacial ₹1,200\nBridal makeup from ₹15,000",
     questions: [
       [m("Walk-in or appointment?"), "Both; appointments get priority"],
@@ -121,7 +128,7 @@ const INDUSTRIES: {
       [m("For men, women or both?"), "Unisex"],
     ],
   },
-  { id: "other", label: m("Other"), match: /$^/, services: "", questions: [] },
+  { id: "other", label: m("Other"), match: /$^/, example: "", services: "", questions: [] },
 ];
 
 const DEFAULT_SERVICES = "Service A ₹1,000\nService B ₹2,500\nPackage from ₹5,000";
@@ -289,7 +296,9 @@ export function TrialPage() {
       setError(t("Please type your business type."));
       return false;
     }
-    for (const el of box.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
+    for (const el of box.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+      "input, textarea",
+    )) {
       if (!el.checkValidity()) {
         setError(t("Please fill in the highlighted field."));
         el.reportValidity();
@@ -524,7 +533,14 @@ export function TrialPage() {
               }}
               className={step === 0 ? "space-y-5" : "hidden"}
             >
-              {STEP1.slice(0, 3).map((f) => renderField(f))}
+              {STEP1.slice(0, 3).map((f) =>
+                renderField(
+                  f,
+                  f.name === "business_name"
+                    ? industry?.example || "Your business name"
+                    : f.placeholder,
+                ),
+              )}
               <fieldset>
                 <legend className="text-sm text-zinc-300">
                   {t("Business type")} <span className="text-rose-400">*</span>
