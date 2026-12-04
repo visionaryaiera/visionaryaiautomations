@@ -1016,4 +1016,5 @@ export const hi: Record<string, string> = {
   "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "आपके 72 घंटे तब शुरू होते हैं जब आप registered WhatsApp number से code भेजते हैं, इंतज़ार के दौरान नहीं।",
   "Chat on WhatsApp — typically replies in minutes": "WhatsApp पर chat करें — आमतौर पर कुछ मिनटों में जवाब",
   "Call Visionary AI Automations": "Visionary AI Automations को call करें",
+  "Outside India:": "भारत के बाहर:",
 };

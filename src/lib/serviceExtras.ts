@@ -1,4 +1,4 @@
-import { price } from "./pricing.ts";
+import { price, priceUsd } from "./pricing.ts";
 // Extra, honest per-service content: problems, industries, pricing and capability facts.
 // (Facts only – no invented client results.)
 
@@ -8,6 +8,8 @@ const m = (s: string) => s;
 export interface PriceCard {
   name: string;
   price: string;
+  /** international (USD) price, same unit */
+  usd?: string;
   unit?: string;
   note?: string;
   perks: string[];
@@ -100,6 +102,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Starter"),
         price: `${price("starter")}`,
+        usd: priceUsd("starter"),
         unit: " setup",
         note: m("+ small monthly support & AI usage plan – exact amount in your quotation"),
         perks: [
@@ -112,6 +115,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Growth"),
         price: `${price("growth")}`,
+        usd: priceUsd("growth"),
         unit: " setup",
         note: m("+ small monthly support & AI usage plan – exact amount in your quotation"),
         featured: true,
@@ -194,6 +198,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Voice add-on"),
         price: `${price("voice")}`,
+        usd: priceUsd("voice"),
         unit: " setup",
         note: m("+ monthly plan with call minutes – exact amount in your quotation"),
         perks: [
@@ -206,6 +211,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Pro (all-in-one)"),
         price: `${price("pro")}`,
+        usd: priceUsd("pro"),
         unit: " setup",
         note: m("+ monthly plan with call minutes – exact amount in your quotation"),
         featured: true,
@@ -285,6 +291,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Growth"),
         price: `${price("growth")}`,
+        usd: priceUsd("growth"),
         unit: " setup",
         note: m("+ small monthly monitoring & support plan – in your quotation"),
         featured: true,
@@ -298,6 +305,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Custom workflow"),
         price: `from ${price("automation")}`,
+        usd: `from ${priceUsd("automation")}`,
         note: m("one-time per workflow"),
         perks: [
           m("Scoped to your process"),
@@ -363,6 +371,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Business website"),
         price: `${price("website")}`,
+        usd: priceUsd("website"),
         unit: " one-time",
         note: m("+ small monthly hosting & care plan – in your quotation"),
         featured: true,
@@ -376,6 +385,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Premium website"),
         price: `${price("website_premium")}`,
+        usd: priceUsd("website_premium"),
         unit: " one-time",
         note: m("+ small monthly hosting & care plan – in your quotation"),
         perks: [
@@ -445,6 +455,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Single video"),
         price: `${price("video")}`,
+        usd: priceUsd("video"),
         unit: "/video",
         perks: [
           m("15–30 sec AI video ad"),
@@ -456,6 +467,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
       {
         name: m("Monthly pack"),
         price: `${price("video_pack")}`,
+        usd: priceUsd("video_pack"),
         unit: "/month",
         featured: true,
         perks: [

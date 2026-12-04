@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Minus, Sparkles, ShieldCheck, Gift, Calculator } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
-import { amount, inr } from "@/lib/pricing";
+import { amount, amountUsd, inr, usd } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
 
@@ -11,6 +11,8 @@ type Plan = {
   tag: string;
   forWho: string;
   setup: number | null;
+  /** international one-time setup price in US dollars (owner-approved) */
+  usd: number | null;
   /** true = a monthly support plan applies (amount only in the private quotation) */
   monthly: boolean;
   perks: string[];
@@ -23,6 +25,7 @@ const PLANS: Plan[] = [
     tag: m("Launch"),
     forWho: m("Shops, salons, small clinics"),
     setup: amount("starter"),
+    usd: amountUsd("starter"),
     monthly: true,
     perks: [
       m("WhatsApp AI agent, 24/7"),
@@ -37,6 +40,7 @@ const PLANS: Plan[] = [
     tag: m("Most popular"),
     forWho: m("Clinics, real estate, coaching"),
     setup: amount("growth"),
+    usd: amountUsd("growth"),
     monthly: true,
     featured: true,
     perks: [
@@ -53,6 +57,7 @@ const PLANS: Plan[] = [
     tag: m("Scale"),
     forWho: m("Hospitals, builders, multi-branch"),
     setup: amount("pro"),
+    usd: amountUsd("pro"),
     monthly: true,
     perks: [
       m("Everything in Growth"),
@@ -67,6 +72,7 @@ const PLANS: Plan[] = [
     tag: m("Bespoke"),
     forWho: m("Large & multi-location teams"),
     setup: null,
+    usd: null,
     monthly: false,
     perks: [
       m("Dedicated team & SLAs"),
@@ -212,6 +218,11 @@ export function Pricing() {
                       {t("one-time setup")}
                     </span>
                   </div>
+                  {p.usd !== null && (
+                    <p className="mt-1 text-xs text-zinc-500">
+                      {t("Outside India:")} {usd(p.usd)}
+                    </p>
+                  )}
                   <p className="mt-1 text-sm text-zinc-300">
                     {t("+ small monthly support & AI usage plan")}
                     <span className="block text-xs text-zinc-500">

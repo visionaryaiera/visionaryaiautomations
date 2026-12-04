@@ -39,3 +39,18 @@ test("website copy matches the bot's pricing.json (when the bot repo is next to 
     assert.equal(PRICES[id].amount, it.amount, `${id} differs – run npm run sync:pricing`);
   }
 });
+
+test("USD (international) prices: every fixed / starting item has one, rupee prices unchanged", async () => {
+  const { PRICES, amountUsd, priceUsd, price } = await import("../src/lib/pricing.ts");
+  for (const [id, it] of Object.entries(PRICES)) {
+    if (it.type === "custom") assert.equal(it.usd, undefined, id);
+    else assert.ok(Number.isInteger(it.usd) && it.usd! > 0, id);
+  }
+  assert.equal(priceUsd("starter"), "$249");
+  assert.equal(priceUsd("growth"), "$499");
+  assert.equal(priceUsd("pro"), "$999");
+  assert.equal(price("starter"), "₹14,999");
+  assert.equal(price("growth"), "₹34,999");
+  assert.throws(() => amountUsd("enterprise"));
+  assert.throws(() => amountUsd("nope"));
+});

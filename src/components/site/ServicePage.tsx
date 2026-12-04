@@ -440,6 +440,12 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                       <span className="text-sm font-normal text-zinc-400">{unitText(p.unit)}</span>
                     )}
                   </div>
+                  {p.usd && (
+                    <div className="mt-1 text-xs text-zinc-500">
+                      {t("Outside India:")} {priceText(p.usd)}
+                      {p.unit && unitText(p.unit)}
+                    </div>
+                  )}
                   {p.note && <div className="mt-1 text-xs text-zinc-400">{t(p.note)}</div>}
                   <ul className="mt-6 flex-1 space-y-2 text-sm text-zinc-300">
                     {p.perks.map((x) => (
