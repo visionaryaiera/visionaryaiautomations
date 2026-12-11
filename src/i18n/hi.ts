@@ -1160,4 +1160,9 @@ export const hi: Record<string, string> = {
   "MSME (Udyam) registered": "MSME (उद्यम) रजिस्टर्ड",
   "GST registered": "GST रजिस्टर्ड",
   "Guides": "गाइड",
+  "Guides for business owners": "बिज़नेस मालिकों के लिए गाइड",
+  "Plain-language answers before you invest in AI.": "AI में निवेश से पहले आसान भाषा में जवाब।",
+  "In English": "अंग्रेज़ी में",
+  "Read guide": "गाइड पढ़ें",
+  "All guides": "सभी गाइड",
 };

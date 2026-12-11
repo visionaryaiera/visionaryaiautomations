@@ -1163,4 +1163,9 @@ export const te: Record<string, string> = {
   "MSME (Udyam) registered": "MSME (ఉద్యమ్) రిజిస్టర్డ్",
   "GST registered": "GST రిజిస్టర్డ్",
   "Guides": "గైడ్‌లు",
+  "Guides for business owners": "బిజినెస్ ఓనర్‌ల కోసం గైడ్‌లు",
+  "Plain-language answers before you invest in AI.": "AI లో పెట్టుబడి పెట్టే ముందు సులభమైన భాషలో జవాబులు.",
+  "In English": "ఇంగ్లీష్‌లో",
+  "Read guide": "గైడ్ చదవండి",
+  "All guides": "అన్ని గైడ్‌లు",
 };

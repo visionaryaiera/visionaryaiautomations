@@ -12,11 +12,22 @@ export type Guide = {
   sections: { h: string; p: string[]; list?: string[] }[];
   faq: { q: string; a: string }[];
   cta: { text: string; to: string };
+  /** short label on cards, e.g. "WhatsApp basics" */
+  tag: string;
+  icon: "message" | "stethoscope" | "list";
+  /** one key takeaway shown in a highlight box */
+  note: string;
+  /** the most relevant page on our site */
+  related: { text: string; to: string };
 };
 
 export const GUIDES: Guide[] = [
   {
     slug: "whatsapp-business-app-vs-api",
+    tag: "WhatsApp basics",
+    icon: "message",
+    note: "Switch to the Business Platform when manual replies start costing you customers – not before.",
+    related: { text: "WhatsApp AI chatbot service", to: "/services/whatsapp-chatbot" },
     seoTitle: "WhatsApp Business App vs API | Visionary AI",
     title: "WhatsApp Business App vs WhatsApp Business API: which does your business need?",
     description:
@@ -84,6 +95,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "ai-whatsapp-appointment-booking-for-clinics",
+    tag: "Clinics",
+    icon: "stethoscope",
+    note: "The assistant handles fees, timings and bookings. Anything medical always goes to your team.",
+    related: { text: "AI chatbot for clinics in Hyderabad", to: "/ai-chatbot-for-clinics-hyderabad" },
     seoTitle: "AI WhatsApp Appointment Booking for Clinics | Visionary AI",
     title: "How an AI WhatsApp assistant books appointments for clinics",
     description:
@@ -140,6 +155,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "questions-before-buying-a-whatsapp-chatbot",
+    tag: "Buying guide",
+    icon: "list",
+    note: "Get every answer in writing, and test the chatbot with your own business details before you pay.",
+    related: { text: "Compare our plans and prices", to: "/#pricing" },
     seoTitle: "8 Questions Before Buying a WhatsApp Chatbot | Visionary AI",
     title: "8 questions to ask before you buy a WhatsApp chatbot",
     description:

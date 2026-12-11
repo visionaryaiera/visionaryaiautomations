@@ -62,6 +62,8 @@ import { ServiceVisual } from "./ServiceVisual";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { m, useLang, useT } from "@/i18n";
 import { localePath } from "@/lib/seo";
+import { GUIDES } from "@/lib/guides";
+import { GuideIcon } from "@/components/guides/GuideLayout";
 
 const nav = [
   { label: m("Services"), href: "#services" },
@@ -1021,6 +1023,41 @@ export default function Landing() {
               </li>
             </ul>
           </div>
+        </Section>
+
+        {/* Latest guides (English articles) */}
+        <Section
+          id="guides"
+          eyebrow="Guides"
+          title="Guides for business owners"
+          desc="Plain-language answers before you invest in AI."
+        >
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {GUIDES.map((g) => (
+              <a
+                key={g.slug}
+                href={`/guides/${g.slug}`}
+                className="group flex flex-col rounded-3xl border border-white/5 bg-surface p-6 transition hover:-translate-y-0.5 hover:border-accent-cyan/40"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="inline-flex size-10 items-center justify-center rounded-xl bg-accent-cyan/10 text-accent-cyan ring-1 ring-accent-cyan/20">
+                    <GuideIcon icon={g.icon} />
+                  </span>
+                  <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] uppercase tracking-widest text-zinc-400">
+                    {g.tag}
+                  </span>
+                </div>
+                <h3 className="mt-5 text-base font-semibold leading-snug text-white">{g.title}</h3>
+                <p className="mt-4 text-xs text-zinc-500">
+                  {g.minutes} min · {lang === "en" ? "" : t("In English") + " · "}
+                  <span className="text-accent-cyan group-hover:underline">{t("Read guide")} →</span>
+                </p>
+              </a>
+            ))}
+          </div>
+          <a href="/guides" className="mt-6 inline-block text-sm text-accent-cyan hover:underline">
+            {t("All guides")} →
+          </a>
         </Section>
 
         {/* FAQ */}
