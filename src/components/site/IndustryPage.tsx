@@ -161,6 +161,64 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       },
     ],
   },
+  restaurants: {
+    slug: "ai-chatbot-for-restaurants-hyderabad",
+    seoTitle: m("Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI"),
+    seoDescription: m(
+      "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.",
+    ),
+    kicker: m("For restaurants · cafes · cloud kitchens · caterers"),
+    title: m("Answer every food enquiry on WhatsApp – even at peak hours"),
+    subtitle: m(
+      "Customers ask for the menu, prices, timings and table availability while your staff are busy serving. Your AI assistant replies in seconds in Telugu, English or Hindi and takes the booking.",
+    ),
+    before: [m("Menu questions missed during rush hours"), m("Staff answer the same timing & location questions"), m("Table bookings lost in calls and chats"), m("Party and catering enquiries not followed up")],
+    after: [m("Every customer answered in seconds, 24/7"), m("Menu, prices, timings & location answered automatically"), m("Table bookings confirmed on WhatsApp"), m("Party & catering leads tracked for follow-up")],
+    features: [
+      { title: m("Menu & prices"), desc: m("Shares your menu, prices and today's specials the moment a customer asks.") },
+      { title: m("Table booking"), desc: m("Customer picks a day, time and number of guests; the booking is confirmed on WhatsApp.") },
+      { title: m("Party & catering enquiries"), desc: m("Collects date, guests and budget, then passes the lead to your manager to close.") },
+      { title: m("Google reviews"), desc: m("Happy customers get a review link after their visit to grow your rating.") },
+    ],
+    shots: [
+      { src: "/showcase/chatbot-1.webp", title: m("Customer books a table for Saturday dinner") },
+      { src: "/showcase/chatbot-2.webp", title: m("Every enquiry tracked with its source") },
+    ],
+    faq: [
+      { q: m("Can customers order and pay through the chatbot?"), a: m("It takes order and booking enquiries and passes them to your team. Online payment or POS integration is scoped separately in your quotation.") },
+      { q: m("Can it reply in Telugu?"), a: m("Yes – it replies in Telugu, English or Hindi, in the language the customer writes in.") },
+      { q: m("How much does it cost?"), a: m("Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.") },
+    ],
+  },
+  coaching: {
+    slug: "ai-chatbot-for-coaching-institutes-hyderabad",
+    seoTitle: m("Coaching Institute AI WhatsApp Chatbot | Visionary AI"),
+    seoDescription: m(
+      "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.",
+    ),
+    kicker: m("For coaching · tuition · schools · training institutes"),
+    title: m("Turn every course enquiry into a demo class – on WhatsApp"),
+    subtitle: m(
+      "Students and parents ask about fees, batches and timings in the evening and on weekends. Your AI assistant answers in Telugu, English or Hindi, books a demo class and reminds them to come.",
+    ),
+    before: [m("Evening and weekend enquiries answered late"), m("Counsellors repeat fees & batch details all day"), m("Demo class no-shows"), m("Admission leads from ads not followed up")],
+    after: [m("Every student and parent answered in seconds, 24/7"), m("Fees, batches, timings & location answered automatically"), m("Demo classes booked with reminders"), m("Every admission lead scored and followed up")],
+    features: [
+      { title: m("Fees & batch details"), desc: m("Answers course fees, batch timings, duration and location the moment someone asks.") },
+      { title: m("Demo class booking"), desc: m("Student picks a demo slot; confirmation and a reminder are sent automatically.") },
+      { title: m("Admission follow-ups"), desc: m("Interested students are scored and followed up, so your counsellors call the right people first.") },
+      { title: m("Parents in their language"), desc: m("Replies in Telugu, English or Hindi – whichever the parent writes in.") },
+    ],
+    shots: [
+      { src: "/showcase/chatbot-1.webp", title: m("Parent books a demo class at 9:15 PM") },
+      { src: "/showcase/chatbot-2.webp", title: m("Every enquiry tracked with its source") },
+    ],
+    faq: [
+      { q: m("Can it share fees and batch details exactly as we set them?"), a: m("Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.") },
+      { q: m("Does it work with our existing WhatsApp number?"), a: m("Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.") },
+      { q: m("How much does it cost?"), a: m("Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.") },
+    ],
+  },
 };
 
 export function IndustryPage({ data }: { data: IndustryMeta }) {

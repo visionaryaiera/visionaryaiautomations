@@ -2,6 +2,7 @@
 // English keeps its existing URLs; Telugu and Hindi live under /te and /hi.
 import type { Lang } from "@/i18n";
 import { translate } from "../i18n/index.ts";
+import { price } from "./pricing.ts";
 
 export const SITE = "https://www.visionaryaiautomations.com";
 
@@ -16,6 +17,8 @@ const EN_PATHS = {
   "ai-video-ads": "/services/ai-video-ads",
   clinics: "/ai-chatbot-for-clinics-hyderabad",
   realestate: "/ai-chatbot-for-real-estate-hyderabad",
+  restaurants: "/ai-chatbot-for-restaurants-hyderabad",
+  coaching: "/ai-chatbot-for-coaching-institutes-hyderabad",
 } as const;
 export type LocalePage = keyof typeof EN_PATHS;
 
@@ -95,7 +98,8 @@ const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
 type SchemaData = { name: string; description: string; faq: { q: string; a: string }[] };
 /** JSON-LD for a service / industry page: Service + FAQPage + BreadcrumbList, in the page's language (same text as shown). */
 export function pageSchema(page: LocalePage, lang: Lang, d: SchemaData) {
-  const tr = (s: string) => (lang === "en" ? s : translate(lang, s));
+  // same as the page: {starter} etc. become the published price after translation
+  const tr = (s: string) => (lang === "en" ? s : translate(lang, s)).replace(/\{(\w+)\}/g, (_, id: string) => price(id));
   const url = SITE + LOCALE_PATHS[page][lang];
   const name = tr(d.name).replace(/\s*[|—]\s*Visionary AI.*$/, "");
   return [

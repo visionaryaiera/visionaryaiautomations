@@ -67,3 +67,12 @@ test("every locale URL has a route file", () => {
       assert.ok(existsSync(new URL(`../src/routes/${f}.tsx`, import.meta.url)), f);
     }
 });
+
+test("page schema fills {price} placeholders like the page does", async () => {
+  const { pageSchema } = await import("../src/lib/seo.ts");
+  const { INDUSTRIES } = { INDUSTRIES: { faq: [{ q: "How much does it cost?", a: "Setup starts at {starter} one-time." }] } };
+  for (const lang of ["en", "te", "hi"] as const) {
+    const j = pageSchema("clinics", lang, { name: "X", description: "Y", faq: INDUSTRIES.faq })[0].children;
+    assert.ok(!j.includes("{starter}") && j.includes("14,999"), lang);
+  }
+});

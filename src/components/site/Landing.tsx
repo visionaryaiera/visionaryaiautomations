@@ -1309,6 +1309,8 @@ export default function Landing() {
                 { l: m("Industries"), h: "#industries" },
                 { l: m("AI for clinics"), h: "/ai-chatbot-for-clinics-hyderabad" },
                 { l: m("AI for real estate"), h: "/ai-chatbot-for-real-estate-hyderabad" },
+                { l: m("AI for restaurants"), h: "/ai-chatbot-for-restaurants-hyderabad" },
+                { l: m("AI for coaching institutes"), h: "/ai-chatbot-for-coaching-institutes-hyderabad" },
                 { l: m("Free 3-day trial"), h: "/trial" },
               ]}
             />

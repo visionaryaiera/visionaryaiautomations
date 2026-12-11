@@ -190,6 +190,31 @@ const STEP2_AFTER: Field[] = [
 
 const STEP3: Field[] = [
   {
+    name: "team_size",
+    label: m("How many people work in your business?"),
+    placeholder: "",
+    options: [
+      ["", m("Prefer not to say")],
+      ["solo", m("Just me")],
+      ["t2_10", m("2–10 people")],
+      ["t11_50", m("11–50 people")],
+      ["t50", m("50+ people")],
+    ],
+  },
+  {
+    name: "budget",
+    label: m("Budget for a one-time setup"),
+    placeholder: "",
+    options: [
+      ["", m("Prefer not to say")],
+      ["unsure", m("Not sure yet")],
+      ["lt15", m("Under ₹15,000")],
+      ["b15_35", m("₹15,000–35,000")],
+      ["b35_75", m("₹35,000–75,000")],
+      ["gt75", m("₹75,000+")],
+    ],
+  },
+  {
     name: "booking_method",
     label: m("How should customers book or order?"),
     placeholder: "Book on WhatsApp — we confirm by call",
