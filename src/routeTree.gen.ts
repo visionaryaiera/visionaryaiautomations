@@ -25,9 +25,6 @@ import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as TeTrialRouteImport } from './routes/te.trial'
 import { Route as TeAiChatbotForRealEstateHyderabadRouteImport } from './routes/te.ai-chatbot-for-real-estate-hyderabad'
 import { Route as TeAiChatbotForClinicsHyderabadRouteImport } from './routes/te.ai-chatbot-for-clinics-hyderabad'
-import { Route as SettingsGithubRouteImport } from './routes/settings.github'
-import { Route as SettingsFormsRouteImport } from './routes/settings.forms'
-import { Route as SettingsAnalyticsRouteImport } from './routes/settings.analytics'
 import { Route as ServicesWhatsappChatbotRouteImport } from './routes/services.whatsapp-chatbot'
 import { Route as ServicesVoiceAgentRouteImport } from './routes/services.voice-agent'
 import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-video-ads'
@@ -132,21 +129,6 @@ const TeAiChatbotForClinicsHyderabadRoute =
     path: '/te/ai-chatbot-for-clinics-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SettingsGithubRoute = SettingsGithubRouteImport.update({
-  id: '/settings/github',
-  path: '/settings/github',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsFormsRoute = SettingsFormsRouteImport.update({
-  id: '/settings/forms',
-  path: '/settings/forms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsAnalyticsRoute = SettingsAnalyticsRouteImport.update({
-  id: '/settings/analytics',
-  path: '/settings/analytics',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const ServicesWhatsappChatbotRoute = ServicesWhatsappChatbotRouteImport.update({
   id: '/services/whatsapp-chatbot',
   path: '/services/whatsapp-chatbot',
@@ -269,9 +251,6 @@ export interface FileRoutesByFullPath {
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
   '/services/voice-agent': typeof ServicesVoiceAgentRoute
   '/services/whatsapp-chatbot': typeof ServicesWhatsappChatbotRoute
-  '/settings/analytics': typeof SettingsAnalyticsRoute
-  '/settings/forms': typeof SettingsFormsRoute
-  '/settings/github': typeof SettingsGithubRoute
   '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
   '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
@@ -309,9 +288,6 @@ export interface FileRoutesByTo {
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
   '/services/voice-agent': typeof ServicesVoiceAgentRoute
   '/services/whatsapp-chatbot': typeof ServicesWhatsappChatbotRoute
-  '/settings/analytics': typeof SettingsAnalyticsRoute
-  '/settings/forms': typeof SettingsFormsRoute
-  '/settings/github': typeof SettingsGithubRoute
   '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
   '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
@@ -350,9 +326,6 @@ export interface FileRoutesById {
   '/services/ai-video-ads': typeof ServicesAiVideoAdsRoute
   '/services/voice-agent': typeof ServicesVoiceAgentRoute
   '/services/whatsapp-chatbot': typeof ServicesWhatsappChatbotRoute
-  '/settings/analytics': typeof SettingsAnalyticsRoute
-  '/settings/forms': typeof SettingsFormsRoute
-  '/settings/github': typeof SettingsGithubRoute
   '/te/ai-chatbot-for-clinics-hyderabad': typeof TeAiChatbotForClinicsHyderabadRoute
   '/te/ai-chatbot-for-real-estate-hyderabad': typeof TeAiChatbotForRealEstateHyderabadRoute
   '/te/trial': typeof TeTrialRoute
@@ -392,9 +365,6 @@ export interface FileRouteTypes {
     | '/services/ai-video-ads'
     | '/services/voice-agent'
     | '/services/whatsapp-chatbot'
-    | '/settings/analytics'
-    | '/settings/forms'
-    | '/settings/github'
     | '/te/ai-chatbot-for-clinics-hyderabad'
     | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
@@ -432,9 +402,6 @@ export interface FileRouteTypes {
     | '/services/ai-video-ads'
     | '/services/voice-agent'
     | '/services/whatsapp-chatbot'
-    | '/settings/analytics'
-    | '/settings/forms'
-    | '/settings/github'
     | '/te/ai-chatbot-for-clinics-hyderabad'
     | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
@@ -472,9 +439,6 @@ export interface FileRouteTypes {
     | '/services/ai-video-ads'
     | '/services/voice-agent'
     | '/services/whatsapp-chatbot'
-    | '/settings/analytics'
-    | '/settings/forms'
-    | '/settings/github'
     | '/te/ai-chatbot-for-clinics-hyderabad'
     | '/te/ai-chatbot-for-real-estate-hyderabad'
     | '/te/trial'
@@ -513,9 +477,6 @@ export interface RootRouteChildren {
   ServicesAiVideoAdsRoute: typeof ServicesAiVideoAdsRoute
   ServicesVoiceAgentRoute: typeof ServicesVoiceAgentRoute
   ServicesWhatsappChatbotRoute: typeof ServicesWhatsappChatbotRoute
-  SettingsAnalyticsRoute: typeof SettingsAnalyticsRoute
-  SettingsFormsRoute: typeof SettingsFormsRoute
-  SettingsGithubRoute: typeof SettingsGithubRoute
   TeAiChatbotForClinicsHyderabadRoute: typeof TeAiChatbotForClinicsHyderabadRoute
   TeAiChatbotForRealEstateHyderabadRoute: typeof TeAiChatbotForRealEstateHyderabadRoute
   TeTrialRoute: typeof TeTrialRoute
@@ -647,27 +608,6 @@ declare module '@tanstack/react-router' {
       path: '/te/ai-chatbot-for-clinics-hyderabad'
       fullPath: '/te/ai-chatbot-for-clinics-hyderabad'
       preLoaderRoute: typeof TeAiChatbotForClinicsHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings/github': {
-      id: '/settings/github'
-      path: '/settings/github'
-      fullPath: '/settings/github'
-      preLoaderRoute: typeof SettingsGithubRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings/forms': {
-      id: '/settings/forms'
-      path: '/settings/forms'
-      fullPath: '/settings/forms'
-      preLoaderRoute: typeof SettingsFormsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings/analytics': {
-      id: '/settings/analytics'
-      path: '/settings/analytics'
-      fullPath: '/settings/analytics'
-      preLoaderRoute: typeof SettingsAnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/services/whatsapp-chatbot': {
@@ -826,9 +766,6 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesAiVideoAdsRoute: ServicesAiVideoAdsRoute,
   ServicesVoiceAgentRoute: ServicesVoiceAgentRoute,
   ServicesWhatsappChatbotRoute: ServicesWhatsappChatbotRoute,
-  SettingsAnalyticsRoute: SettingsAnalyticsRoute,
-  SettingsFormsRoute: SettingsFormsRoute,
-  SettingsGithubRoute: SettingsGithubRoute,
   TeAiChatbotForClinicsHyderabadRoute: TeAiChatbotForClinicsHyderabadRoute,
   TeAiChatbotForRealEstateHyderabadRoute:
     TeAiChatbotForRealEstateHyderabadRoute,

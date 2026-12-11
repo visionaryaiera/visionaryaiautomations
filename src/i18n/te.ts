@@ -426,9 +426,9 @@ export const te: Record<string, string> = {
   "WhatsApp — Live Chat": "WhatsApp — లైవ్ చాట్",
   "AI Voice Agent — Live Call": "AI వాయిస్ ఏజెంట్ — లైవ్ కాల్",
   "Ad variants — Meta / YouTube / LinkedIn": "యాడ్ వేరియంట్‌లు — Meta / YouTube / LinkedIn",
-  "AI WhatsApp Chatbot for Clinics & Hospitals in Hyderabad — Visionary AI":
-    "హైదరాబాద్ క్లినిక్‌లు & హాస్పిటల్‌ల కోసం AI WhatsApp చాట్‌బాట్ — Visionary AI",
-  "AI WhatsApp assistant for clinics, dental and hospitals in Hyderabad: answers fees and timings in Telugu, English & Hindi, books appointments and sends reminders 24/7. Free 3-day trial.":
+  "AI WhatsApp Chatbot for Clinics in Hyderabad | Visionary AI":
+    "హైదరాబాద్ క్లినిక్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad clinics & hospitals: answers fees and timings in Telugu, English & Hindi, books appointments, sends reminders. Free trial.":
     "హైదరాబాద్ క్లినిక్‌లు, డెంటల్, హాస్పిటల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, టైమింగ్‌లు తెలుగు, ఇంగ్లీష్ & హిందీలో చెబుతుంది, అపాయింట్‌మెంట్‌లు బుక్ చేసి 24/7 రిమైండర్‌లు పంపుతుంది. 3 రోజుల ఉచిత ట్రయల్.",
   "For clinics · dental · hospitals · diagnostics":
     "క్లినిక్‌లు · డెంటల్ · హాస్పిటల్‌లు · డయాగ్నస్టిక్స్ కోసం",
@@ -468,9 +468,9 @@ export const te: Record<string, string> = {
   "How much does it cost?": "దీనికి ఎంత ఖర్చవుతుంది?",
   "Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.":
     "సెటప్ {starter} నుండి (ఒకేసారి), దానితో పాటు చిన్న నెలవారీ సపోర్ట్ ప్లాన్ — మీ పర్సనల్ కొటేషన్‌లో చెబుతాం.",
-  "AI WhatsApp Chatbot for Real Estate in Hyderabad — Visionary AI":
-    "హైదరాబాద్ రియల్ ఎస్టేట్ కోసం AI WhatsApp చాట్‌బాట్ — Visionary AI",
-  "AI WhatsApp assistant for builders and real estate agents in Hyderabad: replies to ad leads in seconds, qualifies budget & BHK, books site visits and routes hot buyers to your sales team. Free 3-day trial.":
+  "Real Estate AI WhatsApp Chatbot Hyderabad | Visionary AI":
+    "హైదరాబాద్ రియల్ ఎస్టేట్ AI WhatsApp చాట్‌బాట్ | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad builders & agents: replies to ad leads in seconds, qualifies budget & BHK, books site visits. Free 3-day trial.":
     "హైదరాబాద్ బిల్డర్‌లు, రియల్ ఎస్టేట్ ఏజెంట్‌ల కోసం AI WhatsApp అసిస్టెంట్: యాడ్ లీడ్‌లకు సెకన్లలో జవాబు, బడ్జెట్ & BHK క్వాలిఫై, సైట్ విజిట్ బుకింగ్, హాట్ బయ్యర్‌లను మీ సేల్స్ టీమ్‌కు పంపుతుంది. 3 రోజుల ఉచిత ట్రయల్.",
   "For builders · developers · real estate agents":
     "బిల్డర్‌లు · డెవలపర్‌లు · రియల్ ఎస్టేట్ ఏజెంట్‌ల కోసం",
@@ -1090,4 +1090,7 @@ export const te: Record<string, string> = {
   "All optional — skip anything you like. More detail means sharper replies.": "అన్నీ ఐచ్ఛికమే — కావాలంటే వదిలేయండి. ఎక్కువ వివరాలు ఇస్తే జవాబులు ఇంకా ఖచ్చితంగా ఉంటాయి.",
   "Back": "వెనక్కి",
   "Next": "తర్వాత",
+  "Live in 7–14 days": "7–14 రోజుల్లో లైవ్",
+  "Live in 2–4 weeks (voice agent & integrations)": "2–4 వారాల్లో లైవ్ (వాయిస్ ఏజెంట్ & ఇంటిగ్రేషన్‌లు)",
+  "Timeline in your quotation": "టైమ్‌లైన్ మీ కొటేషన్‌లో",
 };

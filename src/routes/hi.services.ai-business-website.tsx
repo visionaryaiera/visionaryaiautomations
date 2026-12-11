@@ -11,7 +11,7 @@ export const Route = createFileRoute("/hi/services/ai-business-website")({
     localeHead("ai-business-website", "hi", {
       title: translate("hi", service.seoTitle),
       description: translate("hi", service.seoDescription),
-    }),
+    }, { name: service.name, description: service.seoDescription, faq: service.faq }),
   component: () => (
     <LangContext.Provider value="hi">
       <ServicePage service={service} />

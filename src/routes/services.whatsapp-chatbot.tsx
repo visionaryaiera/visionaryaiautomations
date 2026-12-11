@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { getServiceBySlug } from "@/lib/services";
-import { localeLinks, SITE } from "@/lib/seo";
+import { localeLinks, pageSchema, SITE } from "@/lib/seo";
 
 const service = getServiceBySlug("whatsapp-chatbot")!;
 
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/services/whatsapp-chatbot")({
       { property: "og:url", content: `${SITE}/services/whatsapp-chatbot` },
     ],
     links: localeLinks("whatsapp-chatbot", "en"),
+    scripts: pageSchema("whatsapp-chatbot", "en", { name: service.name, description: service.seoDescription, faq: service.faq }),
   }),
   component: () => <ServicePage service={service} />,
 });

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { getServiceBySlug } from "@/lib/services";
-import { localeLinks, SITE } from "@/lib/seo";
+import { localeLinks, pageSchema, SITE } from "@/lib/seo";
 
 const service = getServiceBySlug("ai-video-ads")!;
 
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/services/ai-video-ads")({
       { property: "og:url", content: `${SITE}/services/ai-video-ads` },
     ],
     links: localeLinks("ai-video-ads", "en"),
+    scripts: pageSchema("ai-video-ads", "en", { name: service.name, description: service.seoDescription, faq: service.faq }),
   }),
   component: () => <ServicePage service={service} />,
 });

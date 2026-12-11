@@ -26,9 +26,9 @@ export interface IndustryMeta {
 export const INDUSTRIES: Record<string, IndustryMeta> = {
   clinics: {
     slug: "ai-chatbot-for-clinics-hyderabad",
-    seoTitle: m("AI WhatsApp Chatbot for Clinics & Hospitals in Hyderabad — Visionary AI"),
+    seoTitle: m("AI WhatsApp Chatbot for Clinics in Hyderabad | Visionary AI"),
     seoDescription: m(
-      "AI WhatsApp assistant for clinics, dental and hospitals in Hyderabad: answers fees and timings in Telugu, English & Hindi, books appointments and sends reminders 24/7. Free 3-day trial.",
+      "AI WhatsApp assistant for Hyderabad clinics & hospitals: answers fees and timings in Telugu, English & Hindi, books appointments, sends reminders. Free trial.",
     ),
     kicker: m("For clinics · dental · hospitals · diagnostics"),
     title: m("An AI front desk for your clinic – on WhatsApp, 24/7"),
@@ -94,9 +94,9 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
   },
   realestate: {
     slug: "ai-chatbot-for-real-estate-hyderabad",
-    seoTitle: m("AI WhatsApp Chatbot for Real Estate in Hyderabad — Visionary AI"),
+    seoTitle: m("Real Estate AI WhatsApp Chatbot Hyderabad | Visionary AI"),
     seoDescription: m(
-      "AI WhatsApp assistant for builders and real estate agents in Hyderabad: replies to ad leads in seconds, qualifies budget & BHK, books site visits and routes hot buyers to your sales team. Free 3-day trial.",
+      "AI WhatsApp assistant for Hyderabad builders & agents: replies to ad leads in seconds, qualifies budget & BHK, books site visits. Free 3-day trial.",
     ),
     kicker: m("For builders · developers · real estate agents"),
     title: m("Turn every property enquiry into a site visit – automatically"),

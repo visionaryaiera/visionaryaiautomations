@@ -86,7 +86,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad" },
+      { title: "WhatsApp AI Chatbot Agency in Hyderabad | Visionary AI" },
       {
         name: "description",
         content:
@@ -95,7 +95,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "author", content: "Visionary AI Automations" },
       {
         property: "og:title",
-        content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad",
+        content: "WhatsApp AI Chatbot Agency in Hyderabad | Visionary AI",
       },
       {
         property: "og:description",
@@ -107,7 +107,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Visionary AI Automations — AI Chatbot & WhatsApp Automation Agency in Hyderabad",
+        content: "WhatsApp AI Chatbot Agency in Hyderabad | Visionary AI",
       },
       {
         name: "twitter:description",

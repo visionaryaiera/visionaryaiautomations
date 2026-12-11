@@ -1,6 +1,7 @@
 // Multilingual SEO helpers: locale URLs, hreflang alternates and per-language meta for translated pages.
 // English keeps its existing URLs; Telugu and Hindi live under /te and /hi.
 import type { Lang } from "@/i18n";
+import { translate } from "../i18n/index.ts";
 
 export const SITE = "https://www.visionaryaiautomations.com";
 
@@ -65,12 +66,12 @@ type Meta = { title: string; description: string };
 const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
   home: {
     te: {
-      title: "Visionary AI Automations — హైదరాబాద్ AI చాట్‌బాట్ & WhatsApp ఆటోమేషన్ ఏజెన్సీ",
+      title: "హైదరాబాద్ AI చాట్‌బాట్ & WhatsApp ఏజెన్సీ | Visionary AI",
       description:
         "తెలంగాణ & ఆంధ్రప్రదేశ్ బిజినెస్‌ల కోసం WhatsApp & వెబ్‌సైట్ AI చాట్‌బాట్‌లు, AI వాయిస్ ఏజెంట్లు, బుకింగ్ ఆటోమేషన్, CRM, వెబ్‌సైట్‌లు. 3 రోజుల ఉచిత ట్రయల్.",
     },
     hi: {
-      title: "Visionary AI Automations — हैदराबाद की AI चैटबॉट और WhatsApp ऑटोमेशन एजेंसी",
+      title: "हैदराबाद AI चैटबॉट और WhatsApp एजेंसी | Visionary AI",
       description:
         "बिज़नेस के लिए WhatsApp और वेबसाइट AI चैटबॉट, AI वॉइस एजेंट, बुकिंग ऑटोमेशन, CRM और वेबसाइट। 3 दिन का फ्री ट्रायल।",
     },
@@ -91,7 +92,31 @@ const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
 
 /** head() for a Telugu/Hindi page: translated title/description/OG + canonical + hreflang.
  *  Service and industry pages pass their translated title/description as `meta`. */
-export function localeHead(page: LocalePage, lang: "te" | "hi", meta?: Meta) {
+type SchemaData = { name: string; description: string; faq: { q: string; a: string }[] };
+/** JSON-LD for a service / industry page: Service + FAQPage + BreadcrumbList, in the page's language (same text as shown). */
+export function pageSchema(page: LocalePage, lang: Lang, d: SchemaData) {
+  const tr = (s: string) => (lang === "en" ? s : translate(lang, s));
+  const url = SITE + LOCALE_PATHS[page][lang];
+  const name = tr(d.name).replace(/\s*[|—]\s*Visionary AI.*$/, "");
+  return [
+    {
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "Service", "@id": `${url}#service`, name, description: tr(d.description), url, inLanguage: HREFLANG[lang],
+            serviceType: name, provider: { "@id": `${SITE}/#business` }, areaServed: { "@type": "Country", name: "India" } },
+          { "@type": "FAQPage", "@id": `${url}#faq`, mainEntity: d.faq.map((f) => ({ "@type": "Question", name: tr(f.q), acceptedAnswer: { "@type": "Answer", text: tr(f.a) } })) },
+          { "@type": "BreadcrumbList", itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Visionary AI Automations", item: SITE + LOCALE_PATHS.home[lang] },
+            { "@type": "ListItem", position: 2, name, item: url } ] },
+        ],
+      }),
+    },
+  ];
+}
+
+export function localeHead(page: LocalePage, lang: "te" | "hi", meta?: Meta, schema?: SchemaData) {
   const { title, description } = meta ?? META[page]![lang];
   const url = SITE + LOCALE_PATHS[page][lang];
   return {
@@ -107,5 +132,6 @@ export function localeHead(page: LocalePage, lang: "te" | "hi", meta?: Meta) {
       { name: "twitter:description", content: description },
     ],
     links: localeLinks(page, lang),
+    ...(schema ? { scripts: pageSchema(page, lang, schema) } : {}),
   };
 }

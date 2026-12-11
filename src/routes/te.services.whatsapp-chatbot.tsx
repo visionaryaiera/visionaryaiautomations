@@ -11,7 +11,7 @@ export const Route = createFileRoute("/te/services/whatsapp-chatbot")({
     localeHead("whatsapp-chatbot", "te", {
       title: translate("te", service.seoTitle),
       description: translate("te", service.seoDescription),
-    }),
+    }, { name: service.name, description: service.seoDescription, faq: service.faq }),
   component: () => (
     <LangContext.Provider value="te">
       <ServicePage service={service} />

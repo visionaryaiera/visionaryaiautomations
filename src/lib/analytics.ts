@@ -1,5 +1,5 @@
 // Client-side analytics loader for GA4 + Meta Pixel.
-// IDs are configurable at runtime via /settings/analytics (persisted in
+// IDs are set at build time (VITE_GA4_ID / VITE_META_PIXEL_ID); an old browser override in
 // localStorage) and fall back to VITE_GA4_ID / VITE_META_PIXEL_ID at build time.
 
 export const GA4_STORAGE_KEY = "vaa_ga4_id";

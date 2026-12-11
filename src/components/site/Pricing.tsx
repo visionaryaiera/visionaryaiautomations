@@ -5,6 +5,7 @@ import { WhatsAppButton } from "./WhatsAppButton";
 import { amount, amountUsd, inr, usd } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
+import { PRICE_TERMS } from "@/lib/priceTerms";
 
 type Plan = {
   name: string;
@@ -15,6 +16,8 @@ type Plan = {
   usd: number | null;
   /** true = a monthly support plan applies (amount only in the private quotation) */
   monthly: boolean;
+  /** delivery time, same wording as the FAQ ("7–14 days" / "2–4 weeks") */
+  golive: string;
   perks: string[];
   featured?: boolean;
 };
@@ -27,6 +30,7 @@ const PLANS: Plan[] = [
     setup: amount("starter"),
     usd: amountUsd("starter"),
     monthly: true,
+    golive: m("Live in 7–14 days"),
     perks: [
       m("WhatsApp AI agent, 24/7"),
       m("Telugu, English & Hindi replies"),
@@ -42,6 +46,7 @@ const PLANS: Plan[] = [
     setup: amount("growth"),
     usd: amountUsd("growth"),
     monthly: true,
+    golive: m("Live in 7–14 days"),
     featured: true,
     perks: [
       m("Everything in Starter"),
@@ -59,6 +64,7 @@ const PLANS: Plan[] = [
     setup: amount("pro"),
     usd: amountUsd("pro"),
     monthly: true,
+    golive: m("Live in 2–4 weeks (voice agent & integrations)"),
     perks: [
       m("Everything in Growth"),
       m("AI voice agent + 500 call minutes"),
@@ -74,6 +80,7 @@ const PLANS: Plan[] = [
     setup: null,
     usd: null,
     monthly: false,
+    golive: m("Timeline in your quotation"),
     perks: [
       m("Dedicated team & SLAs"),
       m("Security review"),
@@ -233,6 +240,7 @@ export function Pricing() {
               ) : (
                 <div className="mt-4 text-3xl font-semibold tracking-tight">{t("Custom")}</div>
               )}
+              <p className="mt-2 text-xs font-medium text-accent-cyan">⏱ {t(p.golive)}</p>
               <ul className="mt-6 flex-1 space-y-2 text-sm text-zinc-400">
                 {p.perks.map((it) => (
                   <li key={it} className="flex items-start gap-2">
@@ -282,6 +290,11 @@ export function Pricing() {
           {t("No lock-in. Cancel monthly plans anytime.")}
         </p>
       </div>
+      {(PRICE_TERMS.gst || PRICE_TERMS.payment) && (
+        <p className="mt-3 text-center text-xs text-zinc-500">
+          {[PRICE_TERMS.gst, PRICE_TERMS.payment].filter(Boolean).map((x) => t(x!)).join(" · ")}
+        </p>
+      )}
 
       <div className="mt-12 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
         <table className="w-full min-w-[560px] text-sm">

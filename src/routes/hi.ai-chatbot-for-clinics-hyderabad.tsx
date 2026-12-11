@@ -10,7 +10,7 @@ export const Route = createFileRoute("/hi/ai-chatbot-for-clinics-hyderabad")({
     localeHead("clinics", "hi", {
       title: translate("hi", data.seoTitle),
       description: translate("hi", data.seoDescription),
-    }),
+    }, { name: data.seoTitle, description: data.seoDescription, faq: data.faq }),
   component: () => (
     <LangContext.Provider value="hi">
       <IndustryPage data={data} />

@@ -4,7 +4,7 @@ import { loadAnalytics, getGa4Id, getMetaPixelId } from "@/lib/analytics";
 
 /**
  * Client-only analytics bootstrap. Reads GA4 + Meta Pixel IDs from
- * localStorage (configured via /settings/analytics) and injects the
+ * localStorage (old override) or build env and injects the
  * tracking scripts. Fires page_view on route change.
  */
 export function AnalyticsLoader() {

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServicePage } from "@/components/site/ServicePage";
 import { getServiceBySlug } from "@/lib/services";
-import { localeLinks, SITE } from "@/lib/seo";
+import { localeLinks, pageSchema, SITE } from "@/lib/seo";
 
 const service = getServiceBySlug("voice-agent")!;
 
@@ -19,6 +19,7 @@ export const Route = createFileRoute("/services/voice-agent")({
       { property: "og:url", content: `${SITE}/services/voice-agent` },
     ],
     links: localeLinks("voice-agent", "en"),
+    scripts: pageSchema("voice-agent", "en", { name: service.name, description: service.seoDescription, faq: service.faq }),
   }),
   component: () => <ServicePage service={service} />,
 });
