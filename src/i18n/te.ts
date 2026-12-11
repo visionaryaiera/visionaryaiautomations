@@ -1093,4 +1093,6 @@ export const te: Record<string, string> = {
   "Live in 7–14 days": "7–14 రోజుల్లో లైవ్",
   "Live in 2–4 weeks (voice agent & integrations)": "2–4 వారాల్లో లైవ్ (వాయిస్ ఏజెంట్ & ఇంటిగ్రేషన్‌లు)",
   "Timeline in your quotation": "టైమ్‌లైన్ మీ కొటేషన్‌లో",
+  "Prices exclude GST (18% added on the invoice).": "ధరలకు GST అదనం (ఇన్వాయిస్‌లో 18% కలుపుతాం).",
+  "Payment: 50% advance to start, 50% at go-live.": "చెల్లింపు: మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50%.",
 };

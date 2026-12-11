@@ -1090,4 +1090,6 @@ export const hi: Record<string, string> = {
   "Live in 7–14 days": "7–14 दिनों में लाइव",
   "Live in 2–4 weeks (voice agent & integrations)": "2–4 हफ़्तों में लाइव (वॉइस एजेंट और इंटीग्रेशन)",
   "Timeline in your quotation": "टाइमलाइन आपके कोटेशन में",
+  "Prices exclude GST (18% added on the invoice).": "कीमतों में GST शामिल नहीं (इनवॉइस में 18% जोड़ा जाएगा)।",
+  "Payment: 50% advance to start, 50% at go-live.": "भुगतान: शुरू करने के लिए 50% एडवांस, लाइव होने पर 50%।",
 };

@@ -8,6 +8,7 @@ export const TRANSLATED_FILES = [
   "src/components/site/Landing.tsx",
   "src/components/site/AIShowcase.tsx",
   "src/components/site/Pricing.tsx",
+  "src/lib/priceTerms.ts",
   "src/components/site/WhatsAppButton.tsx",
   "src/routes/trial.tsx",
   "src/components/site/ServicePage.tsx",
