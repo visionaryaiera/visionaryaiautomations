@@ -1290,6 +1290,14 @@ export default function Landing() {
                 +91 94910 71248
               </a>
             </address>
+            {/* Verified facts only (Meta Business verification, Udyam, GST) – no invented badges */}
+            <ul className="mt-4 space-y-1 text-xs text-zinc-500">
+              {[m("Meta-verified business"), m("MSME (Udyam) registered"), m("GST registered")].map((b) => (
+                <li key={b} className="flex items-center gap-1.5">
+                  <span className="text-[#25D366]">✓</span> {t(b)}
+                </li>
+              ))}
+            </ul>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             <FooterCol
@@ -1311,6 +1319,7 @@ export default function Landing() {
                 { l: m("AI for real estate"), h: "/ai-chatbot-for-real-estate-hyderabad" },
                 { l: m("AI for restaurants"), h: "/ai-chatbot-for-restaurants-hyderabad" },
                 { l: m("AI for coaching institutes"), h: "/ai-chatbot-for-coaching-institutes-hyderabad" },
+                { l: m("Guides"), h: "/guides" },
                 { l: m("Free 3-day trial"), h: "/trial" },
               ]}
             />

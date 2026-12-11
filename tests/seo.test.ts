@@ -76,3 +76,16 @@ test("page schema fills {price} placeholders like the page does", async () => {
     assert.ok(!j.includes("{starter}") && j.includes("14,999"), lang);
   }
 });
+
+test("guides: unique slugs, short titles, descriptions ≤ 160, all in the sitemap", async () => {
+  const { GUIDES } = await import("../src/lib/guides.ts");
+  const sm = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  assert.equal(new Set(GUIDES.map((g) => g.slug)).size, GUIDES.length);
+  assert.ok(sm.includes("/guides</loc>"));
+  for (const g of GUIDES) {
+    assert.ok(g.seoTitle.length <= 60, g.seoTitle);
+    assert.ok(g.description.length <= 160, g.slug + " " + g.description.length);
+    assert.ok(sm.includes(`/guides/${g.slug}</loc>`), g.slug);
+    assert.ok(g.faq.length > 0 && g.sections.length > 0);
+  }
+});

@@ -1159,4 +1159,8 @@ export const te: Record<string, string> = {
   "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.": "అవును. మీరు ఇచ్చిన ఫీజులు, బ్యాచ్‌లు, ఆఫర్‌లు మాత్రమే చెబుతుంది; మిగతావి మీ కౌన్సిలర్‌కి వెళ్తాయి.",
   "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.": "అవును – ఉచిత ట్రయల్ తర్వాత అధికారిక Meta API ద్వారా మీ ఇన్‌స్టిట్యూట్ WhatsApp Business నంబర్‌కి కనెక్ట్ చేస్తాం.",
   "AI for coaching institutes": "కోచింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం AI",
+  "Meta-verified business": "Meta వెరిఫైడ్ బిజినెస్",
+  "MSME (Udyam) registered": "MSME (ఉద్యమ్) రిజిస్టర్డ్",
+  "GST registered": "GST రిజిస్టర్డ్",
+  "Guides": "గైడ్‌లు",
 };

@@ -23,6 +23,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as TeIndexRouteImport } from './routes/te.index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
 import { Route as HiIndexRouteImport } from './routes/hi.index'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as TeTrialRouteImport } from './routes/te.trial'
 import { Route as TeAiChatbotForRestaurantsHyderabadRouteImport } from './routes/te.ai-chatbot-for-restaurants-hyderabad'
@@ -39,6 +40,7 @@ import { Route as HiAiChatbotForRestaurantsHyderabadRouteImport } from './routes
 import { Route as HiAiChatbotForRealEstateHyderabadRouteImport } from './routes/hi.ai-chatbot-for-real-estate-hyderabad'
 import { Route as HiAiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/hi.ai-chatbot-for-coaching-institutes-hyderabad'
 import { Route as HiAiChatbotForClinicsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-clinics-hyderabad'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as DemoModuleRouteImport } from './routes/demo.$module'
 import { Route as TeServicesWhatsappChatbotRouteImport } from './routes/te.services.whatsapp-chatbot'
 import { Route as TeServicesVoiceAgentRouteImport } from './routes/te.services.voice-agent'
@@ -123,6 +125,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
 const HiIndexRoute = HiIndexRouteImport.update({
   id: '/hi/',
   path: '/hi/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoIndexRoute = DemoIndexRouteImport.update({
@@ -214,6 +221,11 @@ const HiAiChatbotForClinicsHyderabadRoute =
     path: '/hi/ai-chatbot-for-clinics-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DemoModuleRoute = DemoModuleRouteImport.update({
   id: '/demo/$module',
   path: '/demo/$module',
@@ -287,6 +299,7 @@ export interface FileRoutesByFullPath {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
   '/hi/ai-chatbot-for-coaching-institutes-hyderabad': typeof HiAiChatbotForCoachingInstitutesHyderabadRoute
   '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
@@ -303,6 +316,7 @@ export interface FileRoutesByFullPath {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/te/': typeof TeIndexRoute
@@ -330,6 +344,7 @@ export interface FileRoutesByTo {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
   '/hi/ai-chatbot-for-coaching-institutes-hyderabad': typeof HiAiChatbotForCoachingInstitutesHyderabadRoute
   '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
@@ -346,6 +361,7 @@ export interface FileRoutesByTo {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo': typeof DemoIndexRoute
+  '/guides': typeof GuidesIndexRoute
   '/hi': typeof HiIndexRoute
   '/services': typeof ServicesIndexRoute
   '/te': typeof TeIndexRoute
@@ -374,6 +390,7 @@ export interface FileRoutesById {
   '/thank-you': typeof ThankYouRoute
   '/trial': typeof TrialRoute
   '/demo/$module': typeof DemoModuleRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/hi/ai-chatbot-for-clinics-hyderabad': typeof HiAiChatbotForClinicsHyderabadRoute
   '/hi/ai-chatbot-for-coaching-institutes-hyderabad': typeof HiAiChatbotForCoachingInstitutesHyderabadRoute
   '/hi/ai-chatbot-for-real-estate-hyderabad': typeof HiAiChatbotForRealEstateHyderabadRoute
@@ -390,6 +407,7 @@ export interface FileRoutesById {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
+  '/guides/': typeof GuidesIndexRoute
   '/hi/': typeof HiIndexRoute
   '/services/': typeof ServicesIndexRoute
   '/te/': typeof TeIndexRoute
@@ -419,6 +437,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/guides/$slug'
     | '/hi/ai-chatbot-for-clinics-hyderabad'
     | '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
     | '/hi/ai-chatbot-for-real-estate-hyderabad'
@@ -435,6 +454,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/trial'
     | '/demo/'
+    | '/guides/'
     | '/hi/'
     | '/services/'
     | '/te/'
@@ -462,6 +482,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/guides/$slug'
     | '/hi/ai-chatbot-for-clinics-hyderabad'
     | '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
     | '/hi/ai-chatbot-for-real-estate-hyderabad'
@@ -478,6 +499,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/trial'
     | '/demo'
+    | '/guides'
     | '/hi'
     | '/services'
     | '/te'
@@ -505,6 +527,7 @@ export interface FileRouteTypes {
     | '/thank-you'
     | '/trial'
     | '/demo/$module'
+    | '/guides/$slug'
     | '/hi/ai-chatbot-for-clinics-hyderabad'
     | '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
     | '/hi/ai-chatbot-for-real-estate-hyderabad'
@@ -521,6 +544,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/trial'
     | '/demo/'
+    | '/guides/'
     | '/hi/'
     | '/services/'
     | '/te/'
@@ -549,6 +573,7 @@ export interface RootRouteChildren {
   ThankYouRoute: typeof ThankYouRoute
   TrialRoute: typeof TrialRoute
   DemoModuleRoute: typeof DemoModuleRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   HiAiChatbotForClinicsHyderabadRoute: typeof HiAiChatbotForClinicsHyderabadRoute
   HiAiChatbotForCoachingInstitutesHyderabadRoute: typeof HiAiChatbotForCoachingInstitutesHyderabadRoute
   HiAiChatbotForRealEstateHyderabadRoute: typeof HiAiChatbotForRealEstateHyderabadRoute
@@ -565,6 +590,7 @@ export interface RootRouteChildren {
   TeAiChatbotForRestaurantsHyderabadRoute: typeof TeAiChatbotForRestaurantsHyderabadRoute
   TeTrialRoute: typeof TeTrialRoute
   DemoIndexRoute: typeof DemoIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
   HiIndexRoute: typeof HiIndexRoute
   ServicesIndexRoute: typeof ServicesIndexRoute
   TeIndexRoute: typeof TeIndexRoute
@@ -680,6 +706,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/': {
       id: '/demo/'
       path: '/demo'
@@ -792,6 +825,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiAiChatbotForClinicsHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/$module': {
       id: '/demo/$module'
       path: '/demo/$module'
@@ -886,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   ThankYouRoute: ThankYouRoute,
   TrialRoute: TrialRoute,
   DemoModuleRoute: DemoModuleRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   HiAiChatbotForClinicsHyderabadRoute: HiAiChatbotForClinicsHyderabadRoute,
   HiAiChatbotForCoachingInstitutesHyderabadRoute:
     HiAiChatbotForCoachingInstitutesHyderabadRoute,
@@ -908,6 +949,7 @@ const rootRouteChildren: RootRouteChildren = {
     TeAiChatbotForRestaurantsHyderabadRoute,
   TeTrialRoute: TeTrialRoute,
   DemoIndexRoute: DemoIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
   HiIndexRoute: HiIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
   TeIndexRoute: TeIndexRoute,

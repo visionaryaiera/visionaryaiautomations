@@ -1156,4 +1156,8 @@ export const hi: Record<string, string> = {
   "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.": "हाँ। यह सिर्फ़ आपकी दी हुई फ़ीस, बैच और ऑफ़र बताता है; बाकी सब आपके काउंसलर को जाता है।",
   "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.": "हाँ – फ्री ट्रायल के बाद हम इसे आधिकारिक Meta API से आपके संस्थान के WhatsApp Business नंबर से जोड़ते हैं।",
   "AI for coaching institutes": "कोचिंग संस्थानों के लिए AI",
+  "Meta-verified business": "Meta-वेरिफ़ाइड बिज़नेस",
+  "MSME (Udyam) registered": "MSME (उद्यम) रजिस्टर्ड",
+  "GST registered": "GST रजिस्टर्ड",
+  "Guides": "गाइड",
 };
