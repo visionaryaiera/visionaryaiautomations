@@ -41,7 +41,11 @@ function ThankYouPage() {
     return getServiceByKey(key);
   }, [service]);
 
-  const referenceId = useMemo(() => ref || generateRef(), [ref]);
+  // Made in the browser only (server and browser must render the same text – avoids a hydration error).
+  const [referenceId, setReferenceId] = useState(ref || "");
+  useEffect(() => {
+    if (!ref) setReferenceId(generateRef());
+  }, [ref]);
   const serviceName = meta?.name ?? "General enquiry";
 
   const whatsappUrl = useMemo(() => {
@@ -58,7 +62,7 @@ Please confirm receipt and next steps.`;
   }, [serviceName, business, referenceId]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || !referenceId) return; // wait for the reference – one Lead event only
     try {
       window.gtag?.("event", "form_submit", {
         event_category: "conversion",

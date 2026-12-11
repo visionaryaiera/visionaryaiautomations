@@ -72,11 +72,10 @@ function GuidePage() {
   const { slug } = Route.useParams();
   const g = getGuide(slug)!;
   const more = GUIDES.filter((x) => x.slug !== g.slug);
-  const date = new Date(g.published + "T00:00:00+05:30").toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
+  // Fixed format (no Intl): server and browser must render the exact same text, or React throws a hydration error.
+  const [yy, mm, dd] = g.published.split("-").map(Number);
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const date = `${dd} ${MONTHS[mm - 1]} ${yy}`;
   const midway = Math.min(2, g.sections.length - 1);
   return (
     <GuideLayout>
