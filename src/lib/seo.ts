@@ -10,6 +10,7 @@ export const SITE = "https://www.visionaryaiautomations.com";
 const EN_PATHS = {
   home: "/",
   trial: "/trial",
+  book: "/book",
   "ai-automation": "/services/ai-automation",
   "whatsapp-chatbot": "/services/whatsapp-chatbot",
   "voice-agent": "/services/voice-agent",
@@ -89,6 +90,18 @@ const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
       title: "3 दिन का फ्री AI ट्रायल शुरू करें — Visionary AI Automations",
       description:
         "आपके बिज़नेस पर ट्रेन किया हुआ WhatsApp AI असिस्टेंट 3 दिन फ्री में आज़माएँ। तेलुगु, अंग्रेज़ी और हिंदी में जवाब, अपॉइंटमेंट बुकिंग, 24/7।",
+    },
+  },
+  book: {
+    te: {
+      title: "ఉచిత 10 నిమిషాల కాల్ బుక్ చేయండి — Visionary AI Automations",
+      description:
+        "మీకు వీలైన సమయం ఎంచుకోండి. మా ఎక్స్‌పర్ట్ మీకు కాల్ చేసి, మీ బిజినెస్‌లో AI ఏ పనులు చేయగలదో, ధర ఎంతో స్పష్టంగా చెబుతారు. పూర్తిగా ఉచితం.",
+    },
+    hi: {
+      title: "फ्री 10 मिनट की कॉल बुक करें — Visionary AI Automations",
+      description:
+        "अपनी सुविधा का समय चुनें। हमारे एक्सपर्ट आपको कॉल करके बताएँगे कि AI आपके बिज़नेस में कौन से काम कर सकता है और कीमत क्या होगी। बिल्कुल फ्री।",
     },
   },
 };

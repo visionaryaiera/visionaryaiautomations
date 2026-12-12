@@ -48,6 +48,7 @@ import {
 import { Toaster, toast } from "sonner";
 import heroDashboard from "@/assets/hero-dashboard.jpg";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { BookCallLink } from "./BookCallLink";
 import {
   WHATSAPP_DISPLAY,
   buildWhatsAppUrl,
@@ -545,6 +546,7 @@ export default function Landing() {
                   {t("See pricing")}
                 </a>
               </div>
+              <BookCallLink />
               <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
                 <span className="relative inline-flex size-1.5">
                   <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
@@ -1300,6 +1302,7 @@ export default function Landing() {
                 variant="primary"
                 showReplyNote
               />
+              <BookCallLink />
             </div>
           </div>
         </section>
@@ -1358,6 +1361,7 @@ export default function Landing() {
                 { l: m("AI for coaching institutes"), h: "/ai-chatbot-for-coaching-institutes-hyderabad" },
                 { l: m("Guides"), h: "/guides" },
                 { l: m("Free 3-day trial"), h: "/trial" },
+                { l: m("Book a free call"), h: "/book" },
               ]}
             />
             <FooterCol

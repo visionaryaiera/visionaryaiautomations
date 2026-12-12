@@ -11,6 +11,8 @@ export const TRANSLATED_FILES = [
   "src/lib/priceTerms.ts",
   "src/components/site/WhatsAppButton.tsx",
   "src/routes/trial.tsx",
+  "src/routes/book.tsx",
+  "src/components/site/BookCallLink.tsx",
   "src/components/site/ServicePage.tsx",
   "src/components/site/IndustryPage.tsx",
   "src/lib/services.ts",

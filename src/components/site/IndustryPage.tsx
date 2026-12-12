@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, X, Sparkles } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { BookCallLink } from "./BookCallLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { price } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
@@ -275,6 +276,7 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
             variant="ghost"
           />
         </div>
+        <BookCallLink className="mt-4" />
       </section>
 
       <section className="mx-auto max-w-6xl px-6 py-12">

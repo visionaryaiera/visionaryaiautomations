@@ -43,6 +43,27 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/trial"/>
   </url>
   <url>
+    <loc>https://www.visionaryaiautomations.com/book</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/book"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/book"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/book"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/book"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/te/book</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/book"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/book"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/book"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/book"/>
+  </url>
+  <url>
+    <loc>https://www.visionaryaiautomations.com/hi/book</loc>
+    <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/book"/>
+    <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/book"/>
+    <xhtml:link rel="alternate" hreflang="hi-IN" href="https://www.visionaryaiautomations.com/hi/book"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.visionaryaiautomations.com/book"/>
+  </url>
+  <url>
     <loc>https://www.visionaryaiautomations.com/services/ai-automation</loc>
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.visionaryaiautomations.com/services/ai-automation"/>
     <xhtml:link rel="alternate" hreflang="te-IN" href="https://www.visionaryaiautomations.com/te/services/ai-automation"/>

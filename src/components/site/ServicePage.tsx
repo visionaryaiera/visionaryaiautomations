@@ -10,6 +10,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { BookCallLink } from "./BookCallLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { realFormUrl, trackFormClick } from "@/lib/forms";
 import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
@@ -104,6 +105,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
           <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
         </a>
       </div>
+      <BookCallLink />
       <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500">
         <span className="relative inline-flex size-1.5">
           <span className="absolute inset-0 animate-ping rounded-full bg-[#25D366] opacity-75" />
