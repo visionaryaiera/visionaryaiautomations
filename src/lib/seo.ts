@@ -2,7 +2,7 @@
 // English keeps its existing URLs; Telugu and Hindi live under /te and /hi.
 import type { Lang } from "@/i18n";
 import { translate } from "../i18n/index.ts";
-import { price } from "./pricing.ts";
+import { PRICES, price } from "./pricing.ts";
 
 export const SITE = "https://www.visionaryaiautomations.com";
 
@@ -147,6 +147,22 @@ export function pageSchema(page: LocalePage, lang: Lang, d: SchemaData) {
       }),
     },
   ];
+}
+
+/** JSON-LD for the pricing page: owner-approved list prices (GST extra), so search engines can show them. */
+export function pricingSchema(lang: Lang) {
+  const url = SITE + LOCALE_PATHS.pricing[lang];
+  const offers = Object.values(PRICES)
+    .filter((p) => p.amount !== null)
+    .map((p) => {
+      const amt = p.amount as number;
+      const spec: Record<string, unknown> = { "@type": p.kind === "setup" ? "PriceSpecification" : "UnitPriceSpecification", priceCurrency: "INR", valueAddedTaxIncluded: false };
+      if (p.type === "starting") spec.minPrice = amt; else spec.price = amt;
+      if (p.kind === "monthly") spec.referenceQuantity = { "@type": "QuantitativeValue", value: 1, unitCode: "MON" };
+      return { "@type": "Offer", name: p.label, priceCurrency: "INR", ...(p.type === "starting" ? {} : { price: amt }), priceSpecification: spec,
+        url, seller: { "@id": `${SITE}/#business` } };
+    });
+  return [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "OfferCatalog", "@id": `${url}#prices`, name: "Visionary AI Automations – pricing", url, inLanguage: HREFLANG[lang], itemListElement: offers }) }];
 }
 
 export function localeHead(page: LocalePage, lang: "te" | "hi", meta?: Meta, schema?: SchemaData) {

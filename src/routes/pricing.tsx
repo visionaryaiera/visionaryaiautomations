@@ -4,7 +4,7 @@ import { QuoteBuilder } from "@/components/site/QuoteBuilder";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { LocaleRedirect } from "@/components/site/LocaleRedirect";
 import { useLang, useT } from "@/i18n";
-import { LOCALE_PATHS, localeLinks } from "@/lib/seo";
+import { LOCALE_PATHS, localeLinks, pricingSchema } from "@/lib/seo";
 
 const PAGE_URL = "https://www.visionaryaiautomations.com/pricing";
 const TITLE = "Pricing & Quote Builder — Visionary AI Automations";
@@ -21,6 +21,7 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:type", content: "website" },
     ],
     links: localeLinks("pricing", "en"),
+    scripts: pricingSchema("en"),
   }),
   component: () => (
     <>
