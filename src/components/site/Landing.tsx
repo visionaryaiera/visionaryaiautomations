@@ -485,12 +485,8 @@ export default function Landing() {
           <div className="pointer-events-none absolute top-20 right-0 -z-10 h-72 w-72 rounded-full bg-accent-cyan/10 blur-[120px]" />
 
           <div className="mx-auto max-w-6xl px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-              className="flex justify-center"
-            >
+            {/* CSS entrance (no JS needed): visible as soon as the HTML paints, even on slow mobile data */}
+            <div className="flex justify-center animate-fade-up">
               <span className="inline-flex items-center gap-2 rounded-full border border-accent-blue/20 bg-accent-blue/5 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.2em] text-accent-cyan">
                 <span className="relative inline-flex size-1.5">
                   <span className="absolute inset-0 animate-ping rounded-full bg-accent-cyan opacity-75" />
@@ -498,7 +494,7 @@ export default function Landing() {
                 </span>
                 {t("Hyderabad · Telugu · English · Hindi")}
               </span>
-            </motion.div>
+            </div>
 
             {/* No entrance animation: the hero heading is the LCP element, so it must paint with the HTML. */}
             <motion.h1
@@ -520,12 +516,7 @@ export default function Landing() {
               )}
             </motion.p>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              className="mt-10 flex flex-col items-center gap-4"
-            >
+            <div className="mt-10 flex flex-col items-center gap-4 animate-fade-up" style={{ animationDelay: "0.15s" }}>
               <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:justify-center">
                 <Link
                   to={lp("/trial")}
@@ -554,16 +545,11 @@ export default function Landing() {
                 </span>
                 {t("Typically replies within minutes")}
               </span>
-            </motion.div>
+            </div>
           </div>
 
           {/* Dashboard visual */}
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-20 px-4"
-          >
+          <div className="mt-20 px-4 animate-fade-up" style={{ animationDelay: "0.25s" }}>
             <div className="mx-auto max-w-5xl">
               <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-surface glow-blue">
                 <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-accent-blue/60 to-transparent" />
@@ -578,7 +564,7 @@ export default function Landing() {
                 />
               </div>
             </div>
-          </motion.div>
+          </div>
         </section>
 
         {/* Trust Bar */}
