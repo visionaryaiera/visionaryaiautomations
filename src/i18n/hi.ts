@@ -130,8 +130,8 @@ export const hi: Record<string, string> = {
   "That's what the free strategy call is for. We map your workflows and identify the top 3 highest-ROI automations.":
     "इसीलिए फ्री स्ट्रेटेजी कॉल है। हम आपका काम समझकर सबसे ज़्यादा फ़ायदा देने वाले टॉप 3 ऑटोमेशन बताते हैं।",
   "How do payments work?": "पेमेंट कैसे होता है?",
-  "One-time setup paid upfront (UPI or bank transfer), then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.":
-    "एक बार का सेटअप पहले (UPI या बैंक ट्रांसफ़र), फिर छोटा मासिक प्लान — हर महीने या सालाना। कोई लॉक-इन नहीं। इनवॉइस मिलता है।",
+  "Setup: 50% advance to start, 50% at go-live (UPI or bank transfer). Then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.":
+    "सेटअप: शुरू करने के लिए 50% एडवांस, लाइव होने पर 50% (UPI या बैंक ट्रांसफ़र)। फिर छोटा मासिक प्लान — हर महीने या सालाना। कोई लॉक-इन नहीं। इनवॉइस मिलता है।",
   // hero & misc
   "Please add your name and phone.": "कृपया अपना नाम और फ़ोन नंबर डालें।",
   "Opening WhatsApp — we reply within minutes.":

@@ -131,8 +131,8 @@ export const te: Record<string, string> = {
   "That's what the free strategy call is for. We map your workflows and identify the top 3 highest-ROI automations.":
     "అందుకే ఉచిత స్ట్రాటజీ కాల్. మీ పని విధానం చూసి, ఎక్కువ లాభం ఇచ్చే టాప్ 3 ఆటోమేషన్‌లు చెబుతాం.",
   "How do payments work?": "పేమెంట్ ఎలా?",
-  "One-time setup paid upfront (UPI or bank transfer), then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.":
-    "ఒకేసారి సెటప్ ఫీజు ముందుగా (UPI లేదా బ్యాంక్ ట్రాన్స్‌ఫర్), తర్వాత చిన్న నెలవారీ ప్లాన్ — నెలకు లేదా సంవత్సరానికి. లాక్-ఇన్ లేదు. ఇన్‌వాయిస్ ఇస్తాం.",
+  "Setup: 50% advance to start, 50% at go-live (UPI or bank transfer). Then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.":
+    "సెటప్: మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50% (UPI లేదా బ్యాంక్ ట్రాన్స్‌ఫర్). తర్వాత చిన్న నెలవారీ ప్లాన్ — నెలకు లేదా సంవత్సరానికి. లాక్-ఇన్ లేదు. ఇన్‌వాయిస్ ఇస్తాం.",
   // hero & misc
   "Please add your name and phone.": "దయచేసి మీ పేరు, ఫోన్ నంబర్ ఇవ్వండి.",
   "Opening WhatsApp — we reply within minutes.": "WhatsApp తెరుస్తున్నాం — నిమిషాల్లో జవాబిస్తాం.",

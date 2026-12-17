@@ -323,7 +323,7 @@ const faqs = [
   {
     q: m("How do payments work?"),
     a: m(
-      "One-time setup paid upfront (UPI or bank transfer), then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.",
+      "Setup: 50% advance to start, 50% at go-live (UPI or bank transfer). Then a small monthly plan, billed monthly or yearly. No lock-in. Invoice provided.",
     ),
   },
 ];
