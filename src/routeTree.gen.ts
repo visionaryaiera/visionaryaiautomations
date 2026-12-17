@@ -13,6 +13,7 @@ import { Route as TrialRouteImport } from './routes/trial'
 import { Route as ThankYouRouteImport } from './routes/thank-you'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as MyTrialRouteImport } from './routes/my-trial'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as AiChatbotForRestaurantsHyderabadRouteImport } from './routes/ai-chatbot-for-restaurants-hyderabad'
@@ -74,6 +75,11 @@ const TermsRoute = TermsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyTrialRoute = MyTrialRouteImport.update({
@@ -313,6 +319,7 @@ export interface FileRoutesByFullPath {
   '/ai-chatbot-for-restaurants-hyderabad': typeof AiChatbotForRestaurantsHyderabadRoute
   '/book': typeof BookRoute
   '/my-trial': typeof MyTrialRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -361,6 +368,7 @@ export interface FileRoutesByTo {
   '/ai-chatbot-for-restaurants-hyderabad': typeof AiChatbotForRestaurantsHyderabadRoute
   '/book': typeof BookRoute
   '/my-trial': typeof MyTrialRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -410,6 +418,7 @@ export interface FileRoutesById {
   '/ai-chatbot-for-restaurants-hyderabad': typeof AiChatbotForRestaurantsHyderabadRoute
   '/book': typeof BookRoute
   '/my-trial': typeof MyTrialRoute
+  '/pricing': typeof PricingRoute
   '/privacy': typeof PrivacyRoute
   '/terms': typeof TermsRoute
   '/thank-you': typeof ThankYouRoute
@@ -460,6 +469,7 @@ export interface FileRouteTypes {
     | '/ai-chatbot-for-restaurants-hyderabad'
     | '/book'
     | '/my-trial'
+    | '/pricing'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -508,6 +518,7 @@ export interface FileRouteTypes {
     | '/ai-chatbot-for-restaurants-hyderabad'
     | '/book'
     | '/my-trial'
+    | '/pricing'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -556,6 +567,7 @@ export interface FileRouteTypes {
     | '/ai-chatbot-for-restaurants-hyderabad'
     | '/book'
     | '/my-trial'
+    | '/pricing'
     | '/privacy'
     | '/terms'
     | '/thank-you'
@@ -605,6 +617,7 @@ export interface RootRouteChildren {
   AiChatbotForRestaurantsHyderabadRoute: typeof AiChatbotForRestaurantsHyderabadRoute
   BookRoute: typeof BookRoute
   MyTrialRoute: typeof MyTrialRoute
+  PricingRoute: typeof PricingRoute
   PrivacyRoute: typeof PrivacyRoute
   TermsRoute: typeof TermsRoute
   ThankYouRoute: typeof ThankYouRoute
@@ -673,6 +686,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-trial': {
@@ -982,6 +1002,7 @@ const rootRouteChildren: RootRouteChildren = {
   AiChatbotForRestaurantsHyderabadRoute: AiChatbotForRestaurantsHyderabadRoute,
   BookRoute: BookRoute,
   MyTrialRoute: MyTrialRoute,
+  PricingRoute: PricingRoute,
   PrivacyRoute: PrivacyRoute,
   TermsRoute: TermsRoute,
   ThankYouRoute: ThankYouRoute,
