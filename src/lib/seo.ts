@@ -12,6 +12,7 @@ const EN_PATHS = {
   trial: "/trial",
   book: "/book",
   pricing: "/pricing",
+  terms: "/terms",
   "ai-automation": "/services/ai-automation",
   "whatsapp-chatbot": "/services/whatsapp-chatbot",
   "voice-agent": "/services/voice-agent",
@@ -69,6 +70,10 @@ export function localeLinks(page: LocalePage, lang: Lang) {
 
 type Meta = { title: string; description: string };
 const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
+  terms: {
+    te: { title: "సేవా నిబంధనలు — Visionary AI Automations", description: "Visionary AI Automations వెబ్‌సైట్, సేవల నిబంధనలు: చెల్లింపులు, క్యాన్సిలేషన్, రీఫండ్ పాలసీ." },
+    hi: { title: "सेवा की शर्तें — Visionary AI Automations", description: "Visionary AI Automations वेबसाइट और सेवाओं की शर्तें: भुगतान, कैंसलेशन और रिफंड नीति." },
+  },
   pricing: {
     te: {
       title: "ధరలు & కోట్ బిల్డర్ — Visionary AI Automations",

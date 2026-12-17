@@ -28,6 +28,7 @@ import { Route as HiIndexRouteImport } from './routes/hi.index'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
 import { Route as TeTrialRouteImport } from './routes/te.trial'
+import { Route as TeTermsRouteImport } from './routes/te.terms'
 import { Route as TePricingRouteImport } from './routes/te.pricing'
 import { Route as TeBookRouteImport } from './routes/te.book'
 import { Route as TeAiChatbotForRestaurantsHyderabadRouteImport } from './routes/te.ai-chatbot-for-restaurants-hyderabad'
@@ -40,6 +41,7 @@ import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-vid
 import { Route as ServicesAiBusinessWebsiteRouteImport } from './routes/services.ai-business-website'
 import { Route as ServicesAiAutomationRouteImport } from './routes/services.ai-automation'
 import { Route as HiTrialRouteImport } from './routes/hi.trial'
+import { Route as HiTermsRouteImport } from './routes/hi.terms'
 import { Route as HiPricingRouteImport } from './routes/hi.pricing'
 import { Route as HiBookRouteImport } from './routes/hi.book'
 import { Route as HiAiChatbotForRestaurantsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-restaurants-hyderabad'
@@ -158,6 +160,11 @@ const TeTrialRoute = TeTrialRouteImport.update({
   path: '/te/trial',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TeTermsRoute = TeTermsRouteImport.update({
+  id: '/te/terms',
+  path: '/te/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TePricingRoute = TePricingRouteImport.update({
   id: '/te/pricing',
   path: '/te/pricing',
@@ -221,6 +228,11 @@ const ServicesAiAutomationRoute = ServicesAiAutomationRouteImport.update({
 const HiTrialRoute = HiTrialRouteImport.update({
   id: '/hi/trial',
   path: '/hi/trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiTermsRoute = HiTermsRouteImport.update({
+  id: '/hi/terms',
+  path: '/hi/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HiPricingRoute = HiPricingRouteImport.update({
@@ -344,6 +356,7 @@ export interface FileRoutesByFullPath {
   '/hi/ai-chatbot-for-restaurants-hyderabad': typeof HiAiChatbotForRestaurantsHyderabadRoute
   '/hi/book': typeof HiBookRoute
   '/hi/pricing': typeof HiPricingRoute
+  '/hi/terms': typeof HiTermsRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -356,6 +369,7 @@ export interface FileRoutesByFullPath {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/book': typeof TeBookRoute
   '/te/pricing': typeof TePricingRoute
+  '/te/terms': typeof TeTermsRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -395,6 +409,7 @@ export interface FileRoutesByTo {
   '/hi/ai-chatbot-for-restaurants-hyderabad': typeof HiAiChatbotForRestaurantsHyderabadRoute
   '/hi/book': typeof HiBookRoute
   '/hi/pricing': typeof HiPricingRoute
+  '/hi/terms': typeof HiTermsRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -407,6 +422,7 @@ export interface FileRoutesByTo {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/book': typeof TeBookRoute
   '/te/pricing': typeof TePricingRoute
+  '/te/terms': typeof TeTermsRoute
   '/te/trial': typeof TeTrialRoute
   '/demo': typeof DemoIndexRoute
   '/guides': typeof GuidesIndexRoute
@@ -447,6 +463,7 @@ export interface FileRoutesById {
   '/hi/ai-chatbot-for-restaurants-hyderabad': typeof HiAiChatbotForRestaurantsHyderabadRoute
   '/hi/book': typeof HiBookRoute
   '/hi/pricing': typeof HiPricingRoute
+  '/hi/terms': typeof HiTermsRoute
   '/hi/trial': typeof HiTrialRoute
   '/services/ai-automation': typeof ServicesAiAutomationRoute
   '/services/ai-business-website': typeof ServicesAiBusinessWebsiteRoute
@@ -459,6 +476,7 @@ export interface FileRoutesById {
   '/te/ai-chatbot-for-restaurants-hyderabad': typeof TeAiChatbotForRestaurantsHyderabadRoute
   '/te/book': typeof TeBookRoute
   '/te/pricing': typeof TePricingRoute
+  '/te/terms': typeof TeTermsRoute
   '/te/trial': typeof TeTrialRoute
   '/demo/': typeof DemoIndexRoute
   '/guides/': typeof GuidesIndexRoute
@@ -500,6 +518,7 @@ export interface FileRouteTypes {
     | '/hi/ai-chatbot-for-restaurants-hyderabad'
     | '/hi/book'
     | '/hi/pricing'
+    | '/hi/terms'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -512,6 +531,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/book'
     | '/te/pricing'
+    | '/te/terms'
     | '/te/trial'
     | '/demo/'
     | '/guides/'
@@ -551,6 +571,7 @@ export interface FileRouteTypes {
     | '/hi/ai-chatbot-for-restaurants-hyderabad'
     | '/hi/book'
     | '/hi/pricing'
+    | '/hi/terms'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -563,6 +584,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/book'
     | '/te/pricing'
+    | '/te/terms'
     | '/te/trial'
     | '/demo'
     | '/guides'
@@ -602,6 +624,7 @@ export interface FileRouteTypes {
     | '/hi/ai-chatbot-for-restaurants-hyderabad'
     | '/hi/book'
     | '/hi/pricing'
+    | '/hi/terms'
     | '/hi/trial'
     | '/services/ai-automation'
     | '/services/ai-business-website'
@@ -614,6 +637,7 @@ export interface FileRouteTypes {
     | '/te/ai-chatbot-for-restaurants-hyderabad'
     | '/te/book'
     | '/te/pricing'
+    | '/te/terms'
     | '/te/trial'
     | '/demo/'
     | '/guides/'
@@ -654,6 +678,7 @@ export interface RootRouteChildren {
   HiAiChatbotForRestaurantsHyderabadRoute: typeof HiAiChatbotForRestaurantsHyderabadRoute
   HiBookRoute: typeof HiBookRoute
   HiPricingRoute: typeof HiPricingRoute
+  HiTermsRoute: typeof HiTermsRoute
   HiTrialRoute: typeof HiTrialRoute
   ServicesAiAutomationRoute: typeof ServicesAiAutomationRoute
   ServicesAiBusinessWebsiteRoute: typeof ServicesAiBusinessWebsiteRoute
@@ -666,6 +691,7 @@ export interface RootRouteChildren {
   TeAiChatbotForRestaurantsHyderabadRoute: typeof TeAiChatbotForRestaurantsHyderabadRoute
   TeBookRoute: typeof TeBookRoute
   TePricingRoute: typeof TePricingRoute
+  TeTermsRoute: typeof TeTermsRoute
   TeTrialRoute: typeof TeTrialRoute
   DemoIndexRoute: typeof DemoIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
@@ -819,6 +845,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TeTrialRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/te/terms': {
+      id: '/te/terms'
+      path: '/te/terms'
+      fullPath: '/te/terms'
+      preLoaderRoute: typeof TeTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/te/pricing': {
       id: '/te/pricing'
       path: '/te/pricing'
@@ -901,6 +934,13 @@ declare module '@tanstack/react-router' {
       path: '/hi/trial'
       fullPath: '/hi/trial'
       preLoaderRoute: typeof HiTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/terms': {
+      id: '/hi/terms'
+      path: '/hi/terms'
+      fullPath: '/hi/terms'
+      preLoaderRoute: typeof HiTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hi/pricing': {
@@ -1058,6 +1098,7 @@ const rootRouteChildren: RootRouteChildren = {
     HiAiChatbotForRestaurantsHyderabadRoute,
   HiBookRoute: HiBookRoute,
   HiPricingRoute: HiPricingRoute,
+  HiTermsRoute: HiTermsRoute,
   HiTrialRoute: HiTrialRoute,
   ServicesAiAutomationRoute: ServicesAiAutomationRoute,
   ServicesAiBusinessWebsiteRoute: ServicesAiBusinessWebsiteRoute,
@@ -1073,6 +1114,7 @@ const rootRouteChildren: RootRouteChildren = {
     TeAiChatbotForRestaurantsHyderabadRoute,
   TeBookRoute: TeBookRoute,
   TePricingRoute: TePricingRoute,
+  TeTermsRoute: TeTermsRoute,
   TeTrialRoute: TeTrialRoute,
   DemoIndexRoute: DemoIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
