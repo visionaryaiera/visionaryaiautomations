@@ -1231,4 +1231,6 @@ export const hi: Record<string, string> = {
   "One-time setup · monthly support plan is in your quotation": "एक बार सेटअप · मासिक सपोर्ट प्लान आपके कोटेशन में",
   "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.": "साफ़ शुरुआती कीमतें, कोई छिपा शुल्क नहीं। नीचे पैकेज चुनें या अपना अनुमान बनाएँ।",
   "Need more than one service? Build your quote →": "एक से ज़्यादा सेवाएँ चाहिए? अपना कोटेशन बनाएँ →",
+  "Compare all features": "सभी फ़ीचर्स की तुलना करें",
+  more: "और",
 };

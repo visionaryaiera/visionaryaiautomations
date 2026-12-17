@@ -135,6 +135,7 @@ declare global {
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
+    vaiTrack?: (name: string, props?: Record<string, unknown>) => void;
   }
 }
 

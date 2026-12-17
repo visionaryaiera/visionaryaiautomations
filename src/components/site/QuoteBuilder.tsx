@@ -80,11 +80,14 @@ export function QuoteBuilder() {
   const t = quoteTotals(sel);
   const tr = useT(), lang = useLang(); // UI text in the page language; service names and the WhatsApp message stay English (the bot reads it)
 
-  const toggle = (x: Item) => setPicked((cur) => {
-    if (cur.includes(x.id)) return cur.filter((i) => i !== x.id);
-    const rest = x.exclusive ? cur.filter((i) => byId.get(i)?.exclusive !== x.exclusive) : cur; // one WhatsApp AI package only
-    return [...rest, x.id];
-  });
+  const toggle = (x: Item) => {
+    if (!picked.includes(x.id)) window.vaiTrack?.("CTA_Click", { cta: "quote_add", label: x.id.slice(0, 60) }); // which services people try (no personal data)
+    setPicked((cur) => {
+      if (cur.includes(x.id)) return cur.filter((i) => i !== x.id);
+      const rest = x.exclusive ? cur.filter((i) => byId.get(i)?.exclusive !== x.exclusive) : cur; // one WhatsApp AI package only
+      return [...rest, x.id];
+    });
+  };
   const priceText = (x: Item) => (x.price === null ? "Custom quote" : `${x.starting ? "from " : ""}${inr(x.price)}${x.billing === "monthly" ? "/month" : ""}`);
   // Telugu/Hindi put "from" after the amount ("₹2,999 నుండి" / "₹2,999 से")
   const shownPrice = (x: Item) => {
@@ -114,7 +117,8 @@ export function QuoteBuilder() {
               <div className="flex items-start justify-between gap-2"><h3 className="font-semibold text-white">{x.name}</h3>{x.recommended && <span className="rounded-full bg-accent-cyan/15 px-2 py-0.5 text-[11px] text-accent-cyan">{tr("Recommended")}</span>}</div>
               <p className="mt-1 text-xs text-zinc-500">{tr(x.group)}</p>
               <p className="mt-3 text-2xl font-semibold text-white">{shownPrice(x)}</p>
-              {x.includes && x.includes.length > 0 && <ul className="mt-3 space-y-1 text-sm text-zinc-300">{x.includes.slice(0, 6).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan" />{i}</li>)}</ul>}
+              {x.includes && x.includes.length > 0 && <ul className="mt-3 space-y-1 text-sm text-zinc-300">{x.includes.slice(0, 3).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan" />{i}</li>)}</ul>}
+              {x.includes && x.includes.length > 3 && <details className="mt-1 text-sm text-zinc-300"><summary className="cursor-pointer list-none text-xs text-accent-cyan [&::-webkit-details-marker]:hidden">+{x.includes.length - 3} {tr("more")}</summary><ul className="mt-1 space-y-1">{x.includes.slice(3).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan" />{i}</li>)}</ul></details>}
               {x.excludes && x.excludes.length > 0 && <p className="mt-3 text-xs text-amber-200/80">{tr("Not included:")} {x.excludes.join(" · ")}</p>}
               {(x.delivery || Number.isInteger(x.revisions)) && <p className="mt-2 text-xs text-zinc-500">{[x.delivery && `${tr("Delivery:")} ${x.delivery}`, Number.isInteger(x.revisions) && `${x.revisions} ${tr(x.revisions === 1 ? "revision round" : "revision rounds")}`].filter(Boolean).join(" · ")}</p>}
             </div>
@@ -157,7 +161,7 @@ export function QuoteBuilder() {
               <p className="mt-3 text-[11px] leading-relaxed text-zinc-500">
                 {[tr("Estimate only – not a binding quotation."), t.starting ? tr("\"from\" prices depend on scope.") : "", t.needsQuote ? tr("Custom items are priced in your quotation.") : "", tr("Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.")].filter(Boolean).join(" ")}
               </p>
-              <a href={`${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer"
+              <a href={`${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer" data-track={`Quote Builder: ${sel.length} item(s)`}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-accent-cyan px-4 py-3 text-sm font-semibold text-black hover:opacity-90">
                 <MessageCircle className="h-4 w-4" /> {tr("Get formal quotation on WhatsApp")}
               </a>

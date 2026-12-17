@@ -1234,4 +1234,6 @@ export const te: Record<string, string> = {
   "One-time setup · monthly support plan is in your quotation": "ఒకసారి సెటప్ · నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో",
   "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.": "స్పష్టమైన ప్రారంభ ధరలు, దాచిన ఛార్జీలు లేవు. కింద ప్యాకేజీ ఎంచుకోండి, లేదా మీ సొంత అంచనా చూడండి.",
   "Need more than one service? Build your quote →": "ఒకటి కంటే ఎక్కువ సేవలు కావాలా? మీ కొటేషన్ అంచనా చూడండి →",
+  "Compare all features": "అన్ని ఫీచర్లను పోల్చండి",
+  more: "ఇంకా",
 };

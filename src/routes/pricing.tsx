@@ -40,7 +40,7 @@ export function PricingPage() {
         <h1 className="mt-6 text-4xl font-semibold tracking-tight">{t("Pricing")}</h1>
         <p className="mt-3 max-w-2xl text-zinc-400">{t("Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.")}</p>
       </div>
-      <div className="mx-auto max-w-6xl px-6 py-12"><Pricing /></div>
+      <div className="mx-auto max-w-6xl px-6 py-12" data-track-section="pricing"><Pricing /></div>
       <QuoteBuilder />
     </main>
   );

@@ -301,7 +301,11 @@ export function Pricing() {
         </a>
       </p>
 
-      <div className="mt-12 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
+      <details className="group mt-12" data-track="Compare all features">
+        <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-zinc-300 hover:border-white/25 [&::-webkit-details-marker]:hidden">
+          {t("Compare all features")} <span className="transition group-open:rotate-180">▾</span>
+        </summary>
+      <div className="mt-6 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="border-b border-white/5 text-left">
@@ -331,6 +335,7 @@ export function Pricing() {
           </tbody>
         </table>
       </div>
+      </details>
 
       <Roi />
     </div>
