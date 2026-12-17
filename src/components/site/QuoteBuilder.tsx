@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Check, Calculator, MessageCircle } from "lucide-react";
 import { PRICES, inr } from "@/lib/pricing";
 import { WHATSAPP_BASE } from "@/lib/whatsapp";
+import { useLang, useT } from "@/i18n";
 
 // Smart Quote Builder: an ESTIMATE from public prices only. Live packages come from pricing.ts (owner-approved);
 // extra services come from the CRM catalog – only items the owner has PUBLISHED (no internal costs ever reach here).
@@ -77,6 +78,7 @@ export function QuoteBuilder() {
   const byId = useMemo(() => new Map(all.map((x) => [x.id, x])), [all]);
   const sel = picked.map((id) => byId.get(id)).filter(Boolean) as Item[];
   const t = quoteTotals(sel);
+  const tr = useT(), lang = useLang(); // UI text in the page language; service names and the WhatsApp message stay English (the bot reads it)
 
   const toggle = (x: Item) => setPicked((cur) => {
     if (cur.includes(x.id)) return cur.filter((i) => i !== x.id);
@@ -84,6 +86,12 @@ export function QuoteBuilder() {
     return [...rest, x.id];
   });
   const priceText = (x: Item) => (x.price === null ? "Custom quote" : `${x.starting ? "from " : ""}${inr(x.price)}${x.billing === "monthly" ? "/month" : ""}`);
+  // Telugu/Hindi put "from" after the amount ("₹2,999 నుండి" / "₹2,999 से")
+  const shownPrice = (x: Item) => {
+    if (x.price === null) return tr("Custom quote");
+    const amt = `${inr(x.price)}${x.billing === "monthly" ? tr("/month") : ""}`;
+    return !x.starting ? amt : lang === "en" ? `from ${amt}` : `${amt} ${tr("from")}`;
+  };
   const waText = [
     "Hi! I'd like a formal quotation for:",
     ...t.lines.map((l) => `• ${l.name}${l.covered ? " (in kit)" : l.priced ? ` – ${priceText(l)}` : " – custom quote"}`),
@@ -95,20 +103,20 @@ export function QuoteBuilder() {
     <section id="quote" className="mx-auto max-w-6xl px-6 py-16">
       <div className="flex items-center gap-3">
         <Calculator className="h-6 w-6 text-accent-cyan" />
-        <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Build your quote</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">{tr("Build your quote")}</h2>
       </div>
-      <p className="mt-2 max-w-2xl text-sm text-zinc-400">Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.</p>
+      <p className="mt-2 max-w-2xl text-sm text-zinc-400">{tr("Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.")}</p>
 
       {pub.items.length > 0 && (
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {catalogItems(pub.items, pub.categories).map((x) => (
             <div key={x.id} className={`rounded-2xl border p-5 ${x.recommended ? "border-accent-cyan/60" : "border-white/10"} bg-white/[0.03]`}>
-              <div className="flex items-start justify-between gap-2"><h3 className="font-semibold text-white">{x.name}</h3>{x.recommended && <span className="rounded-full bg-accent-cyan/15 px-2 py-0.5 text-[11px] text-accent-cyan">Recommended</span>}</div>
-              <p className="mt-1 text-xs text-zinc-500">{x.group}</p>
-              <p className="mt-3 text-2xl font-semibold text-white">{priceText(x)}</p>
+              <div className="flex items-start justify-between gap-2"><h3 className="font-semibold text-white">{x.name}</h3>{x.recommended && <span className="rounded-full bg-accent-cyan/15 px-2 py-0.5 text-[11px] text-accent-cyan">{tr("Recommended")}</span>}</div>
+              <p className="mt-1 text-xs text-zinc-500">{tr(x.group)}</p>
+              <p className="mt-3 text-2xl font-semibold text-white">{shownPrice(x)}</p>
               {x.includes && x.includes.length > 0 && <ul className="mt-3 space-y-1 text-sm text-zinc-300">{x.includes.slice(0, 6).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan" />{i}</li>)}</ul>}
-              {x.excludes && x.excludes.length > 0 && <p className="mt-3 text-xs text-amber-200/80">Not included: {x.excludes.join(" · ")}</p>}
-              {(x.delivery || Number.isInteger(x.revisions)) && <p className="mt-2 text-xs text-zinc-500">{[x.delivery && `Delivery: ${x.delivery}`, Number.isInteger(x.revisions) && `${x.revisions} revision round${x.revisions === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}</p>}
+              {x.excludes && x.excludes.length > 0 && <p className="mt-3 text-xs text-amber-200/80">{tr("Not included:")} {x.excludes.join(" · ")}</p>}
+              {(x.delivery || Number.isInteger(x.revisions)) && <p className="mt-2 text-xs text-zinc-500">{[x.delivery && `${tr("Delivery:")} ${x.delivery}`, Number.isInteger(x.revisions) && `${x.revisions} ${tr(x.revisions === 1 ? "revision round" : "revision rounds")}`].filter(Boolean).join(" · ")}</p>}
             </div>
           ))}
         </div>
@@ -118,15 +126,15 @@ export function QuoteBuilder() {
         <div className="space-y-6">
           {groups.map((g) => (
             <div key={g}>
-              <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{g}</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500">{tr(g)}</h3>
               <div className="mt-2 grid gap-2 sm:grid-cols-2">
                 {all.filter((x) => x.group === g).map((x) => {
                   const on = picked.includes(x.id), covered = t.lines.find((l) => l.id === x.id)?.covered;
                   return (
                     <button key={x.id} type="button" onClick={() => toggle(x)} aria-pressed={on}
                       className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition ${on ? "border-accent-cyan bg-accent-cyan/10" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
-                      <span><span className="block text-sm font-medium text-white">{x.name}</span>{x.note && <span className="mt-0.5 block text-[11px] text-zinc-500">{x.note}</span>}{x.excludes?.some((e) => /monthly/i.test(e)) && <span className="mt-0.5 block text-[11px] text-amber-200/80">{x.excludes.find((e) => /monthly/i.test(e))}</span>}{covered && <span className="mt-0.5 block text-[11px] text-accent-cyan">Included in your kit</span>}</span>
-                      <span className="shrink-0 text-sm text-zinc-300">{priceText(x)}</span>
+                      <span><span className="block text-sm font-medium text-white">{x.name}</span>{x.note && <span className="mt-0.5 block text-[11px] text-zinc-500">{tr(x.note)}</span>}{x.excludes?.some((e) => /monthly/i.test(e)) && <span className="mt-0.5 block text-[11px] text-amber-200/80">{x.excludes.find((e) => /monthly/i.test(e))}</span>}{covered && <span className="mt-0.5 block text-[11px] text-accent-cyan">{tr("Included in your kit")}</span>}</span>
+                      <span className="shrink-0 text-sm text-zinc-300">{shownPrice(x)}</span>
                     </button>
                   );
                 })}
@@ -136,22 +144,22 @@ export function QuoteBuilder() {
         </div>
 
         <aside className="h-fit rounded-2xl border border-white/10 bg-white/[0.04] p-5 lg:sticky lg:top-24">
-          <h3 className="font-semibold text-white">Your estimate</h3>
-          {sel.length === 0 ? <p className="mt-3 text-sm text-zinc-500">Select services to see an estimate.</p> : (
+          <h3 className="font-semibold text-white">{tr("Your estimate")}</h3>
+          {sel.length === 0 ? <p className="mt-3 text-sm text-zinc-500">{tr("Select services to see an estimate.")}</p> : (
             <>
               <ul className="mt-3 space-y-1.5 text-sm">
-                {t.lines.map((l) => <li key={l.id} className="flex justify-between gap-2 text-zinc-300"><span>{l.name}</span><span className="shrink-0 text-zinc-400">{l.covered ? "in kit" : l.priced ? priceText(l) : "quote"}</span></li>)}
+                {t.lines.map((l) => <li key={l.id} className="flex justify-between gap-2 text-zinc-300"><span>{l.name}</span><span className="shrink-0 text-zinc-400">{l.covered ? tr("in kit") : l.priced ? shownPrice(l) : tr("quote")}</span></li>)}
               </ul>
               <div className="mt-4 space-y-1 border-t border-white/10 pt-3 text-sm">
-                {t.oneTime > 0 && <><Row k="One-time" v={inr(t.oneTime)} /><Row k={`GST ${GST_PCT}%`} v={inr(t.oneTimeGst)} /><Row k="One-time total" v={inr(t.oneTime + t.oneTimeGst)} bold /></>}
-                {t.monthly > 0 && <><Row k="Monthly" v={inr(t.monthly)} /><Row k={`GST ${GST_PCT}%`} v={inr(t.monthlyGst)} /><Row k="Monthly total" v={inr(t.monthly + t.monthlyGst)} bold /></>}
+                {t.oneTime > 0 && <><Row k={tr("One-time")} v={inr(t.oneTime)} /><Row k={`GST ${GST_PCT}%`} v={inr(t.oneTimeGst)} /><Row k={tr("One-time total")} v={inr(t.oneTime + t.oneTimeGst)} bold /></>}
+                {t.monthly > 0 && <><Row k={tr("Monthly")} v={inr(t.monthly)} /><Row k={`GST ${GST_PCT}%`} v={inr(t.monthlyGst)} /><Row k={tr("Monthly total")} v={inr(t.monthly + t.monthlyGst)} bold /></>}
               </div>
               <p className="mt-3 text-[11px] leading-relaxed text-zinc-500">
-                Estimate only – not a binding quotation.{t.starting ? " \"from\" prices depend on scope." : ""}{t.needsQuote ? " Custom items are priced in your quotation." : ""} Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.
+                {[tr("Estimate only – not a binding quotation."), t.starting ? tr("\"from\" prices depend on scope.") : "", t.needsQuote ? tr("Custom items are priced in your quotation.") : "", tr("Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.")].filter(Boolean).join(" ")}
               </p>
               <a href={`${WHATSAPP_BASE}?text=${encodeURIComponent(waText)}`} target="_blank" rel="noopener noreferrer"
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-accent-cyan px-4 py-3 text-sm font-semibold text-black hover:opacity-90">
-                <MessageCircle className="h-4 w-4" /> Get formal quotation on WhatsApp
+                <MessageCircle className="h-4 w-4" /> {tr("Get formal quotation on WhatsApp")}
               </a>
             </>
           )}

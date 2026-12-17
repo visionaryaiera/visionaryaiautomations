@@ -11,6 +11,7 @@ const EN_PATHS = {
   home: "/",
   trial: "/trial",
   book: "/book",
+  pricing: "/pricing",
   "ai-automation": "/services/ai-automation",
   "whatsapp-chatbot": "/services/whatsapp-chatbot",
   "voice-agent": "/services/voice-agent",
@@ -68,6 +69,16 @@ export function localeLinks(page: LocalePage, lang: Lang) {
 
 type Meta = { title: string; description: string };
 const META: Partial<Record<LocalePage, Record<"te" | "hi", Meta>>> = {
+  pricing: {
+    te: {
+      title: "ధరలు & కోట్ బిల్డర్ — Visionary AI Automations",
+      description: "WhatsApp AI ఏజెంట్లు, వాయిస్ AI, AI వెబ్‌సైట్లు, AI వీడియో యాడ్స్ ధరలు స్పష్టంగా. వెంటనే అంచనా చూసి, WhatsApp లో ఫార్మల్ కొటేషన్ పొందండి.",
+    },
+    hi: {
+      title: "कीमतें और कोट बिल्डर — Visionary AI Automations",
+      description: "WhatsApp AI एजेंट, वॉइस AI, AI वेबसाइट और AI वीडियो विज्ञापनों की साफ़ कीमतें। तुरंत अनुमान देखें और WhatsApp पर फॉर्मल कोटेशन पाएँ।",
+    },
+  },
   home: {
     te: {
       title: "హైదరాబాద్ AI చాట్‌బాట్ & WhatsApp ఏజెన్సీ | Visionary AI",

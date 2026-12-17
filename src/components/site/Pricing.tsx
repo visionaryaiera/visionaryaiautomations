@@ -295,13 +295,11 @@ export function Pricing() {
           {[PRICE_TERMS.gst, PRICE_TERMS.payment].filter(Boolean).map((x) => t(x!)).join(" · ")}
         </p>
       )}
-      {lang === "en" && (
-        <p className="mt-3 text-center text-sm">
-          <a href="/pricing#quote" className="text-accent-cyan underline-offset-4 hover:underline">
-            Need more than one service? Build your quote →
-          </a>
-        </p>
-      )}
+      <p className="mt-3 text-center text-sm">
+        <a href={`${lang === "en" ? "" : "/" + lang}/pricing#quote`} className="text-accent-cyan underline-offset-4 hover:underline">
+          {t("Need more than one service? Build your quote →")}
+        </a>
+      </p>
 
       <div className="mt-12 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
         <table className="w-full min-w-[560px] text-sm">

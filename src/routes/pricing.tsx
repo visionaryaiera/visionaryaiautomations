@@ -1,6 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Pricing } from "@/components/site/Pricing";
 import { QuoteBuilder } from "@/components/site/QuoteBuilder";
+import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
+import { LocaleRedirect } from "@/components/site/LocaleRedirect";
+import { useLang, useT } from "@/i18n";
+import { LOCALE_PATHS, localeLinks } from "@/lib/seo";
 
 const PAGE_URL = "https://www.visionaryaiautomations.com/pricing";
 const TITLE = "Pricing & Quote Builder — Visionary AI Automations";
@@ -14,19 +18,27 @@ export const Route = createFileRoute("/pricing")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:url", content: PAGE_URL },
+      { property: "og:type", content: "website" },
     ],
-    links: [{ rel: "canonical", href: PAGE_URL }],
+    links: localeLinks("pricing", "en"),
   }),
-  component: PricingPage,
+  component: () => (
+    <>
+      <LocaleRedirect page="pricing" />
+      <PricingPage />
+    </>
+  ),
 });
 
-function PricingPage() {
+export function PricingPage() {
+  const t = useT(), lang = useLang();
   return (
     <main className="min-h-screen bg-canvas text-neutral-100 font-sans">
       <div className="mx-auto max-w-6xl px-6 pt-20">
-        <Link to="/" className="text-xs uppercase tracking-widest text-accent-cyan">← Back home</Link>
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight">Pricing</h1>
-        <p className="mt-3 max-w-2xl text-zinc-400">Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.</p>
+        <Link to={LOCALE_PATHS.home[lang]} className="text-xs uppercase tracking-widest text-accent-cyan">← {t("Back to home")}</Link>
+        <LanguageSwitcher className="float-right" />
+        <h1 className="mt-6 text-4xl font-semibold tracking-tight">{t("Pricing")}</h1>
+        <p className="mt-3 max-w-2xl text-zinc-400">{t("Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.")}</p>
       </div>
       <div className="mx-auto max-w-6xl px-6 py-12"><Pricing /></div>
       <QuoteBuilder />
