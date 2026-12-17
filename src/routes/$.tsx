@@ -55,6 +55,7 @@ const REDIRECTS: Record<string, string> = {
   quote: "/trial",
   "services/video-editing": "/services/ai-video-ads",
   "services/social-media-management": "/services",
+  "services/business-websites": "/services/ai-business-website",
 };
 
 export const Route = createFileRoute("/$")({
