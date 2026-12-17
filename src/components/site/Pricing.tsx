@@ -275,7 +275,7 @@ export function Pricing() {
       <div className="mt-6 grid gap-3 text-sm text-zinc-400 sm:grid-cols-2 lg:grid-cols-4">
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />
-          {t("30-day refund promise: faster replies, or your first month is refunded.")}
+          {t("Try free for 3 days before you pay anything.")}
         </p>
         <p className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-4 shrink-0 text-[#25D366]" />

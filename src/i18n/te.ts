@@ -174,9 +174,8 @@ export const te: Record<string, string> = {
   "Try before you pay": "డబ్బు కట్టే ముందే ట్రై చేయండి",
   "3-day free trial on our demo number, trained on your business.":
     "మా డెమో నంబర్‌లో, మీ బిజినెస్‌పై ట్రైన్ చేసిన 3-రోజుల ఉచిత ట్రయల్.",
-  "30-day refund promise": "30-రోజుల రీఫండ్ హామీ",
-  "Faster replies to your customers, or your first month is refunded.":
-    "మీ కస్టమర్లకు వేగంగా జవాబులు — లేకపోతే మొదటి నెల డబ్బు తిరిగిస్తాం.",
+  "No lock-in": "లాక్-ఇన్ లేదు",
+  "Cancel your monthly plan anytime – no long contracts.": "నెలవారీ ప్లాన్ ఎప్పుడైనా ఆపేయవచ్చు – పెద్ద కాంట్రాక్టులు లేవు.",
   "Start free trial": "ఉచిత ట్రయల్ మొదలుపెట్టండి",
   "Read / leave a Google review": "Google రివ్యూ చదవండి / రాయండి",
   "Start the conversation": "మాట్లాడటం మొదలుపెట్టండి",
@@ -318,8 +317,7 @@ export const te: Record<string, string> = {
   "+ small monthly support & AI usage plan": "+ చిన్న నెలవారీ సపోర్ట్ & AI వాడకం ప్లాన్",
   "Exact amount in your personalised quotation": "కచ్చితమైన మొత్తం మీ వ్యక్తిగత కొటేషన్‌లో",
   Custom: "Custom",
-  "30-day refund promise: faster replies, or your first month is refunded.":
-    "30-రోజుల రీఫండ్ హామీ: వేగంగా జవాబులు, లేకపోతే మొదటి నెల డబ్బు తిరిగిస్తాం.",
+  "Try free for 3 days before you pay anything.": "ఏదైనా చెల్లించే ముందు 3 రోజులు ఉచితంగా ట్రై చేయండి.",
   "Meta WhatsApp & call charges billed at cost, no markup.":
     "Meta WhatsApp & కాల్ ఛార్జీలు అసలు ధరకే, అదనపు లాభం లేదు.",
   "3-day free trial on our demo number with your business details. No card needed.":

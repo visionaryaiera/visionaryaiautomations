@@ -956,8 +956,8 @@ export default function Landing() {
                 d: m("3-day free trial on our demo number, trained on your business."),
               },
               {
-                t: m("30-day refund promise"),
-                d: m("Faster replies to your customers, or your first month is refunded."),
+                t: m("No lock-in"),
+                d: m("Cancel your monthly plan anytime – no long contracts."),
               },
             ].map((x) => (
               <div key={x.t} className="rounded-3xl border border-white/5 bg-surface p-6">

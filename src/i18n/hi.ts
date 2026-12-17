@@ -173,9 +173,8 @@ export const hi: Record<string, string> = {
   "Try before you pay": "पैसे देने से पहले आज़माएँ",
   "3-day free trial on our demo number, trained on your business.":
     "हमारे डेमो नंबर पर, आपके बिज़नेस पर ट्रेन किया हुआ 3-दिन का फ्री ट्रायल।",
-  "30-day refund promise": "30-दिन रिफंड का वादा",
-  "Faster replies to your customers, or your first month is refunded.":
-    "आपके ग्राहकों को तेज़ जवाब — वरना पहले महीने का पैसा वापस।",
+  "No lock-in": "कोई लॉक-इन नहीं",
+  "Cancel your monthly plan anytime – no long contracts.": "मासिक प्लान कभी भी बंद करें – कोई लंबा कॉन्ट्रैक्ट नहीं।",
   "Start free trial": "फ्री ट्रायल शुरू करें",
   "Read / leave a Google review": "Google रिव्यू पढ़ें / लिखें",
   "Start the conversation": "बातचीत शुरू करें",
@@ -319,8 +318,7 @@ export const hi: Record<string, string> = {
   "+ small monthly support & AI usage plan": "+ छोटा मासिक सपोर्ट और AI इस्तेमाल प्लान",
   "Exact amount in your personalised quotation": "सही रकम आपके पर्सनल कोटेशन में",
   Custom: "Custom",
-  "30-day refund promise: faster replies, or your first month is refunded.":
-    "30-दिन रिफंड का वादा: तेज़ जवाब, वरना पहले महीने का पैसा वापस।",
+  "Try free for 3 days before you pay anything.": "कुछ भी भुगतान करने से पहले 3 दिन मुफ़्त आज़माएँ।",
   "Meta WhatsApp & call charges billed at cost, no markup.":
     "Meta WhatsApp और कॉल चार्ज असली कीमत पर, कोई मार्कअप नहीं।",
   "3-day free trial on our demo number with your business details. No card needed.":
