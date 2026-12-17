@@ -28,7 +28,7 @@ function Terms() {
           ← Back home
         </Link>
         <h1 className="mt-6 text-4xl font-semibold tracking-tight">Terms of Service</h1>
-        <p className="mt-4 text-sm text-zinc-500">Last updated: today</p>
+        <p className="mt-4 text-sm text-zinc-500">Last updated: 17 December 2026</p>
         <div className="prose prose-invert mt-10 space-y-6 text-zinc-300">
           <p>These terms govern your use of the Visionary AI Automations website and services.</p>
           <h2 className="text-lg font-semibold text-white">Use of service</h2>
@@ -41,6 +41,49 @@ function Terms() {
             Paid engagements are governed by a separate written statement of work signed by both
             parties.
           </p>
+          <h2 id="refunds" className="text-lg font-semibold text-white">Payments, cancellation &amp; refunds</h2>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>
+              <b>Try before you pay:</b> the 3-day free trial needs no payment.
+            </li>
+            <li>
+              <b>Setup payment:</b> 50% advance to start, 50% at go-live (UPI, bank transfer or
+              payment link). Prices exclude GST (18% added on the invoice). An invoice is provided
+              for every payment.
+            </li>
+            <li>
+              <b>Cancelling before work starts:</b> if you cancel before we begin work on your
+              project, the advance is refunded in full.
+            </li>
+            <li>
+              <b>Cancelling after work starts:</b> the advance covers work already done and is not
+              refundable. The go-live balance is not charged if the project is cancelled before
+              go-live.
+            </li>
+            <li>
+              <b>Monthly plans:</b> no lock-in. Cancel anytime with 30 days' notice. The current
+              billing period already paid is not refunded. Yearly plans can be cancelled at
+              renewal; the current year is not refunded.
+            </li>
+            <li>
+              <b>Third-party charges</b> (WhatsApp/Meta conversation charges, call minutes,
+              domain, hosting, ad budgets and other subscriptions) are paid to those providers and
+              are not refundable by us.
+            </li>
+            <li>
+              <b>Bug fixes:</b> for 30 days after handover we fix defects in what we delivered at
+              no extra cost, unless your agreement says otherwise.
+            </li>
+            <li>
+              <b>No result guarantees:</b> we do not promise leads, sales, rankings or other
+              business results.
+            </li>
+            <li>
+              <b>How refunds are paid:</b> approved refunds go back to the original payment method
+              within 7 working days. Your bank may take a few more days to show it. To request one,
+              WhatsApp us with your invoice number.
+            </li>
+          </ul>
           <h2 className="text-lg font-semibold text-white">Liability</h2>
           <p>
             Services are provided as-is. Liability is limited to fees paid in the prior three
