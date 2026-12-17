@@ -162,8 +162,8 @@ function RootShell({ children }: { children: ReactNode }) {
         {/* Vision AI chat widget (served by api.visionaryaiautomations.com) */}
         <script
           src="https://api.visionaryaiautomations.com/widget.js"
-          data-bottom="160"
-          data-right="20"
+          data-bottom="156"
+          data-right="19"
           defer
         />
         {/* First-party, consent-based analytics (Visionary event hub) */}

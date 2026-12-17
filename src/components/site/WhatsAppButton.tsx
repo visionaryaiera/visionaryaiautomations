@@ -122,7 +122,7 @@ export function GlobalWhatsAppLayer() {
         href="tel:+919491071248"
         aria-label={t("Call Visionary AI Automations")}
         onClick={() => trackWhatsAppClick("floating-call", "general")}
-        className="group fixed bottom-24 right-5 z-[60] inline-flex size-12 items-center justify-center rounded-full bg-accent-blue text-white shadow-[0_10px_40px_-5px_rgba(59,130,246,0.6)] transition-transform hover:scale-110"
+        className="group fixed bottom-[92px] right-6 z-[60] inline-flex size-12 items-center justify-center rounded-full bg-accent-blue text-white shadow-[0_10px_40px_-5px_rgba(59,130,246,0.6)] transition-transform hover:scale-110"
       >
         <Phone className="size-5" />
       </a>
@@ -131,7 +131,7 @@ export function GlobalWhatsAppLayer() {
       <div
         className={`fixed z-[59] transition-all duration-300 ${
           showSticky ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0 pointer-events-none"
-        } bottom-24 right-5 sm:bottom-6 sm:left-6 sm:right-auto`}
+        } bottom-5 left-4 sm:bottom-6 sm:left-6`}
         style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <a
