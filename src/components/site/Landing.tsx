@@ -1080,7 +1080,7 @@ export default function Landing() {
           title="Chat with us on WhatsApp"
           desc="Skip the forms. One tap opens a real conversation with our team."
         >
-          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr]">
             <div className="relative overflow-hidden rounded-3xl border border-[#25D366]/20 bg-surface p-8 sm:p-10">
               <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[#25D366]/10 blur-3xl" />
               <div className="relative">

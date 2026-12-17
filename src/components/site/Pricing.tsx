@@ -127,7 +127,7 @@ function Roi() {
     [m("Enquiries that become customers"), close, setClose, 5, 60, 5, "%"],
   ];
   return (
-    <div className="mt-16 grid gap-6 rounded-3xl border border-white/5 bg-surface p-6 sm:p-8 lg:grid-cols-2">
+    <div className="mt-16 grid grid-cols-1 gap-6 rounded-3xl border border-white/5 bg-surface p-6 sm:p-8 lg:grid-cols-2">
       <div>
         <div className="flex items-center gap-2 text-accent-cyan">
           <Calculator className="size-5" />

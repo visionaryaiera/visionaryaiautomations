@@ -9,103 +9,72 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TrialRouteImport } from './routes/trial'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as TermsRouteImport } from './routes/terms'
-import { Route as PrivacyRouteImport } from './routes/privacy'
-import { Route as PricingRouteImport } from './routes/pricing'
-import { Route as MyTrialRouteImport } from './routes/my-trial'
-import { Route as BookRouteImport } from './routes/book'
-import { Route as AiChatbotForRestaurantsHyderabadRouteImport } from './routes/ai-chatbot-for-restaurants-hyderabad'
-import { Route as AiChatbotForRealEstateHyderabadRouteImport } from './routes/ai-chatbot-for-real-estate-hyderabad'
-import { Route as AiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/ai-chatbot-for-coaching-institutes-hyderabad'
-import { Route as AiChatbotForClinicsHyderabadRouteImport } from './routes/ai-chatbot-for-clinics-hyderabad'
-import { Route as SplatRouteImport } from './routes/$'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as TeIndexRouteImport } from './routes/te.index'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as HiIndexRouteImport } from './routes/hi.index'
-import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as AiChatbotForClinicsHyderabadRouteImport } from './routes/ai-chatbot-for-clinics-hyderabad'
+import { Route as AiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/ai-chatbot-for-coaching-institutes-hyderabad'
+import { Route as AiChatbotForRealEstateHyderabadRouteImport } from './routes/ai-chatbot-for-real-estate-hyderabad'
+import { Route as AiChatbotForRestaurantsHyderabadRouteImport } from './routes/ai-chatbot-for-restaurants-hyderabad'
+import { Route as BookRouteImport } from './routes/book'
+import { Route as MyTrialRouteImport } from './routes/my-trial'
+import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as ThankYouRouteImport } from './routes/thank-you'
+import { Route as TrialRouteImport } from './routes/trial'
 import { Route as DemoIndexRouteImport } from './routes/demo.index'
-import { Route as TeTrialRouteImport } from './routes/te.trial'
-import { Route as TeTermsRouteImport } from './routes/te.terms'
-import { Route as TePricingRouteImport } from './routes/te.pricing'
-import { Route as TeBookRouteImport } from './routes/te.book'
-import { Route as TeAiChatbotForRestaurantsHyderabadRouteImport } from './routes/te.ai-chatbot-for-restaurants-hyderabad'
-import { Route as TeAiChatbotForRealEstateHyderabadRouteImport } from './routes/te.ai-chatbot-for-real-estate-hyderabad'
-import { Route as TeAiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/te.ai-chatbot-for-coaching-institutes-hyderabad'
-import { Route as TeAiChatbotForClinicsHyderabadRouteImport } from './routes/te.ai-chatbot-for-clinics-hyderabad'
-import { Route as ServicesWhatsappChatbotRouteImport } from './routes/services.whatsapp-chatbot'
-import { Route as ServicesVoiceAgentRouteImport } from './routes/services.voice-agent'
-import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-video-ads'
-import { Route as ServicesAiBusinessWebsiteRouteImport } from './routes/services.ai-business-website'
-import { Route as ServicesAiAutomationRouteImport } from './routes/services.ai-automation'
-import { Route as HiTrialRouteImport } from './routes/hi.trial'
-import { Route as HiTermsRouteImport } from './routes/hi.terms'
-import { Route as HiPricingRouteImport } from './routes/hi.pricing'
-import { Route as HiBookRouteImport } from './routes/hi.book'
-import { Route as HiAiChatbotForRestaurantsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-restaurants-hyderabad'
-import { Route as HiAiChatbotForRealEstateHyderabadRouteImport } from './routes/hi.ai-chatbot-for-real-estate-hyderabad'
-import { Route as HiAiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/hi.ai-chatbot-for-coaching-institutes-hyderabad'
-import { Route as HiAiChatbotForClinicsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-clinics-hyderabad'
-import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as DemoModuleRouteImport } from './routes/demo.$module'
-import { Route as TeServicesWhatsappChatbotRouteImport } from './routes/te.services.whatsapp-chatbot'
-import { Route as TeServicesVoiceAgentRouteImport } from './routes/te.services.voice-agent'
-import { Route as TeServicesAiVideoAdsRouteImport } from './routes/te.services.ai-video-ads'
-import { Route as TeServicesAiBusinessWebsiteRouteImport } from './routes/te.services.ai-business-website'
-import { Route as TeServicesAiAutomationRouteImport } from './routes/te.services.ai-automation'
-import { Route as HiServicesWhatsappChatbotRouteImport } from './routes/hi.services.whatsapp-chatbot'
-import { Route as HiServicesVoiceAgentRouteImport } from './routes/hi.services.voice-agent'
-import { Route as HiServicesAiVideoAdsRouteImport } from './routes/hi.services.ai-video-ads'
-import { Route as HiServicesAiBusinessWebsiteRouteImport } from './routes/hi.services.ai-business-website'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
+import { Route as HiIndexRouteImport } from './routes/hi.index'
+import { Route as HiAiChatbotForClinicsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-clinics-hyderabad'
+import { Route as HiAiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/hi.ai-chatbot-for-coaching-institutes-hyderabad'
+import { Route as HiAiChatbotForRealEstateHyderabadRouteImport } from './routes/hi.ai-chatbot-for-real-estate-hyderabad'
+import { Route as HiAiChatbotForRestaurantsHyderabadRouteImport } from './routes/hi.ai-chatbot-for-restaurants-hyderabad'
+import { Route as HiBookRouteImport } from './routes/hi.book'
+import { Route as HiPricingRouteImport } from './routes/hi.pricing'
+import { Route as HiTermsRouteImport } from './routes/hi.terms'
+import { Route as HiTrialRouteImport } from './routes/hi.trial'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesAiAutomationRouteImport } from './routes/services.ai-automation'
+import { Route as ServicesAiBusinessWebsiteRouteImport } from './routes/services.ai-business-website'
+import { Route as ServicesAiVideoAdsRouteImport } from './routes/services.ai-video-ads'
+import { Route as ServicesVoiceAgentRouteImport } from './routes/services.voice-agent'
+import { Route as ServicesWhatsappChatbotRouteImport } from './routes/services.whatsapp-chatbot'
+import { Route as TeIndexRouteImport } from './routes/te.index'
+import { Route as TeAiChatbotForClinicsHyderabadRouteImport } from './routes/te.ai-chatbot-for-clinics-hyderabad'
+import { Route as TeAiChatbotForCoachingInstitutesHyderabadRouteImport } from './routes/te.ai-chatbot-for-coaching-institutes-hyderabad'
+import { Route as TeAiChatbotForRealEstateHyderabadRouteImport } from './routes/te.ai-chatbot-for-real-estate-hyderabad'
+import { Route as TeAiChatbotForRestaurantsHyderabadRouteImport } from './routes/te.ai-chatbot-for-restaurants-hyderabad'
+import { Route as TeBookRouteImport } from './routes/te.book'
+import { Route as TePricingRouteImport } from './routes/te.pricing'
+import { Route as TeTermsRouteImport } from './routes/te.terms'
+import { Route as TeTrialRouteImport } from './routes/te.trial'
 import { Route as HiServicesAiAutomationRouteImport } from './routes/hi.services.ai-automation'
+import { Route as HiServicesAiBusinessWebsiteRouteImport } from './routes/hi.services.ai-business-website'
+import { Route as HiServicesAiVideoAdsRouteImport } from './routes/hi.services.ai-video-ads'
+import { Route as HiServicesVoiceAgentRouteImport } from './routes/hi.services.voice-agent'
+import { Route as HiServicesWhatsappChatbotRouteImport } from './routes/hi.services.whatsapp-chatbot'
+import { Route as TeServicesAiAutomationRouteImport } from './routes/te.services.ai-automation'
+import { Route as TeServicesAiBusinessWebsiteRouteImport } from './routes/te.services.ai-business-website'
+import { Route as TeServicesAiVideoAdsRouteImport } from './routes/te.services.ai-video-ads'
+import { Route as TeServicesVoiceAgentRouteImport } from './routes/te.services.voice-agent'
+import { Route as TeServicesWhatsappChatbotRouteImport } from './routes/te.services.whatsapp-chatbot'
 
-const TrialRoute = TrialRouteImport.update({
-  id: '/trial',
-  path: '/trial',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TermsRoute = TermsRouteImport.update({
-  id: '/terms',
-  path: '/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PrivacyRoute = PrivacyRouteImport.update({
-  id: '/privacy',
-  path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PricingRoute = PricingRouteImport.update({
-  id: '/pricing',
-  path: '/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MyTrialRoute = MyTrialRouteImport.update({
-  id: '/my-trial',
-  path: '/my-trial',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BookRoute = BookRouteImport.update({
-  id: '/book',
-  path: '/book',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AiChatbotForRestaurantsHyderabadRoute =
-  AiChatbotForRestaurantsHyderabadRouteImport.update({
-    id: '/ai-chatbot-for-restaurants-hyderabad',
-    path: '/ai-chatbot-for-restaurants-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const AiChatbotForRealEstateHyderabadRoute =
-  AiChatbotForRealEstateHyderabadRouteImport.update({
-    id: '/ai-chatbot-for-real-estate-hyderabad',
-    path: '/ai-chatbot-for-real-estate-hyderabad',
+const AiChatbotForClinicsHyderabadRoute =
+  AiChatbotForClinicsHyderabadRouteImport.update({
+    id: '/ai-chatbot-for-clinics-hyderabad',
+    path: '/ai-chatbot-for-clinics-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
 const AiChatbotForCoachingInstitutesHyderabadRoute =
@@ -114,40 +83,51 @@ const AiChatbotForCoachingInstitutesHyderabadRoute =
     path: '/ai-chatbot-for-coaching-institutes-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const AiChatbotForClinicsHyderabadRoute =
-  AiChatbotForClinicsHyderabadRouteImport.update({
-    id: '/ai-chatbot-for-clinics-hyderabad',
-    path: '/ai-chatbot-for-clinics-hyderabad',
+const AiChatbotForRealEstateHyderabadRoute =
+  AiChatbotForRealEstateHyderabadRouteImport.update({
+    id: '/ai-chatbot-for-real-estate-hyderabad',
+    path: '/ai-chatbot-for-real-estate-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const SplatRoute = SplatRouteImport.update({
-  id: '/$',
-  path: '/$',
+const AiChatbotForRestaurantsHyderabadRoute =
+  AiChatbotForRestaurantsHyderabadRouteImport.update({
+    id: '/ai-chatbot-for-restaurants-hyderabad',
+    path: '/ai-chatbot-for-restaurants-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const BookRoute = BookRouteImport.update({
+  id: '/book',
+  path: '/book',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const MyTrialRoute = MyTrialRouteImport.update({
+  id: '/my-trial',
+  path: '/my-trial',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeIndexRoute = TeIndexRouteImport.update({
-  id: '/te/',
-  path: '/te/',
+const PricingRoute = PricingRouteImport.update({
+  id: '/pricing',
+  path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/services/',
-  path: '/services/',
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiIndexRoute = HiIndexRouteImport.update({
-  id: '/hi/',
-  path: '/hi/',
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GuidesIndexRoute = GuidesIndexRouteImport.update({
-  id: '/guides/',
-  path: '/guides/',
+const ThankYouRoute = ThankYouRouteImport.update({
+  id: '/thank-you',
+  path: '/thank-you',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrialRoute = TrialRouteImport.update({
+  id: '/trial',
+  path: '/trial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoIndexRoute = DemoIndexRouteImport.update({
@@ -155,106 +135,30 @@ const DemoIndexRoute = DemoIndexRouteImport.update({
   path: '/demo/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeTrialRoute = TeTrialRouteImport.update({
-  id: '/te/trial',
-  path: '/te/trial',
+const DemoModuleRoute = DemoModuleRouteImport.update({
+  id: '/demo/$module',
+  path: '/demo/$module',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeTermsRoute = TeTermsRouteImport.update({
-  id: '/te/terms',
-  path: '/te/terms',
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TePricingRoute = TePricingRouteImport.update({
-  id: '/te/pricing',
-  path: '/te/pricing',
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeBookRoute = TeBookRouteImport.update({
-  id: '/te/book',
-  path: '/te/book',
+const HiIndexRoute = HiIndexRouteImport.update({
+  id: '/hi/',
+  path: '/hi/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeAiChatbotForRestaurantsHyderabadRoute =
-  TeAiChatbotForRestaurantsHyderabadRouteImport.update({
-    id: '/te/ai-chatbot-for-restaurants-hyderabad',
-    path: '/te/ai-chatbot-for-restaurants-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TeAiChatbotForRealEstateHyderabadRoute =
-  TeAiChatbotForRealEstateHyderabadRouteImport.update({
-    id: '/te/ai-chatbot-for-real-estate-hyderabad',
-    path: '/te/ai-chatbot-for-real-estate-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TeAiChatbotForCoachingInstitutesHyderabadRoute =
-  TeAiChatbotForCoachingInstitutesHyderabadRouteImport.update({
-    id: '/te/ai-chatbot-for-coaching-institutes-hyderabad',
-    path: '/te/ai-chatbot-for-coaching-institutes-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const TeAiChatbotForClinicsHyderabadRoute =
-  TeAiChatbotForClinicsHyderabadRouteImport.update({
-    id: '/te/ai-chatbot-for-clinics-hyderabad',
-    path: '/te/ai-chatbot-for-clinics-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ServicesWhatsappChatbotRoute = ServicesWhatsappChatbotRouteImport.update({
-  id: '/services/whatsapp-chatbot',
-  path: '/services/whatsapp-chatbot',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesVoiceAgentRoute = ServicesVoiceAgentRouteImport.update({
-  id: '/services/voice-agent',
-  path: '/services/voice-agent',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesAiVideoAdsRoute = ServicesAiVideoAdsRouteImport.update({
-  id: '/services/ai-video-ads',
-  path: '/services/ai-video-ads',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesAiBusinessWebsiteRoute =
-  ServicesAiBusinessWebsiteRouteImport.update({
-    id: '/services/ai-business-website',
-    path: '/services/ai-business-website',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const ServicesAiAutomationRoute = ServicesAiAutomationRouteImport.update({
-  id: '/services/ai-automation',
-  path: '/services/ai-automation',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiTrialRoute = HiTrialRouteImport.update({
-  id: '/hi/trial',
-  path: '/hi/trial',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiTermsRoute = HiTermsRouteImport.update({
-  id: '/hi/terms',
-  path: '/hi/terms',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiPricingRoute = HiPricingRouteImport.update({
-  id: '/hi/pricing',
-  path: '/hi/pricing',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiBookRoute = HiBookRouteImport.update({
-  id: '/hi/book',
-  path: '/hi/book',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HiAiChatbotForRestaurantsHyderabadRoute =
-  HiAiChatbotForRestaurantsHyderabadRouteImport.update({
-    id: '/hi/ai-chatbot-for-restaurants-hyderabad',
-    path: '/hi/ai-chatbot-for-restaurants-hyderabad',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const HiAiChatbotForRealEstateHyderabadRoute =
-  HiAiChatbotForRealEstateHyderabadRouteImport.update({
-    id: '/hi/ai-chatbot-for-real-estate-hyderabad',
-    path: '/hi/ai-chatbot-for-real-estate-hyderabad',
+const HiAiChatbotForClinicsHyderabadRoute =
+  HiAiChatbotForClinicsHyderabadRouteImport.update({
+    id: '/hi/ai-chatbot-for-clinics-hyderabad',
+    path: '/hi/ai-chatbot-for-clinics-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
 const HiAiChatbotForCoachingInstitutesHyderabadRoute =
@@ -263,63 +167,121 @@ const HiAiChatbotForCoachingInstitutesHyderabadRoute =
     path: '/hi/ai-chatbot-for-coaching-institutes-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const HiAiChatbotForClinicsHyderabadRoute =
-  HiAiChatbotForClinicsHyderabadRouteImport.update({
-    id: '/hi/ai-chatbot-for-clinics-hyderabad',
-    path: '/hi/ai-chatbot-for-clinics-hyderabad',
+const HiAiChatbotForRealEstateHyderabadRoute =
+  HiAiChatbotForRealEstateHyderabadRouteImport.update({
+    id: '/hi/ai-chatbot-for-real-estate-hyderabad',
+    path: '/hi/ai-chatbot-for-real-estate-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const GuidesSlugRoute = GuidesSlugRouteImport.update({
-  id: '/guides/$slug',
-  path: '/guides/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DemoModuleRoute = DemoModuleRouteImport.update({
-  id: '/demo/$module',
-  path: '/demo/$module',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const TeServicesWhatsappChatbotRoute =
-  TeServicesWhatsappChatbotRouteImport.update({
-    id: '/te/services/whatsapp-chatbot',
-    path: '/te/services/whatsapp-chatbot',
+const HiAiChatbotForRestaurantsHyderabadRoute =
+  HiAiChatbotForRestaurantsHyderabadRouteImport.update({
+    id: '/hi/ai-chatbot-for-restaurants-hyderabad',
+    path: '/hi/ai-chatbot-for-restaurants-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TeServicesVoiceAgentRoute = TeServicesVoiceAgentRouteImport.update({
-  id: '/te/services/voice-agent',
-  path: '/te/services/voice-agent',
+const HiBookRoute = HiBookRouteImport.update({
+  id: '/hi/book',
+  path: '/hi/book',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeServicesAiVideoAdsRoute = TeServicesAiVideoAdsRouteImport.update({
-  id: '/te/services/ai-video-ads',
-  path: '/te/services/ai-video-ads',
+const HiPricingRoute = HiPricingRouteImport.update({
+  id: '/hi/pricing',
+  path: '/hi/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const TeServicesAiBusinessWebsiteRoute =
-  TeServicesAiBusinessWebsiteRouteImport.update({
-    id: '/te/services/ai-business-website',
-    path: '/te/services/ai-business-website',
+const HiTermsRoute = HiTermsRouteImport.update({
+  id: '/hi/terms',
+  path: '/hi/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiTrialRoute = HiTrialRouteImport.update({
+  id: '/hi/trial',
+  path: '/hi/trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesAiAutomationRoute = ServicesAiAutomationRouteImport.update({
+  id: '/services/ai-automation',
+  path: '/services/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesAiBusinessWebsiteRoute =
+  ServicesAiBusinessWebsiteRouteImport.update({
+    id: '/services/ai-business-website',
+    path: '/services/ai-business-website',
     getParentRoute: () => rootRouteImport,
   } as any)
-const TeServicesAiAutomationRoute = TeServicesAiAutomationRouteImport.update({
-  id: '/te/services/ai-automation',
-  path: '/te/services/ai-automation',
+const ServicesAiVideoAdsRoute = ServicesAiVideoAdsRouteImport.update({
+  id: '/services/ai-video-ads',
+  path: '/services/ai-video-ads',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiServicesWhatsappChatbotRoute =
-  HiServicesWhatsappChatbotRouteImport.update({
-    id: '/hi/services/whatsapp-chatbot',
-    path: '/hi/services/whatsapp-chatbot',
+const ServicesVoiceAgentRoute = ServicesVoiceAgentRouteImport.update({
+  id: '/services/voice-agent',
+  path: '/services/voice-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesWhatsappChatbotRoute = ServicesWhatsappChatbotRouteImport.update({
+  id: '/services/whatsapp-chatbot',
+  path: '/services/whatsapp-chatbot',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeIndexRoute = TeIndexRouteImport.update({
+  id: '/te/',
+  path: '/te/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeAiChatbotForClinicsHyderabadRoute =
+  TeAiChatbotForClinicsHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-clinics-hyderabad',
+    path: '/te/ai-chatbot-for-clinics-hyderabad',
     getParentRoute: () => rootRouteImport,
   } as any)
-const HiServicesVoiceAgentRoute = HiServicesVoiceAgentRouteImport.update({
-  id: '/hi/services/voice-agent',
-  path: '/hi/services/voice-agent',
+const TeAiChatbotForCoachingInstitutesHyderabadRoute =
+  TeAiChatbotForCoachingInstitutesHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-coaching-institutes-hyderabad',
+    path: '/te/ai-chatbot-for-coaching-institutes-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeAiChatbotForRealEstateHyderabadRoute =
+  TeAiChatbotForRealEstateHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-real-estate-hyderabad',
+    path: '/te/ai-chatbot-for-real-estate-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeAiChatbotForRestaurantsHyderabadRoute =
+  TeAiChatbotForRestaurantsHyderabadRouteImport.update({
+    id: '/te/ai-chatbot-for-restaurants-hyderabad',
+    path: '/te/ai-chatbot-for-restaurants-hyderabad',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeBookRoute = TeBookRouteImport.update({
+  id: '/te/book',
+  path: '/te/book',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HiServicesAiVideoAdsRoute = HiServicesAiVideoAdsRouteImport.update({
-  id: '/hi/services/ai-video-ads',
-  path: '/hi/services/ai-video-ads',
+const TePricingRoute = TePricingRouteImport.update({
+  id: '/te/pricing',
+  path: '/te/pricing',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeTermsRoute = TeTermsRouteImport.update({
+  id: '/te/terms',
+  path: '/te/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeTrialRoute = TeTrialRouteImport.update({
+  id: '/te/trial',
+  path: '/te/trial',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiServicesAiAutomationRoute = HiServicesAiAutomationRouteImport.update({
+  id: '/hi/services/ai-automation',
+  path: '/hi/services/ai-automation',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HiServicesAiBusinessWebsiteRoute =
@@ -328,11 +290,49 @@ const HiServicesAiBusinessWebsiteRoute =
     path: '/hi/services/ai-business-website',
     getParentRoute: () => rootRouteImport,
   } as any)
-const HiServicesAiAutomationRoute = HiServicesAiAutomationRouteImport.update({
-  id: '/hi/services/ai-automation',
-  path: '/hi/services/ai-automation',
+const HiServicesAiVideoAdsRoute = HiServicesAiVideoAdsRouteImport.update({
+  id: '/hi/services/ai-video-ads',
+  path: '/hi/services/ai-video-ads',
   getParentRoute: () => rootRouteImport,
 } as any)
+const HiServicesVoiceAgentRoute = HiServicesVoiceAgentRouteImport.update({
+  id: '/hi/services/voice-agent',
+  path: '/hi/services/voice-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HiServicesWhatsappChatbotRoute =
+  HiServicesWhatsappChatbotRouteImport.update({
+    id: '/hi/services/whatsapp-chatbot',
+    path: '/hi/services/whatsapp-chatbot',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeServicesAiAutomationRoute = TeServicesAiAutomationRouteImport.update({
+  id: '/te/services/ai-automation',
+  path: '/te/services/ai-automation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesAiBusinessWebsiteRoute =
+  TeServicesAiBusinessWebsiteRouteImport.update({
+    id: '/te/services/ai-business-website',
+    path: '/te/services/ai-business-website',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const TeServicesAiVideoAdsRoute = TeServicesAiVideoAdsRouteImport.update({
+  id: '/te/services/ai-video-ads',
+  path: '/te/services/ai-video-ads',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesVoiceAgentRoute = TeServicesVoiceAgentRouteImport.update({
+  id: '/te/services/voice-agent',
+  path: '/te/services/voice-agent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TeServicesWhatsappChatbotRoute =
+  TeServicesWhatsappChatbotRouteImport.update({
+    id: '/te/services/whatsapp-chatbot',
+    path: '/te/services/whatsapp-chatbot',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -712,81 +712,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/trial': {
-      id: '/trial'
-      path: '/trial'
-      fullPath: '/trial'
-      preLoaderRoute: typeof TrialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/thank-you': {
-      id: '/thank-you'
-      path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/terms': {
-      id: '/terms'
-      path: '/terms'
-      fullPath: '/terms'
-      preLoaderRoute: typeof TermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy': {
-      id: '/privacy'
-      path: '/privacy'
-      fullPath: '/privacy'
-      preLoaderRoute: typeof PrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pricing': {
-      id: '/pricing'
-      path: '/pricing'
-      fullPath: '/pricing'
-      preLoaderRoute: typeof PricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/my-trial': {
-      id: '/my-trial'
-      path: '/my-trial'
-      fullPath: '/my-trial'
-      preLoaderRoute: typeof MyTrialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/book': {
-      id: '/book'
-      path: '/book'
-      fullPath: '/book'
-      preLoaderRoute: typeof BookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-chatbot-for-restaurants-hyderabad': {
-      id: '/ai-chatbot-for-restaurants-hyderabad'
-      path: '/ai-chatbot-for-restaurants-hyderabad'
-      fullPath: '/ai-chatbot-for-restaurants-hyderabad'
-      preLoaderRoute: typeof AiChatbotForRestaurantsHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-chatbot-for-real-estate-hyderabad': {
-      id: '/ai-chatbot-for-real-estate-hyderabad'
-      path: '/ai-chatbot-for-real-estate-hyderabad'
-      fullPath: '/ai-chatbot-for-real-estate-hyderabad'
-      preLoaderRoute: typeof AiChatbotForRealEstateHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-chatbot-for-coaching-institutes-hyderabad': {
-      id: '/ai-chatbot-for-coaching-institutes-hyderabad'
-      path: '/ai-chatbot-for-coaching-institutes-hyderabad'
-      fullPath: '/ai-chatbot-for-coaching-institutes-hyderabad'
-      preLoaderRoute: typeof AiChatbotForCoachingInstitutesHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/ai-chatbot-for-clinics-hyderabad': {
-      id: '/ai-chatbot-for-clinics-hyderabad'
-      path: '/ai-chatbot-for-clinics-hyderabad'
-      fullPath: '/ai-chatbot-for-clinics-hyderabad'
-      preLoaderRoute: typeof AiChatbotForClinicsHyderabadRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/$': {
@@ -796,39 +726,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SplatRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/ai-chatbot-for-clinics-hyderabad': {
+      id: '/ai-chatbot-for-clinics-hyderabad'
+      path: '/ai-chatbot-for-clinics-hyderabad'
+      fullPath: '/ai-chatbot-for-clinics-hyderabad'
+      preLoaderRoute: typeof AiChatbotForClinicsHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/': {
-      id: '/te/'
-      path: '/te'
-      fullPath: '/te/'
-      preLoaderRoute: typeof TeIndexRouteImport
+    '/ai-chatbot-for-coaching-institutes-hyderabad': {
+      id: '/ai-chatbot-for-coaching-institutes-hyderabad'
+      path: '/ai-chatbot-for-coaching-institutes-hyderabad'
+      fullPath: '/ai-chatbot-for-coaching-institutes-hyderabad'
+      preLoaderRoute: typeof AiChatbotForCoachingInstitutesHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services/': {
-      id: '/services/'
-      path: '/services'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
+    '/ai-chatbot-for-real-estate-hyderabad': {
+      id: '/ai-chatbot-for-real-estate-hyderabad'
+      path: '/ai-chatbot-for-real-estate-hyderabad'
+      fullPath: '/ai-chatbot-for-real-estate-hyderabad'
+      preLoaderRoute: typeof AiChatbotForRealEstateHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/': {
-      id: '/hi/'
-      path: '/hi'
-      fullPath: '/hi/'
-      preLoaderRoute: typeof HiIndexRouteImport
+    '/ai-chatbot-for-restaurants-hyderabad': {
+      id: '/ai-chatbot-for-restaurants-hyderabad'
+      path: '/ai-chatbot-for-restaurants-hyderabad'
+      fullPath: '/ai-chatbot-for-restaurants-hyderabad'
+      preLoaderRoute: typeof AiChatbotForRestaurantsHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/guides/': {
-      id: '/guides/'
-      path: '/guides'
-      fullPath: '/guides/'
-      preLoaderRoute: typeof GuidesIndexRouteImport
+    '/book': {
+      id: '/book'
+      path: '/book'
+      fullPath: '/book'
+      preLoaderRoute: typeof BookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/my-trial': {
+      id: '/my-trial'
+      path: '/my-trial'
+      fullPath: '/my-trial'
+      preLoaderRoute: typeof MyTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pricing': {
+      id: '/pricing'
+      path: '/pricing'
+      fullPath: '/pricing'
+      preLoaderRoute: typeof PricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/thank-you': {
+      id: '/thank-you'
+      path: '/thank-you'
+      fullPath: '/thank-you'
+      preLoaderRoute: typeof ThankYouRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trial': {
+      id: '/trial'
+      path: '/trial'
+      fullPath: '/trial'
+      preLoaderRoute: typeof TrialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo/': {
@@ -838,151 +810,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/trial': {
-      id: '/te/trial'
-      path: '/te/trial'
-      fullPath: '/te/trial'
-      preLoaderRoute: typeof TeTrialRouteImport
+    '/demo/$module': {
+      id: '/demo/$module'
+      path: '/demo/$module'
+      fullPath: '/demo/$module'
+      preLoaderRoute: typeof DemoModuleRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/terms': {
-      id: '/te/terms'
-      path: '/te/terms'
-      fullPath: '/te/terms'
-      preLoaderRoute: typeof TeTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/pricing': {
-      id: '/te/pricing'
-      path: '/te/pricing'
-      fullPath: '/te/pricing'
-      preLoaderRoute: typeof TePricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/book': {
-      id: '/te/book'
-      path: '/te/book'
-      fullPath: '/te/book'
-      preLoaderRoute: typeof TeBookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/ai-chatbot-for-restaurants-hyderabad': {
-      id: '/te/ai-chatbot-for-restaurants-hyderabad'
-      path: '/te/ai-chatbot-for-restaurants-hyderabad'
-      fullPath: '/te/ai-chatbot-for-restaurants-hyderabad'
-      preLoaderRoute: typeof TeAiChatbotForRestaurantsHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/ai-chatbot-for-real-estate-hyderabad': {
-      id: '/te/ai-chatbot-for-real-estate-hyderabad'
-      path: '/te/ai-chatbot-for-real-estate-hyderabad'
-      fullPath: '/te/ai-chatbot-for-real-estate-hyderabad'
-      preLoaderRoute: typeof TeAiChatbotForRealEstateHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/ai-chatbot-for-coaching-institutes-hyderabad': {
-      id: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
-      path: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
-      fullPath: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
-      preLoaderRoute: typeof TeAiChatbotForCoachingInstitutesHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/te/ai-chatbot-for-clinics-hyderabad': {
-      id: '/te/ai-chatbot-for-clinics-hyderabad'
-      path: '/te/ai-chatbot-for-clinics-hyderabad'
-      fullPath: '/te/ai-chatbot-for-clinics-hyderabad'
-      preLoaderRoute: typeof TeAiChatbotForClinicsHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/whatsapp-chatbot': {
-      id: '/services/whatsapp-chatbot'
-      path: '/services/whatsapp-chatbot'
-      fullPath: '/services/whatsapp-chatbot'
-      preLoaderRoute: typeof ServicesWhatsappChatbotRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/voice-agent': {
-      id: '/services/voice-agent'
-      path: '/services/voice-agent'
-      fullPath: '/services/voice-agent'
-      preLoaderRoute: typeof ServicesVoiceAgentRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/ai-video-ads': {
-      id: '/services/ai-video-ads'
-      path: '/services/ai-video-ads'
-      fullPath: '/services/ai-video-ads'
-      preLoaderRoute: typeof ServicesAiVideoAdsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/ai-business-website': {
-      id: '/services/ai-business-website'
-      path: '/services/ai-business-website'
-      fullPath: '/services/ai-business-website'
-      preLoaderRoute: typeof ServicesAiBusinessWebsiteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/ai-automation': {
-      id: '/services/ai-automation'
-      path: '/services/ai-automation'
-      fullPath: '/services/ai-automation'
-      preLoaderRoute: typeof ServicesAiAutomationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/trial': {
-      id: '/hi/trial'
-      path: '/hi/trial'
-      fullPath: '/hi/trial'
-      preLoaderRoute: typeof HiTrialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/terms': {
-      id: '/hi/terms'
-      path: '/hi/terms'
-      fullPath: '/hi/terms'
-      preLoaderRoute: typeof HiTermsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/pricing': {
-      id: '/hi/pricing'
-      path: '/hi/pricing'
-      fullPath: '/hi/pricing'
-      preLoaderRoute: typeof HiPricingRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/book': {
-      id: '/hi/book'
-      path: '/hi/book'
-      fullPath: '/hi/book'
-      preLoaderRoute: typeof HiBookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/ai-chatbot-for-restaurants-hyderabad': {
-      id: '/hi/ai-chatbot-for-restaurants-hyderabad'
-      path: '/hi/ai-chatbot-for-restaurants-hyderabad'
-      fullPath: '/hi/ai-chatbot-for-restaurants-hyderabad'
-      preLoaderRoute: typeof HiAiChatbotForRestaurantsHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/ai-chatbot-for-real-estate-hyderabad': {
-      id: '/hi/ai-chatbot-for-real-estate-hyderabad'
-      path: '/hi/ai-chatbot-for-real-estate-hyderabad'
-      fullPath: '/hi/ai-chatbot-for-real-estate-hyderabad'
-      preLoaderRoute: typeof HiAiChatbotForRealEstateHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/ai-chatbot-for-coaching-institutes-hyderabad': {
-      id: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
-      path: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
-      fullPath: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
-      preLoaderRoute: typeof HiAiChatbotForCoachingInstitutesHyderabadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hi/ai-chatbot-for-clinics-hyderabad': {
-      id: '/hi/ai-chatbot-for-clinics-hyderabad'
-      path: '/hi/ai-chatbot-for-clinics-hyderabad'
-      fullPath: '/hi/ai-chatbot-for-clinics-hyderabad'
-      preLoaderRoute: typeof HiAiChatbotForClinicsHyderabadRouteImport
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/guides/$slug': {
@@ -992,67 +831,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GuidesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/demo/$module': {
-      id: '/demo/$module'
-      path: '/demo/$module'
-      fullPath: '/demo/$module'
-      preLoaderRoute: typeof DemoModuleRouteImport
+    '/hi/': {
+      id: '/hi/'
+      path: '/hi'
+      fullPath: '/hi/'
+      preLoaderRoute: typeof HiIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/services/whatsapp-chatbot': {
-      id: '/te/services/whatsapp-chatbot'
-      path: '/te/services/whatsapp-chatbot'
-      fullPath: '/te/services/whatsapp-chatbot'
-      preLoaderRoute: typeof TeServicesWhatsappChatbotRouteImport
+    '/hi/ai-chatbot-for-clinics-hyderabad': {
+      id: '/hi/ai-chatbot-for-clinics-hyderabad'
+      path: '/hi/ai-chatbot-for-clinics-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-clinics-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForClinicsHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/services/voice-agent': {
-      id: '/te/services/voice-agent'
-      path: '/te/services/voice-agent'
-      fullPath: '/te/services/voice-agent'
-      preLoaderRoute: typeof TeServicesVoiceAgentRouteImport
+    '/hi/ai-chatbot-for-coaching-institutes-hyderabad': {
+      id: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
+      path: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-coaching-institutes-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForCoachingInstitutesHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/services/ai-video-ads': {
-      id: '/te/services/ai-video-ads'
-      path: '/te/services/ai-video-ads'
-      fullPath: '/te/services/ai-video-ads'
-      preLoaderRoute: typeof TeServicesAiVideoAdsRouteImport
+    '/hi/ai-chatbot-for-real-estate-hyderabad': {
+      id: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      path: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-real-estate-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForRealEstateHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/services/ai-business-website': {
-      id: '/te/services/ai-business-website'
-      path: '/te/services/ai-business-website'
-      fullPath: '/te/services/ai-business-website'
-      preLoaderRoute: typeof TeServicesAiBusinessWebsiteRouteImport
+    '/hi/ai-chatbot-for-restaurants-hyderabad': {
+      id: '/hi/ai-chatbot-for-restaurants-hyderabad'
+      path: '/hi/ai-chatbot-for-restaurants-hyderabad'
+      fullPath: '/hi/ai-chatbot-for-restaurants-hyderabad'
+      preLoaderRoute: typeof HiAiChatbotForRestaurantsHyderabadRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/te/services/ai-automation': {
-      id: '/te/services/ai-automation'
-      path: '/te/services/ai-automation'
-      fullPath: '/te/services/ai-automation'
-      preLoaderRoute: typeof TeServicesAiAutomationRouteImport
+    '/hi/book': {
+      id: '/hi/book'
+      path: '/hi/book'
+      fullPath: '/hi/book'
+      preLoaderRoute: typeof HiBookRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/services/whatsapp-chatbot': {
-      id: '/hi/services/whatsapp-chatbot'
-      path: '/hi/services/whatsapp-chatbot'
-      fullPath: '/hi/services/whatsapp-chatbot'
-      preLoaderRoute: typeof HiServicesWhatsappChatbotRouteImport
+    '/hi/pricing': {
+      id: '/hi/pricing'
+      path: '/hi/pricing'
+      fullPath: '/hi/pricing'
+      preLoaderRoute: typeof HiPricingRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/services/voice-agent': {
-      id: '/hi/services/voice-agent'
-      path: '/hi/services/voice-agent'
-      fullPath: '/hi/services/voice-agent'
-      preLoaderRoute: typeof HiServicesVoiceAgentRouteImport
+    '/hi/terms': {
+      id: '/hi/terms'
+      path: '/hi/terms'
+      fullPath: '/hi/terms'
+      preLoaderRoute: typeof HiTermsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/services/ai-video-ads': {
-      id: '/hi/services/ai-video-ads'
-      path: '/hi/services/ai-video-ads'
-      fullPath: '/hi/services/ai-video-ads'
-      preLoaderRoute: typeof HiServicesAiVideoAdsRouteImport
+    '/hi/trial': {
+      id: '/hi/trial'
+      path: '/hi/trial'
+      fullPath: '/hi/trial'
+      preLoaderRoute: typeof HiTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
+      path: '/services'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-automation': {
+      id: '/services/ai-automation'
+      path: '/services/ai-automation'
+      fullPath: '/services/ai-automation'
+      preLoaderRoute: typeof ServicesAiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-business-website': {
+      id: '/services/ai-business-website'
+      path: '/services/ai-business-website'
+      fullPath: '/services/ai-business-website'
+      preLoaderRoute: typeof ServicesAiBusinessWebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/ai-video-ads': {
+      id: '/services/ai-video-ads'
+      path: '/services/ai-video-ads'
+      fullPath: '/services/ai-video-ads'
+      preLoaderRoute: typeof ServicesAiVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/voice-agent': {
+      id: '/services/voice-agent'
+      path: '/services/voice-agent'
+      fullPath: '/services/voice-agent'
+      preLoaderRoute: typeof ServicesVoiceAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/whatsapp-chatbot': {
+      id: '/services/whatsapp-chatbot'
+      path: '/services/whatsapp-chatbot'
+      fullPath: '/services/whatsapp-chatbot'
+      preLoaderRoute: typeof ServicesWhatsappChatbotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/': {
+      id: '/te/'
+      path: '/te'
+      fullPath: '/te/'
+      preLoaderRoute: typeof TeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/ai-chatbot-for-clinics-hyderabad': {
+      id: '/te/ai-chatbot-for-clinics-hyderabad'
+      path: '/te/ai-chatbot-for-clinics-hyderabad'
+      fullPath: '/te/ai-chatbot-for-clinics-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForClinicsHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/ai-chatbot-for-coaching-institutes-hyderabad': {
+      id: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
+      path: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
+      fullPath: '/te/ai-chatbot-for-coaching-institutes-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForCoachingInstitutesHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/ai-chatbot-for-real-estate-hyderabad': {
+      id: '/te/ai-chatbot-for-real-estate-hyderabad'
+      path: '/te/ai-chatbot-for-real-estate-hyderabad'
+      fullPath: '/te/ai-chatbot-for-real-estate-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForRealEstateHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/ai-chatbot-for-restaurants-hyderabad': {
+      id: '/te/ai-chatbot-for-restaurants-hyderabad'
+      path: '/te/ai-chatbot-for-restaurants-hyderabad'
+      fullPath: '/te/ai-chatbot-for-restaurants-hyderabad'
+      preLoaderRoute: typeof TeAiChatbotForRestaurantsHyderabadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/book': {
+      id: '/te/book'
+      path: '/te/book'
+      fullPath: '/te/book'
+      preLoaderRoute: typeof TeBookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/pricing': {
+      id: '/te/pricing'
+      path: '/te/pricing'
+      fullPath: '/te/pricing'
+      preLoaderRoute: typeof TePricingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/terms': {
+      id: '/te/terms'
+      path: '/te/terms'
+      fullPath: '/te/terms'
+      preLoaderRoute: typeof TeTermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/trial': {
+      id: '/te/trial'
+      path: '/te/trial'
+      fullPath: '/te/trial'
+      preLoaderRoute: typeof TeTrialRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/ai-automation': {
+      id: '/hi/services/ai-automation'
+      path: '/hi/services/ai-automation'
+      fullPath: '/hi/services/ai-automation'
+      preLoaderRoute: typeof HiServicesAiAutomationRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hi/services/ai-business-website': {
@@ -1062,11 +1013,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HiServicesAiBusinessWebsiteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/hi/services/ai-automation': {
-      id: '/hi/services/ai-automation'
-      path: '/hi/services/ai-automation'
-      fullPath: '/hi/services/ai-automation'
-      preLoaderRoute: typeof HiServicesAiAutomationRouteImport
+    '/hi/services/ai-video-ads': {
+      id: '/hi/services/ai-video-ads'
+      path: '/hi/services/ai-video-ads'
+      fullPath: '/hi/services/ai-video-ads'
+      preLoaderRoute: typeof HiServicesAiVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/voice-agent': {
+      id: '/hi/services/voice-agent'
+      path: '/hi/services/voice-agent'
+      fullPath: '/hi/services/voice-agent'
+      preLoaderRoute: typeof HiServicesVoiceAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hi/services/whatsapp-chatbot': {
+      id: '/hi/services/whatsapp-chatbot'
+      path: '/hi/services/whatsapp-chatbot'
+      fullPath: '/hi/services/whatsapp-chatbot'
+      preLoaderRoute: typeof HiServicesWhatsappChatbotRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-automation': {
+      id: '/te/services/ai-automation'
+      path: '/te/services/ai-automation'
+      fullPath: '/te/services/ai-automation'
+      preLoaderRoute: typeof TeServicesAiAutomationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-business-website': {
+      id: '/te/services/ai-business-website'
+      path: '/te/services/ai-business-website'
+      fullPath: '/te/services/ai-business-website'
+      preLoaderRoute: typeof TeServicesAiBusinessWebsiteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/ai-video-ads': {
+      id: '/te/services/ai-video-ads'
+      path: '/te/services/ai-video-ads'
+      fullPath: '/te/services/ai-video-ads'
+      preLoaderRoute: typeof TeServicesAiVideoAdsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/voice-agent': {
+      id: '/te/services/voice-agent'
+      path: '/te/services/voice-agent'
+      fullPath: '/te/services/voice-agent'
+      preLoaderRoute: typeof TeServicesVoiceAgentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/te/services/whatsapp-chatbot': {
+      id: '/te/services/whatsapp-chatbot'
+      path: '/te/services/whatsapp-chatbot'
+      fullPath: '/te/services/whatsapp-chatbot'
+      preLoaderRoute: typeof TeServicesWhatsappChatbotRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
