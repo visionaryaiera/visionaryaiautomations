@@ -12,19 +12,19 @@ type Billing = "one_time" | "monthly" | "other";
 type Item = {
   id: string; name: string; group: string; price: number | null; billing: Billing;
   starting?: boolean; note?: string; bundle?: string[]; exclusive?: string;
-  includes?: string[]; delivery?: string; recommended?: boolean;
+  includes?: string[]; excludes?: string[]; revisions?: number; delivery?: string; recommended?: boolean;
 };
 type PubItem = {
   id: string; category: string; name: string; price?: number | null; type: string; billing: string;
-  includes?: string[]; delivery?: string; recommended?: boolean; note?: string; bundle?: { id: string; name: string }[];
+  includes?: string[]; excludes?: string[]; revisions?: number; delivery?: string; recommended?: boolean; note?: string; bundle?: { id: string; name: string }[];
 };
 
 const LIVE_NAMES: Record<string, [string, string]> = {
   starter: ["WhatsApp AI – Starter", "AI agent packages"], growth: ["WhatsApp AI – Growth", "AI agent packages"],
   pro: ["WhatsApp AI – Pro", "AI agent packages"], enterprise: ["WhatsApp AI – Enterprise", "AI agent packages"],
   voice: ["Voice AI agent (add-on)", "AI agent packages"], automation: ["Custom business automation", "AI agent packages"],
-  website: ["AI business website", "Websites"], website_premium: ["Premium AI website", "Websites"],
-  video: ["AI video ad (per video)", "AI video"], video_pack: ["AI video ads – 4 per month", "AI video"],
+  website: ["AI business website", "Website Development"], website_premium: ["Premium AI website", "Website Development"],
+  video: ["AI video ad (per video)", "AI Media & Video"], video_pack: ["AI video ads – 4 per month", "AI Media & Video"],
 };
 
 function liveItems(): Item[] {
@@ -45,7 +45,7 @@ function catalogItems(pub: PubItem[], cats: Record<string, string>): Item[] {
     id: "c:" + x.id, name: x.name, group: cats[x.category] || x.category,
     price: x.type === "custom" || !Number.isInteger(x.price) ? null : (x.price as number),
     billing: x.billing === "monthly" ? "monthly" : x.billing === "one_time" ? "one_time" : "other",
-    starting: x.type === "starting", note: x.note, includes: x.includes, delivery: x.delivery, recommended: x.recommended,
+    starting: x.type === "starting", note: x.note, includes: x.includes, excludes: x.excludes, revisions: x.revisions, delivery: x.delivery, recommended: x.recommended,
     bundle: x.bundle?.map((b) => "c:" + b.id),
   }));
 }
@@ -107,7 +107,8 @@ export function QuoteBuilder() {
               <p className="mt-1 text-xs text-zinc-500">{x.group}</p>
               <p className="mt-3 text-2xl font-semibold text-white">{priceText(x)}</p>
               {x.includes && x.includes.length > 0 && <ul className="mt-3 space-y-1 text-sm text-zinc-300">{x.includes.slice(0, 6).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-cyan" />{i}</li>)}</ul>}
-              {x.delivery && <p className="mt-3 text-xs text-zinc-500">Delivery: {x.delivery}</p>}
+              {x.excludes && x.excludes.length > 0 && <p className="mt-3 text-xs text-amber-200/80">Not included: {x.excludes.join(" · ")}</p>}
+              {(x.delivery || Number.isInteger(x.revisions)) && <p className="mt-2 text-xs text-zinc-500">{[x.delivery && `Delivery: ${x.delivery}`, Number.isInteger(x.revisions) && `${x.revisions} revision round${x.revisions === 1 ? "" : "s"}`].filter(Boolean).join(" · ")}</p>}
             </div>
           ))}
         </div>
@@ -124,7 +125,7 @@ export function QuoteBuilder() {
                   return (
                     <button key={x.id} type="button" onClick={() => toggle(x)} aria-pressed={on}
                       className={`flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition ${on ? "border-accent-cyan bg-accent-cyan/10" : "border-white/10 bg-white/[0.02] hover:border-white/25"}`}>
-                      <span><span className="block text-sm font-medium text-white">{x.name}</span>{x.note && <span className="mt-0.5 block text-[11px] text-zinc-500">{x.note}</span>}{covered && <span className="mt-0.5 block text-[11px] text-accent-cyan">Included in your kit</span>}</span>
+                      <span><span className="block text-sm font-medium text-white">{x.name}</span>{x.note && <span className="mt-0.5 block text-[11px] text-zinc-500">{x.note}</span>}{x.excludes?.some((e) => /monthly/i.test(e)) && <span className="mt-0.5 block text-[11px] text-amber-200/80">{x.excludes.find((e) => /monthly/i.test(e))}</span>}{covered && <span className="mt-0.5 block text-[11px] text-accent-cyan">Included in your kit</span>}</span>
                       <span className="shrink-0 text-sm text-zinc-300">{priceText(x)}</span>
                     </button>
                   );
