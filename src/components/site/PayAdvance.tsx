@@ -18,6 +18,9 @@ type Item = {
   gst: number;
   gst_rate: number;
   total: number;
+  discount?: number;
+  discount_pct?: number;
+  full?: Item;
 };
 let info: Promise<{ on: boolean; items: Item[] }> | null = null;
 const load = () =>
@@ -41,6 +44,7 @@ export function PayAdvance({ plan }: { plan: string }) {
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
+  const [mode, setMode] = useState<"advance" | "full">("advance");
 
   useEffect(() => {
     let live = true;
@@ -64,6 +68,7 @@ export function PayAdvance({ plan }: { plan: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           plan,
+          mode,
           name: fd.get("name"),
           phone: fd.get("phone"),
           consent: !!fd.get("consent"),
@@ -91,24 +96,55 @@ export function PayAdvance({ plan }: { plan: string }) {
         className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-accent-cyan/30 px-6 py-3 text-sm font-medium text-accent-cyan transition hover:bg-accent-cyan/10"
       >
         <Lock className="size-4" /> {t("Pay 50% advance online")} · {inr(item.total)}
+        {item.full && (
+          <span className="block w-full text-[11px] text-[#25D366]">
+            {t("or pay in full and save")} {item.full.discount_pct}%
+          </span>
+        )}
       </button>
     );
+  const q = mode === "full" && item.full ? item.full : item;
 
   return (
     <form
       onSubmit={submit}
       className="mt-3 space-y-2 rounded-2xl border border-white/10 bg-white/5 p-4 text-left text-sm"
     >
+      {item.full && (
+        <div className="grid grid-cols-2 gap-2">
+          {(["advance", "full"] as const).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => setMode(k)}
+              className={`rounded-lg px-2 py-2 text-xs ${mode === k ? "bg-[#25D366]/20 text-white ring-1 ring-[#25D366]" : "bg-black/30 text-zinc-400"}`}
+            >
+              {k === "full"
+                ? `${t("Pay in full – save")} ${item.full!.discount_pct}%`
+                : t("Pay 50% advance")}
+            </button>
+          ))}
+        </div>
+      )}
       <p className="text-zinc-300">
-        {t("Advance")} ({item.advance_pct}%): {inr(item.advance)}
-        {item.gst > 0 && (
+        {q.discount ? (
+          <>
+            {inr(q.price)} − {t("Discount")} ({q.discount_pct}%): {inr(q.discount)} ={" "}
+            {inr(q.advance)}
+          </>
+        ) : (
+          <>
+            {t("Advance")} ({q.advance_pct}%): {inr(q.advance)}
+          </>
+        )}
+        {q.gst > 0 && (
           <>
             {" "}
-            + GST {item.gst_rate}%: {inr(item.gst)}
+            + GST {q.gst_rate}%: {inr(q.gst)}
           </>
         )}
         <span className="block font-semibold text-white">
-          {t("You pay now:")} {inr(item.total)}
+          {t("You pay now:")} {inr(q.total)}
         </span>
       </p>
       <input
@@ -152,7 +188,9 @@ export function PayAdvance({ plan }: { plan: string }) {
         {busy ? t("Opening secure payment…") : t("Continue to secure payment")}
       </button>
       <p className="text-[11px] text-zinc-500">
-        {t("Secure payment by Razorpay. The balance is due at go-live.")}
+        {q.discount
+          ? t("Secure payment by Razorpay. Paid in full – no balance due.")
+          : t("Secure payment by Razorpay. The balance is due at go-live.")}
       </p>
     </form>
   );

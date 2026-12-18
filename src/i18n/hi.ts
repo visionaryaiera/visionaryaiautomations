@@ -174,7 +174,8 @@ export const hi: Record<string, string> = {
   "3-day free trial on our demo number, trained on your business.":
     "हमारे डेमो नंबर पर, आपके बिज़नेस पर ट्रेन किया हुआ 3-दिन का फ्री ट्रायल।",
   "No lock-in": "कोई लॉक-इन नहीं",
-  "Cancel your monthly plan anytime – no long contracts.": "मासिक प्लान कभी भी बंद करें – कोई लंबा कॉन्ट्रैक्ट नहीं।",
+  "Cancel your monthly plan anytime – no long contracts.":
+    "मासिक प्लान कभी भी बंद करें – कोई लंबा कॉन्ट्रैक्ट नहीं।",
   "Start free trial": "फ्री ट्रायल शुरू करें",
   "Read / leave a Google review": "Google रिव्यू पढ़ें / लिखें",
   "Start the conversation": "बातचीत शुरू करें",
@@ -318,7 +319,8 @@ export const hi: Record<string, string> = {
   "+ small monthly support & AI usage plan": "+ छोटा मासिक सपोर्ट और AI इस्तेमाल प्लान",
   "Exact amount in your personalised quotation": "सही रकम आपके पर्सनल कोटेशन में",
   Custom: "Custom",
-  "Try free for 3 days before you pay anything.": "कुछ भी भुगतान करने से पहले 3 दिन मुफ़्त आज़माएँ।",
+  "Try free for 3 days before you pay anything.":
+    "कुछ भी भुगतान करने से पहले 3 दिन मुफ़्त आज़माएँ।",
   "Meta WhatsApp & call charges billed at cost, no markup.":
     "Meta WhatsApp और कॉल चार्ज असली कीमत पर, कोई मार्कअप नहीं।",
   "3-day free trial on our demo number with your business details. No card needed.":
@@ -1002,15 +1004,21 @@ export const hi: Record<string, string> = {
   "Ad-ready exports": "ऐड के लिए तैयार एक्सपोर्ट",
   "5 days": "5 दिन",
   "First cut delivered": "पहला कट डिलीवर",
-  "Going live: what needs extra setup or approval": "Live होने पर: किन चीज़ों के लिए extra setup या approval चाहिए",
-  "WhatsApp on your own number needs Meta's business approval – we guide you through it.": "आपके अपने number पर WhatsApp के लिए Meta business approval ज़रूरी है – हम इसमें आपकी मदद करते हैं।",
-  "Meta WhatsApp message and call charges are billed at cost, separately.": "Meta WhatsApp message और call charges असल लागत पर, अलग से bill होते हैं।",
-  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.": "Voice calling, CRM और दूसरे third-party integrations आपके setup के हिसाब से scope करके quote किए जाते हैं।",
+  "Going live: what needs extra setup or approval":
+    "Live होने पर: किन चीज़ों के लिए extra setup या approval चाहिए",
+  "WhatsApp on your own number needs Meta's business approval – we guide you through it.":
+    "आपके अपने number पर WhatsApp के लिए Meta business approval ज़रूरी है – हम इसमें आपकी मदद करते हैं।",
+  "Meta WhatsApp message and call charges are billed at cost, separately.":
+    "Meta WhatsApp message और call charges असल लागत पर, अलग से bill होते हैं।",
+  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.":
+    "Voice calling, CRM और दूसरे third-party integrations आपके setup के हिसाब से scope करके quote किए जाते हैं।",
   "About your business (optional)": "आपके business के बारे में (optional)",
   "Preferred reply language": "Reply की पसंदीदा भाषा",
   "Same as the customer (auto)": "Customer की भाषा में (auto)",
-  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "आपके 72 घंटे तब शुरू होते हैं जब आप registered WhatsApp number से code भेजते हैं, इंतज़ार के दौरान नहीं।",
-  "Chat on WhatsApp — typically replies in minutes": "WhatsApp पर chat करें — आमतौर पर कुछ मिनटों में जवाब",
+  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.":
+    "आपके 72 घंटे तब शुरू होते हैं जब आप registered WhatsApp number से code भेजते हैं, इंतज़ार के दौरान नहीं।",
+  "Chat on WhatsApp — typically replies in minutes":
+    "WhatsApp पर chat करें — आमतौर पर कुछ मिनटों में जवाब",
   "Call Visionary AI Automations": "Visionary AI Automations को call करें",
   "Outside India:": "भारत के बाहर:",
   "WhatsApp Chatbots": "WhatsApp चैटबॉट",
@@ -1020,21 +1028,29 @@ export const hi: Record<string, string> = {
   "Previous slide": "पिछली स्लाइड",
   "Next slide": "अगली स्लाइड",
   "Workflows that run your business at 3 AM.": "रात 3 बजे भी आपका बिज़नेस चलाने वाले वर्कफ़्लो।",
-  "n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous.": "n8n ऑर्केस्ट्रेशन, CRM सिंक, लीड रूटिंग और API कनेक्शन — हर प्रोसेस अपने आप।",
+  "n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous.":
+    "n8n ऑर्केस्ट्रेशन, CRM सिंक, लीड रूटिंग और API कनेक्शन — हर प्रोसेस अपने आप।",
   "Book, sell, and support — all in WhatsApp.": "बुकिंग, सेल्स और सपोर्ट — सब WhatsApp में।",
-  "Conversational commerce that closes at midnight and speaks Telugu, English & Hindi.": "आधी रात को भी सेल पूरी करने वाली चैट — तेलुगु, अंग्रेज़ी और हिंदी में।",
+  "Conversational commerce that closes at midnight and speaks Telugu, English & Hindi.":
+    "आधी रात को भी सेल पूरी करने वाली चैट — तेलुगु, अंग्रेज़ी और हिंदी में।",
   "Human-like voice, machine-scale patience.": "इंसान जैसी आवाज़, कभी न खत्म होने वाला धैर्य।",
-  "Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls.": "इनबाउंड रिसेप्शन, आउटबाउंड सेल्स कॉल, फ़ॉलो-अप — 24/7, एक भी कॉल मिस नहीं।",
+  "Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls.":
+    "इनबाउंड रिसेप्शन, आउटबाउंड सेल्स कॉल, फ़ॉलो-अप — 24/7, एक भी कॉल मिस नहीं।",
   "Your front desk, now infinite.": "आपका फ्रंट डेस्क, अब हमेशा उपलब्ध।",
-  "Answers, books, verifies, and routes — indistinguishable from your best receptionist.": "जवाब देता है, बुक करता है, वेरिफ़ाई करता है और सही व्यक्ति तक भेजता है — आपके सबसे अच्छे रिसेप्शनिस्ट जैसा।",
+  "Answers, books, verifies, and routes — indistinguishable from your best receptionist.":
+    "जवाब देता है, बुक करता है, वेरिफ़ाई करता है और सही व्यक्ति तक भेजता है — आपके सबसे अच्छे रिसेप्शनिस्ट जैसा।",
   "Back-office on autopilot.": "बैक-ऑफ़िस का काम ऑटोपायलट पर।",
-  "Invoices, CRM hygiene, reports, and reminders — done before your team logs in.": "इनवॉइस, CRM अपडेट, रिपोर्ट और रिमाइंडर — आपकी टीम के लॉग-इन से पहले ही पूरे।",
+  "Invoices, CRM hygiene, reports, and reminders — done before your team logs in.":
+    "इनवॉइस, CRM अपडेट, रिपोर्ट और रिमाइंडर — आपकी टीम के लॉग-इन से पहले ही पूरे।",
   "Sites engineered to convert.": "ग्राहक दिलाने के लिए बनी वेबसाइटें।",
-  "SEO-first, fast, and stunning — with AI baked into every touchpoint.": "SEO के साथ, तेज़ और शानदार — हर जगह AI के साथ।",
+  "SEO-first, fast, and stunning — with AI baked into every touchpoint.":
+    "SEO के साथ, तेज़ और शानदार — हर जगह AI के साथ।",
   "One-page conversion machines.": "एक पेज में लीड लाने वाले पेज।",
-  "Purpose-built for launches, ads, and campaigns — with sub-second LCP.": "लॉन्च, विज्ञापन और कैंपेन के लिए खास — एक सेकंड से कम में लोड।",
+  "Purpose-built for launches, ads, and campaigns — with sub-second LCP.":
+    "लॉन्च, विज्ञापन और कैंपेन के लिए खास — एक सेकंड से कम में लोड।",
   "Cinema-grade ads at internet speed.": "सिनेमा जैसी क्वालिटी के विज्ञापन, इंटरनेट की रफ़्तार से।",
-  "CGI, UGC, product spots, and motion graphics — engineered to scroll-stop.": "CGI, UGC, प्रोडक्ट विज्ञापन और मोशन ग्राफ़िक्स — स्क्रॉल रोककर देखने लायक।",
+  "CGI, UGC, product spots, and motion graphics — engineered to scroll-stop.":
+    "CGI, UGC, प्रोडक्ट विज्ञापन और मोशन ग्राफ़िक्स — स्क्रॉल रोककर देखने लायक।",
   // Trial form: 3 steps + industry questions
   "Clinic / Hospital": "क्लिनिक / हॉस्पिटल",
   "Doctors & specialties": "डॉक्टर और स्पेशलिटी",
@@ -1055,15 +1071,17 @@ export const hi: Record<string, string> = {
   "Walk-in or appointment?": "वॉक-इन या अपॉइंटमेंट?",
   "Packages or memberships?": "पैकेज या मेंबरशिप?",
   "For men, women or both?": "पुरुष, महिला या दोनों के लिए?",
-  "Other": "अन्य",
+  Other: "अन्य",
   "Your business": "आपका बिज़नेस",
   "What customers ask": "ग्राहक क्या पूछते हैं",
   "Fine-tune (optional)": "और बेहतर बनाएँ (वैकल्पिक)",
   "Google Maps link (optional)": "Google Maps लिंक (वैकल्पिक)",
   "Holidays / closed days": "छुट्टियाँ / बंद रहने के दिन",
   "Website or Instagram (optional)": "वेबसाइट या Instagram (वैकल्पिक)",
-  "Top 3 questions customers ask — with your answers": "ग्राहकों के 3 सबसे आम सवाल — आपके जवाबों के साथ",
-  "This is what makes your AI sound like your own staff.": "इसी से आपका AI आपके अपने स्टाफ़ जैसा जवाब देता है।",
+  "Top 3 questions customers ask — with your answers":
+    "ग्राहकों के 3 सबसे आम सवाल — आपके जवाबों के साथ",
+  "This is what makes your AI sound like your own staff.":
+    "इसी से आपका AI आपके अपने स्टाफ़ जैसा जवाब देता है।",
   "How should customers book or order?": "ग्राहक बुकिंग या ऑर्डर कैसे करें?",
   "Reply style": "जवाब का अंदाज़",
   "Friendly & warm": "दोस्ताना और अपनापन",
@@ -1073,23 +1091,31 @@ export const hi: Record<string, string> = {
   "Please choose your business type.": "कृपया अपने बिज़नेस का प्रकार चुनें।",
   "Please type your business type.": "कृपया अपने बिज़नेस का प्रकार लिखें।",
   "Please fill in the highlighted field.": "कृपया हाइलाइट किया गया फ़ील्ड भरें।",
-  "Excellent — your AI will answer like your own staff.": "बहुत बढ़िया — आपका AI आपके अपने स्टाफ़ की तरह जवाब देगा।",
-  "Good. Add your top customer questions to make it even sharper.": "अच्छा है। ग्राहकों के आम सवाल जोड़ें, जवाब और सटीक होंगे।",
-  "Add services, timings and common questions so your AI gives exact answers.": "सेवाएँ, समय और आम सवाल जोड़ें ताकि आपका AI सटीक जवाब दे।",
-  "Steps": "चरण",
+  "Excellent — your AI will answer like your own staff.":
+    "बहुत बढ़िया — आपका AI आपके अपने स्टाफ़ की तरह जवाब देगा।",
+  "Good. Add your top customer questions to make it even sharper.":
+    "अच्छा है। ग्राहकों के आम सवाल जोड़ें, जवाब और सटीक होंगे।",
+  "Add services, timings and common questions so your AI gives exact answers.":
+    "सेवाएँ, समय और आम सवाल जोड़ें ताकि आपका AI सटीक जवाब दे।",
+  Steps: "चरण",
   "How well your AI will know your business": "आपका AI आपके बिज़नेस को कितना जानेगा",
   "Business type": "बिज़नेस का प्रकार",
   "e.g. Gym, Interior design, Car showroom": "जैसे: जिम, इंटीरियर डिज़ाइन, कार शोरूम",
   "Your business type": "आपके बिज़नेस का प्रकार",
-  "My prices change case by case — the AI should never quote a price, only offer a callback.": "मेरे दाम हर केस में अलग होते हैं — AI कभी दाम न बताए, सिर्फ़ कॉलबैक ऑफ़र करे।",
-  "All optional — skip anything you like. More detail means sharper replies.": "सब वैकल्पिक है — जो चाहें छोड़ दें। ज़्यादा जानकारी से जवाब और सटीक होंगे।",
-  "Back": "पीछे",
-  "Next": "आगे",
+  "My prices change case by case — the AI should never quote a price, only offer a callback.":
+    "मेरे दाम हर केस में अलग होते हैं — AI कभी दाम न बताए, सिर्फ़ कॉलबैक ऑफ़र करे।",
+  "All optional — skip anything you like. More detail means sharper replies.":
+    "सब वैकल्पिक है — जो चाहें छोड़ दें। ज़्यादा जानकारी से जवाब और सटीक होंगे।",
+  Back: "पीछे",
+  Next: "आगे",
   "Live in 7–14 days": "7–14 दिनों में लाइव",
-  "Live in 2–4 weeks (voice agent & integrations)": "2–4 हफ़्तों में लाइव (वॉइस एजेंट और इंटीग्रेशन)",
+  "Live in 2–4 weeks (voice agent & integrations)":
+    "2–4 हफ़्तों में लाइव (वॉइस एजेंट और इंटीग्रेशन)",
   "Timeline in your quotation": "टाइमलाइन आपके कोटेशन में",
-  "Prices exclude GST (18% added on the invoice).": "कीमतों में GST शामिल नहीं (इनवॉइस में 18% जोड़ा जाएगा)।",
-  "Payment: 50% advance to start, 50% at go-live.": "भुगतान: शुरू करने के लिए 50% एडवांस, लाइव होने पर 50%।",
+  "Prices exclude GST (18% added on the invoice).":
+    "कीमतों में GST शामिल नहीं (इनवॉइस में 18% जोड़ा जाएगा)।",
+  "Payment: 50% advance to start, 50% at go-live.":
+    "भुगतान: शुरू करने के लिए 50% एडवांस, लाइव होने पर 50%।",
   "How many people work in your business?": "आपके बिज़नेस में कितने लोग काम करते हैं?",
   "Prefer not to say": "नहीं बताना चाहते",
   "Just me": "सिर्फ़ मैं",
@@ -1102,62 +1128,92 @@ export const hi: Record<string, string> = {
   "₹15,000–35,000": "₹15,000–35,000",
   "₹35,000–75,000": "₹35,000–75,000",
   "₹75,000+": "₹75,000+",
-  "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI": "हैदराबाद रेस्टोरेंट के लिए AI WhatsApp चैटबॉट | Visionary AI",
-  "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.": "हैदराबाद के रेस्टोरेंट और कैफ़े के लिए AI WhatsApp असिस्टेंट: मेन्यू और दाम बताता है, टेबल बुकिंग लेता है, टाइमिंग और लोकेशन तेलुगु, अंग्रेज़ी और हिंदी में बताता है। फ्री ट्रायल।",
-  "For restaurants · cafes · cloud kitchens · caterers": "रेस्टोरेंट · कैफ़े · क्लाउड किचन · कैटरर के लिए",
-  "Answer every food enquiry on WhatsApp – even at peak hours": "पीक टाइम में भी हर फ़ूड इंक्वायरी का WhatsApp पर जवाब",
-  "Customers ask for the menu, prices, timings and table availability while your staff are busy serving. Your AI assistant replies in seconds in Telugu, English or Hindi and takes the booking.": "जब आपका स्टाफ़ सर्व करने में व्यस्त होता है, ग्राहक मेन्यू, दाम, टाइमिंग और टेबल के बारे में पूछते हैं। आपका AI असिस्टेंट तेलुगु, अंग्रेज़ी या हिंदी में सेकंडों में जवाब देकर बुकिंग लेता है।",
+  "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI":
+    "हैदराबाद रेस्टोरेंट के लिए AI WhatsApp चैटबॉट | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.":
+    "हैदराबाद के रेस्टोरेंट और कैफ़े के लिए AI WhatsApp असिस्टेंट: मेन्यू और दाम बताता है, टेबल बुकिंग लेता है, टाइमिंग और लोकेशन तेलुगु, अंग्रेज़ी और हिंदी में बताता है। फ्री ट्रायल।",
+  "For restaurants · cafes · cloud kitchens · caterers":
+    "रेस्टोरेंट · कैफ़े · क्लाउड किचन · कैटरर के लिए",
+  "Answer every food enquiry on WhatsApp – even at peak hours":
+    "पीक टाइम में भी हर फ़ूड इंक्वायरी का WhatsApp पर जवाब",
+  "Customers ask for the menu, prices, timings and table availability while your staff are busy serving. Your AI assistant replies in seconds in Telugu, English or Hindi and takes the booking.":
+    "जब आपका स्टाफ़ सर्व करने में व्यस्त होता है, ग्राहक मेन्यू, दाम, टाइमिंग और टेबल के बारे में पूछते हैं। आपका AI असिस्टेंट तेलुगु, अंग्रेज़ी या हिंदी में सेकंडों में जवाब देकर बुकिंग लेता है।",
   "Menu questions missed during rush hours": "भीड़ के समय मेन्यू के सवाल छूट जाते हैं",
-  "Staff answer the same timing & location questions": "स्टाफ़ बार-बार वही टाइमिंग और लोकेशन बताता है",
+  "Staff answer the same timing & location questions":
+    "स्टाफ़ बार-बार वही टाइमिंग और लोकेशन बताता है",
   "Table bookings lost in calls and chats": "कॉल और चैट में टेबल बुकिंग खो जाती है",
-  "Party and catering enquiries not followed up": "पार्टी और कैटरिंग इंक्वायरी का फ़ॉलो-अप नहीं होता",
+  "Party and catering enquiries not followed up":
+    "पार्टी और कैटरिंग इंक्वायरी का फ़ॉलो-अप नहीं होता",
   "Every customer answered in seconds, 24/7": "हर ग्राहक को 24/7 सेकंडों में जवाब",
-  "Menu, prices, timings & location answered automatically": "मेन्यू, दाम, टाइमिंग और लोकेशन अपने-आप",
+  "Menu, prices, timings & location answered automatically":
+    "मेन्यू, दाम, टाइमिंग और लोकेशन अपने-आप",
   "Table bookings confirmed on WhatsApp": "टेबल बुकिंग WhatsApp पर कन्फ़र्म",
   "Party & catering leads tracked for follow-up": "पार्टी और कैटरिंग लीड फ़ॉलो-अप के लिए ट्रैक",
   "Menu & prices": "मेन्यू और दाम",
-  "Shares your menu, prices and today's specials the moment a customer asks.": "ग्राहक के पूछते ही आपका मेन्यू, दाम और आज के स्पेशल भेजता है।",
+  "Shares your menu, prices and today's specials the moment a customer asks.":
+    "ग्राहक के पूछते ही आपका मेन्यू, दाम और आज के स्पेशल भेजता है।",
   "Table booking": "टेबल बुकिंग",
-  "Customer picks a day, time and number of guests; the booking is confirmed on WhatsApp.": "ग्राहक दिन, समय और लोगों की संख्या चुनता है; बुकिंग WhatsApp पर कन्फ़र्म होती है।",
+  "Customer picks a day, time and number of guests; the booking is confirmed on WhatsApp.":
+    "ग्राहक दिन, समय और लोगों की संख्या चुनता है; बुकिंग WhatsApp पर कन्फ़र्म होती है।",
   "Party & catering enquiries": "पार्टी और कैटरिंग इंक्वायरी",
-  "Collects date, guests and budget, then passes the lead to your manager to close.": "तारीख़, मेहमान और बजट लेकर लीड आपके मैनेजर को देता है।",
-  "Happy customers get a review link after their visit to grow your rating.": "खुश ग्राहकों को विज़िट के बाद रिव्यू लिंक मिलता है, आपकी रेटिंग बढ़ती है।",
+  "Collects date, guests and budget, then passes the lead to your manager to close.":
+    "तारीख़, मेहमान और बजट लेकर लीड आपके मैनेजर को देता है।",
+  "Happy customers get a review link after their visit to grow your rating.":
+    "खुश ग्राहकों को विज़िट के बाद रिव्यू लिंक मिलता है, आपकी रेटिंग बढ़ती है।",
   "Customer books a table for Saturday dinner": "ग्राहक शनिवार डिनर के लिए टेबल बुक करता है",
-  "Can customers order and pay through the chatbot?": "क्या ग्राहक चैटबॉट से ऑर्डर और पेमेंट कर सकते हैं?",
-  "It takes order and booking enquiries and passes them to your team. Online payment or POS integration is scoped separately in your quotation.": "यह ऑर्डर और बुकिंग इंक्वायरी लेकर आपकी टीम को देता है। ऑनलाइन पेमेंट या POS इंटीग्रेशन आपके कोटेशन में अलग से तय होता है।",
+  "Can customers order and pay through the chatbot?":
+    "क्या ग्राहक चैटबॉट से ऑर्डर और पेमेंट कर सकते हैं?",
+  "It takes order and booking enquiries and passes them to your team. Online payment or POS integration is scoped separately in your quotation.":
+    "यह ऑर्डर और बुकिंग इंक्वायरी लेकर आपकी टीम को देता है। ऑनलाइन पेमेंट या POS इंटीग्रेशन आपके कोटेशन में अलग से तय होता है।",
   "Can it reply in Telugu?": "क्या यह तेलुगु में जवाब देता है?",
-  "Yes – it replies in Telugu, English or Hindi, in the language the customer writes in.": "हाँ – ग्राहक जिस भाषा में लिखता है उसी में, तेलुगु, अंग्रेज़ी या हिंदी में जवाब देता है।",
+  "Yes – it replies in Telugu, English or Hindi, in the language the customer writes in.":
+    "हाँ – ग्राहक जिस भाषा में लिखता है उसी में, तेलुगु, अंग्रेज़ी या हिंदी में जवाब देता है।",
   "AI for restaurants": "रेस्टोरेंट के लिए AI",
-  "Coaching Institute AI WhatsApp Chatbot | Visionary AI": "हैदराबाद कोचिंग संस्थानों के लिए AI WhatsApp चैटबॉट | Visionary AI",
-  "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.": "हैदराबाद के कोचिंग सेंटर और स्कूल के लिए AI WhatsApp असिस्टेंट: फ़ीस और बैच टाइमिंग बताता है, डेमो क्लास बुक करता है और एडमिशन फ़ॉलो-अप करता है।",
-  "For coaching · tuition · schools · training institutes": "कोचिंग · ट्यूशन · स्कूल · ट्रेनिंग संस्थानों के लिए",
-  "Turn every course enquiry into a demo class – on WhatsApp": "हर कोर्स इंक्वायरी को WhatsApp पर डेमो क्लास में बदलें",
-  "Students and parents ask about fees, batches and timings in the evening and on weekends. Your AI assistant answers in Telugu, English or Hindi, books a demo class and reminds them to come.": "छात्र और माता-पिता शाम और वीकेंड पर फ़ीस, बैच और टाइमिंग पूछते हैं। आपका AI असिस्टेंट तेलुगु, अंग्रेज़ी या हिंदी में जवाब देकर डेमो क्लास बुक करता है और याद दिलाता है।",
+  "Coaching Institute AI WhatsApp Chatbot | Visionary AI":
+    "हैदराबाद कोचिंग संस्थानों के लिए AI WhatsApp चैटबॉट | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.":
+    "हैदराबाद के कोचिंग सेंटर और स्कूल के लिए AI WhatsApp असिस्टेंट: फ़ीस और बैच टाइमिंग बताता है, डेमो क्लास बुक करता है और एडमिशन फ़ॉलो-अप करता है।",
+  "For coaching · tuition · schools · training institutes":
+    "कोचिंग · ट्यूशन · स्कूल · ट्रेनिंग संस्थानों के लिए",
+  "Turn every course enquiry into a demo class – on WhatsApp":
+    "हर कोर्स इंक्वायरी को WhatsApp पर डेमो क्लास में बदलें",
+  "Students and parents ask about fees, batches and timings in the evening and on weekends. Your AI assistant answers in Telugu, English or Hindi, books a demo class and reminds them to come.":
+    "छात्र और माता-पिता शाम और वीकेंड पर फ़ीस, बैच और टाइमिंग पूछते हैं। आपका AI असिस्टेंट तेलुगु, अंग्रेज़ी या हिंदी में जवाब देकर डेमो क्लास बुक करता है और याद दिलाता है।",
   "Evening and weekend enquiries answered late": "शाम और वीकेंड की इंक्वायरी का देर से जवाब",
-  "Counsellors repeat fees & batch details all day": "काउंसलर दिनभर फ़ीस और बैच की जानकारी दोहराते हैं",
+  "Counsellors repeat fees & batch details all day":
+    "काउंसलर दिनभर फ़ीस और बैच की जानकारी दोहराते हैं",
   "Demo class no-shows": "डेमो क्लास में न आना",
   "Admission leads from ads not followed up": "ऐड से आई एडमिशन लीड का फ़ॉलो-अप नहीं",
-  "Every student and parent answered in seconds, 24/7": "हर छात्र और माता-पिता को 24/7 सेकंडों में जवाब",
-  "Fees, batches, timings & location answered automatically": "फ़ीस, बैच, टाइमिंग और लोकेशन अपने-आप",
+  "Every student and parent answered in seconds, 24/7":
+    "हर छात्र और माता-पिता को 24/7 सेकंडों में जवाब",
+  "Fees, batches, timings & location answered automatically":
+    "फ़ीस, बैच, टाइमिंग और लोकेशन अपने-आप",
   "Demo classes booked with reminders": "रिमाइंडर के साथ डेमो क्लास बुकिंग",
   "Every admission lead scored and followed up": "हर एडमिशन लीड को स्कोर और फ़ॉलो-अप",
   "Fees & batch details": "फ़ीस और बैच की जानकारी",
-  "Answers course fees, batch timings, duration and location the moment someone asks.": "कोई पूछे तो तुरंत कोर्स फ़ीस, बैच टाइमिंग, अवधि और लोकेशन बताता है।",
+  "Answers course fees, batch timings, duration and location the moment someone asks.":
+    "कोई पूछे तो तुरंत कोर्स फ़ीस, बैच टाइमिंग, अवधि और लोकेशन बताता है।",
   "Demo class booking": "डेमो क्लास बुकिंग",
-  "Student picks a demo slot; confirmation and a reminder are sent automatically.": "छात्र डेमो स्लॉट चुनता है; कन्फ़र्मेशन और रिमाइंडर अपने-आप जाते हैं।",
+  "Student picks a demo slot; confirmation and a reminder are sent automatically.":
+    "छात्र डेमो स्लॉट चुनता है; कन्फ़र्मेशन और रिमाइंडर अपने-आप जाते हैं।",
   "Admission follow-ups": "एडमिशन फ़ॉलो-अप",
-  "Interested students are scored and followed up, so your counsellors call the right people first.": "रुचि रखने वाले छात्रों को स्कोर देकर फ़ॉलो-अप करता है, ताकि काउंसलर पहले सही लोगों को कॉल करें।",
+  "Interested students are scored and followed up, so your counsellors call the right people first.":
+    "रुचि रखने वाले छात्रों को स्कोर देकर फ़ॉलो-अप करता है, ताकि काउंसलर पहले सही लोगों को कॉल करें।",
   "Parents in their language": "माता-पिता से उनकी भाषा में",
-  "Replies in Telugu, English or Hindi – whichever the parent writes in.": "माता-पिता जिस भाषा में लिखें उसी में, तेलुगु, अंग्रेज़ी या हिंदी में जवाब।",
+  "Replies in Telugu, English or Hindi – whichever the parent writes in.":
+    "माता-पिता जिस भाषा में लिखें उसी में, तेलुगु, अंग्रेज़ी या हिंदी में जवाब।",
   "Parent books a demo class at 9:15 PM": "माता-पिता रात 9:15 बजे डेमो क्लास बुक करते हैं",
-  "Can it share fees and batch details exactly as we set them?": "क्या यह फ़ीस और बैच की जानकारी हमारे बताए अनुसार ही देगा?",
-  "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.": "हाँ। यह सिर्फ़ आपकी दी हुई फ़ीस, बैच और ऑफ़र बताता है; बाकी सब आपके काउंसलर को जाता है।",
-  "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.": "हाँ – फ्री ट्रायल के बाद हम इसे आधिकारिक Meta API से आपके संस्थान के WhatsApp Business नंबर से जोड़ते हैं।",
+  "Can it share fees and batch details exactly as we set them?":
+    "क्या यह फ़ीस और बैच की जानकारी हमारे बताए अनुसार ही देगा?",
+  "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.":
+    "हाँ। यह सिर्फ़ आपकी दी हुई फ़ीस, बैच और ऑफ़र बताता है; बाकी सब आपके काउंसलर को जाता है।",
+  "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.":
+    "हाँ – फ्री ट्रायल के बाद हम इसे आधिकारिक Meta API से आपके संस्थान के WhatsApp Business नंबर से जोड़ते हैं।",
   "AI for coaching institutes": "कोचिंग संस्थानों के लिए AI",
   "Meta-verified business": "Meta-वेरिफ़ाइड बिज़नेस",
   "MSME (Udyam) registered": "MSME (उद्यम) रजिस्टर्ड",
   "GST registered": "GST रजिस्टर्ड",
-  "Guides": "गाइड",
+  Guides: "गाइड",
   "Guides for business owners": "बिज़नेस मालिकों के लिए गाइड",
   "Plain-language answers before you invest in AI.": "AI में निवेश से पहले आसान भाषा में जवाब।",
   "In English": "अंग्रेज़ी में",
@@ -1169,18 +1225,24 @@ export const hi: Record<string, string> = {
   "Please check your phone number.": "कृपया अपना फ़ोन नंबर जाँचें।",
   "Please tick the box so we can call you.": "कृपया बॉक्स पर टिक करें ताकि हम आपको कॉल कर सकें।",
   "Please pick a day and time.": "कृपया दिन और समय चुनें।",
-  "Sorry, that time was just taken. Please pick another one.": "माफ़ कीजिए, वह समय अभी बुक हो गया। कृपया दूसरा समय चुनें।",
-  "This number already has a call booked. To change it, message us on WhatsApp.": "इस नंबर पर पहले से कॉल बुक है। बदलने के लिए WhatsApp पर मैसेज करें।",
-  "Too many bookings right now. Please message us on WhatsApp.": "अभी बहुत सारी बुकिंग हैं। कृपया WhatsApp पर मैसेज करें।",
-  "Online booking is paused. Please message us on WhatsApp.": "ऑनलाइन बुकिंग अभी रुकी हुई है। कृपया WhatsApp पर मैसेज करें।",
+  "Sorry, that time was just taken. Please pick another one.":
+    "माफ़ कीजिए, वह समय अभी बुक हो गया। कृपया दूसरा समय चुनें।",
+  "This number already has a call booked. To change it, message us on WhatsApp.":
+    "इस नंबर पर पहले से कॉल बुक है। बदलने के लिए WhatsApp पर मैसेज करें।",
+  "Too many bookings right now. Please message us on WhatsApp.":
+    "अभी बहुत सारी बुकिंग हैं। कृपया WhatsApp पर मैसेज करें।",
+  "Online booking is paused. Please message us on WhatsApp.":
+    "ऑनलाइन बुकिंग अभी रुकी हुई है। कृपया WhatsApp पर मैसेज करें।",
   "Free · No card needed": "फ्री · कार्ड की ज़रूरत नहीं",
   "Book a free 10-minute call": "फ्री 10 मिनट की कॉल बुक करें",
-  "Pick a time that suits you. Our expert calls you, understands your business and tells you what AI can do for you, with a clear price.": "अपनी सुविधा का समय चुनें। हमारे एक्सपर्ट आपको कॉल करेंगे, आपका बिज़नेस समझेंगे और बताएँगे कि AI आपके लिए क्या कर सकता है और कीमत क्या होगी।",
+  "Pick a time that suits you. Our expert calls you, understands your business and tells you what AI can do for you, with a clear price.":
+    "अपनी सुविधा का समय चुनें। हमारे एक्सपर्ट आपको कॉल करेंगे, आपका बिज़नेस समझेंगे और बताएँगे कि AI आपके लिए क्या कर सकता है और कीमत क्या होगी।",
   "10 minutes": "10 मिनट",
   "We call you": "कॉल हम करेंगे",
   "Telugu, English or Hindi": "तेलुगु, अंग्रेज़ी या हिंदी",
   "Your call is booked": "आपकी कॉल बुक हो गई",
-  "Our expert will call you at this time. Please keep your phone with you.": "इस समय हमारे एक्सपर्ट आपको कॉल करेंगे। कृपया फ़ोन अपने पास रखें।",
+  "Our expert will call you at this time. Please keep your phone with you.":
+    "इस समय हमारे एक्सपर्ट आपको कॉल करेंगे। कृपया फ़ोन अपने पास रखें।",
   "Add to my calendar": "मेरे कैलेंडर में जोड़ें",
   "Need to change or cancel the call?": "कॉल बदलनी या रद्द करनी है?",
   "Loading free times…": "खाली समय लोड हो रहे हैं…",
@@ -1191,13 +1253,15 @@ export const hi: Record<string, string> = {
   "2. Pick a time (IST)": "2. समय चुनें (IST)",
   "3. Your details": "3. आपकी जानकारी",
   "What would you like help with?": "आपको किस काम में मदद चाहिए?",
-  "You may call me and send me WhatsApp messages about this call.": "इस कॉल के बारे में आप मुझे कॉल कर सकते हैं और WhatsApp मैसेज भेज सकते हैं।",
+  "You may call me and send me WhatsApp messages about this call.":
+    "इस कॉल के बारे में आप मुझे कॉल कर सकते हैं और WhatsApp मैसेज भेज सकते हैं।",
   "Booking…": "बुक हो रहा है…",
   "Book my free call": "मेरी फ्री कॉल बुक करें",
   // pricing page + Quote Builder
   "Build your quote": "अपना कोटेशन बनाएँ",
-  "Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.": "जो चाहिए वह चुनें और तुरंत अनुमान देखें – फ़ोन नंबर की ज़रूरत नहीं। आपकी ज़रूरत समझने के बाद फॉर्मल कोटेशन में फ़ाइनल कीमत तय होती है।",
-  "Recommended": "सुझाया गया",
+  "Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.":
+    "जो चाहिए वह चुनें और तुरंत अनुमान देखें – फ़ोन नंबर की ज़रूरत नहीं। आपकी ज़रूरत समझने के बाद फॉर्मल कोटेशन में फ़ाइनल कीमत तय होती है।",
+  Recommended: "सुझाया गया",
   "Not included:": "शामिल नहीं:",
   "Delivery:": "डिलीवरी:",
   "revision round": "रिवीज़न राउंड",
@@ -1206,15 +1270,16 @@ export const hi: Record<string, string> = {
   "Your estimate": "आपका अनुमान",
   "Select services to see an estimate.": "अनुमान देखने के लिए सेवाएँ चुनें।",
   "in kit": "किट में",
-  "quote": "कोटेशन",
+  quote: "कोटेशन",
   "One-time": "एक बार",
   "One-time total": "एक बार कुल",
-  "Monthly": "मासिक",
+  Monthly: "मासिक",
   "Monthly total": "मासिक कुल",
   "Estimate only – not a binding quotation.": "यह केवल अनुमान है – अंतिम कोटेशन नहीं।",
-  "\"from\" prices depend on scope.": "\"से\" वाली कीमतें काम के दायरे पर निर्भर हैं।",
+  '"from" prices depend on scope.': '"से" वाली कीमतें काम के दायरे पर निर्भर हैं।',
   "Custom items are priced in your quotation.": "कस्टम सेवाओं की कीमत आपके कोटेशन में बताई जाएगी।",
-  "Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.": "विज्ञापन बजट, डोमेन, होस्टिंग, थर्ड-पार्टी सब्सक्रिप्शन और उपयोग शुल्क (कॉल, मैसेज, AI) अलग से हैं, जब तक बताया न जाए।",
+  "Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.":
+    "विज्ञापन बजट, डोमेन, होस्टिंग, थर्ड-पार्टी सब्सक्रिप्शन और उपयोग शुल्क (कॉल, मैसेज, AI) अलग से हैं, जब तक बताया न जाए।",
   "Get formal quotation on WhatsApp": "WhatsApp पर फॉर्मल कोटेशन पाएँ",
   "Custom quote": "कस्टम कोटेशन",
   "AI agent packages": "AI एजेंट पैकेज",
@@ -1226,55 +1291,82 @@ export const hi: Record<string, string> = {
   "Digital Marketing (monthly, ad budget excluded)": "डिजिटल मार्केटिंग (मासिक, विज्ञापन बजट अलग)",
   "Combo kits": "कॉम्बो किट",
   "Add-ons": "ऐड-ऑन",
-  "One-time setup · monthly support plan is in your quotation": "एक बार सेटअप · मासिक सपोर्ट प्लान आपके कोटेशन में",
-  "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.": "साफ़ शुरुआती कीमतें, कोई छिपा शुल्क नहीं। नीचे पैकेज चुनें या अपना अनुमान बनाएँ।",
-  "Need more than one service? Build your quote →": "एक से ज़्यादा सेवाएँ चाहिए? अपना कोटेशन बनाएँ →",
+  "One-time setup · monthly support plan is in your quotation":
+    "एक बार सेटअप · मासिक सपोर्ट प्लान आपके कोटेशन में",
+  "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.":
+    "साफ़ शुरुआती कीमतें, कोई छिपा शुल्क नहीं। नीचे पैकेज चुनें या अपना अनुमान बनाएँ।",
+  "Need more than one service? Build your quote →":
+    "एक से ज़्यादा सेवाएँ चाहिए? अपना कोटेशन बनाएँ →",
   "Compare all features": "सभी फ़ीचर्स की तुलना करें",
   more: "और",
   // terms page (owner-approved policy, 17 Dec 2026)
   "Back home": "होम पर वापस",
   "Terms of Service": "सेवा की शर्तें",
   "Last updated: 17 December 2026": "आख़िरी बदलाव: 17 दिसंबर 2026",
-  "This is a translation. If it differs from the English version, the English version applies.": "यह अनुवाद है। अगर यह अंग्रेज़ी संस्करण से अलग हो, तो अंग्रेज़ी संस्करण लागू होगा।",
-  "These terms govern your use of the Visionary AI Automations website and services.": "ये शर्तें Visionary AI Automations की वेबसाइट और सेवाओं के उपयोग पर लागू होती हैं।",
+  "This is a translation. If it differs from the English version, the English version applies.":
+    "यह अनुवाद है। अगर यह अंग्रेज़ी संस्करण से अलग हो, तो अंग्रेज़ी संस्करण लागू होगा।",
+  "These terms govern your use of the Visionary AI Automations website and services.":
+    "ये शर्तें Visionary AI Automations की वेबसाइट और सेवाओं के उपयोग पर लागू होती हैं।",
   "Use of service": "सेवा का उपयोग",
-  "You agree to use our services lawfully and not to attempt to disrupt, reverse engineer, or misuse them.": "आप सहमत हैं कि हमारी सेवाओं का उपयोग क़ानूनी तरीके से करेंगे और उन्हें बाधित करने, रिवर्स इंजीनियर करने या दुरुपयोग करने की कोशिश नहीं करेंगे।",
-  "Engagements": "पेड प्रोजेक्ट",
-  "Paid engagements are governed by a separate written statement of work signed by both parties.": "पेड प्रोजेक्ट पर दोनों पक्षों द्वारा हस्ताक्षरित अलग लिखित वर्क एग्रीमेंट (statement of work) लागू होता है।",
+  "You agree to use our services lawfully and not to attempt to disrupt, reverse engineer, or misuse them.":
+    "आप सहमत हैं कि हमारी सेवाओं का उपयोग क़ानूनी तरीके से करेंगे और उन्हें बाधित करने, रिवर्स इंजीनियर करने या दुरुपयोग करने की कोशिश नहीं करेंगे।",
+  Engagements: "पेड प्रोजेक्ट",
+  "Paid engagements are governed by a separate written statement of work signed by both parties.":
+    "पेड प्रोजेक्ट पर दोनों पक्षों द्वारा हस्ताक्षरित अलग लिखित वर्क एग्रीमेंट (statement of work) लागू होता है।",
   "Payments, cancellation & refunds": "भुगतान, कैंसलेशन और रिफंड",
   "Try before you pay:": "भुगतान से पहले आज़माएँ:",
   "the 3-day free trial needs no payment.": "3 दिन के फ्री ट्रायल के लिए कोई भुगतान नहीं चाहिए।",
   "Setup payment:": "सेटअप भुगतान:",
-  "50% advance to start, 50% at go-live (UPI, bank transfer or payment link). Prices exclude GST (18% added on the invoice). An invoice is provided for every payment.": "शुरू करने के लिए 50% एडवांस, लाइव होने पर 50% (UPI, बैंक ट्रांसफ़र या पेमेंट लिंक)। कीमतों में GST शामिल नहीं (इनवॉइस में 18% जोड़ा जाता है)। हर भुगतान का इनवॉइस मिलता है।",
+  "50% advance to start, 50% at go-live (UPI, bank transfer or payment link). Prices exclude GST (18% added on the invoice). An invoice is provided for every payment.":
+    "शुरू करने के लिए 50% एडवांस, लाइव होने पर 50% (UPI, बैंक ट्रांसफ़र या पेमेंट लिंक)। कीमतों में GST शामिल नहीं (इनवॉइस में 18% जोड़ा जाता है)। हर भुगतान का इनवॉइस मिलता है।",
   "Cancelling before work starts:": "काम शुरू होने से पहले कैंसल करने पर:",
-  "if you cancel before we begin work on your project, the advance is refunded in full.": "अगर हमारे काम शुरू करने से पहले आप कैंसल करते हैं, तो पूरा एडवांस वापस किया जाता है।",
+  "if you cancel before we begin work on your project, the advance is refunded in full.":
+    "अगर हमारे काम शुरू करने से पहले आप कैंसल करते हैं, तो पूरा एडवांस वापस किया जाता है।",
   "Cancelling after work starts:": "काम शुरू होने के बाद कैंसल करने पर:",
-  "the advance covers work already done and is not refundable. The go-live balance is not charged if the project is cancelled before go-live.": "एडवांस हो चुके काम के लिए है और वापस नहीं होता। लाइव होने से पहले प्रोजेक्ट कैंसल होने पर बाकी राशि नहीं ली जाती।",
+  "the advance covers work already done and is not refundable. The go-live balance is not charged if the project is cancelled before go-live.":
+    "एडवांस हो चुके काम के लिए है और वापस नहीं होता। लाइव होने से पहले प्रोजेक्ट कैंसल होने पर बाकी राशि नहीं ली जाती।",
   "Monthly plans:": "मासिक प्लान:",
-  "no lock-in. Cancel anytime with 30 days' notice. The current billing period already paid is not refunded. Yearly plans can be cancelled at renewal; the current year is not refunded.": "कोई लॉक-इन नहीं। 30 दिन के नोटिस के साथ कभी भी बंद करें। पहले से भुगतान की गई मौजूदा बिलिंग अवधि का रिफंड नहीं होता। सालाना प्लान रिन्यूअल पर बंद किए जा सकते हैं; मौजूदा साल का रिफंड नहीं होता।",
+  "no lock-in. Cancel anytime with 30 days' notice. The current billing period already paid is not refunded. Yearly plans can be cancelled at renewal; the current year is not refunded.":
+    "कोई लॉक-इन नहीं। 30 दिन के नोटिस के साथ कभी भी बंद करें। पहले से भुगतान की गई मौजूदा बिलिंग अवधि का रिफंड नहीं होता। सालाना प्लान रिन्यूअल पर बंद किए जा सकते हैं; मौजूदा साल का रिफंड नहीं होता।",
   "Third-party charges": "थर्ड-पार्टी शुल्क",
-  "(WhatsApp/Meta conversation charges, call minutes, domain, hosting, ad budgets and other subscriptions) are paid to those providers and are not refundable by us.": "(WhatsApp/Meta बातचीत शुल्क, कॉल मिनट, डोमेन, होस्टिंग, विज्ञापन बजट और अन्य सब्सक्रिप्शन) उन्हीं कंपनियों को दिए जाते हैं और हम उनका रिफंड नहीं कर सकते।",
+  "(WhatsApp/Meta conversation charges, call minutes, domain, hosting, ad budgets and other subscriptions) are paid to those providers and are not refundable by us.":
+    "(WhatsApp/Meta बातचीत शुल्क, कॉल मिनट, डोमेन, होस्टिंग, विज्ञापन बजट और अन्य सब्सक्रिप्शन) उन्हीं कंपनियों को दिए जाते हैं और हम उनका रिफंड नहीं कर सकते।",
   "Bug fixes:": "बग फिक्स:",
-  "for 30 days after handover we fix defects in what we delivered at no extra cost, unless your agreement says otherwise.": "हैंडओवर के बाद 30 दिन तक, हमारे दिए काम की कमियाँ बिना अतिरिक्त शुल्क ठीक करते हैं (जब तक आपके एग्रीमेंट में कुछ और न लिखा हो)।",
+  "for 30 days after handover we fix defects in what we delivered at no extra cost, unless your agreement says otherwise.":
+    "हैंडओवर के बाद 30 दिन तक, हमारे दिए काम की कमियाँ बिना अतिरिक्त शुल्क ठीक करते हैं (जब तक आपके एग्रीमेंट में कुछ और न लिखा हो)।",
   "No result guarantees:": "नतीजों की कोई गारंटी नहीं:",
-  "we do not promise leads, sales, rankings or other business results.": "हम लीड, बिक्री, रैंकिंग या अन्य बिज़नेस नतीजों का वादा नहीं करते।",
+  "we do not promise leads, sales, rankings or other business results.":
+    "हम लीड, बिक्री, रैंकिंग या अन्य बिज़नेस नतीजों का वादा नहीं करते।",
   "How refunds are paid:": "रिफंड कैसे मिलता है:",
-  "approved refunds go back to the original payment method within 7 working days. Your bank may take a few more days to show it. To request one, WhatsApp us with your invoice number.": "मंज़ूर रिफंड 7 कार्य दिवसों में उसी भुगतान तरीके में वापस जाता है। बैंक में दिखने में कुछ दिन और लग सकते हैं। रिफंड के लिए अपने इनवॉइस नंबर के साथ हमें WhatsApp करें।",
-  "Liability": "दायित्व की सीमा",
-  "Services are provided as-is. Liability is limited to fees paid in the prior three months, except where prohibited by law.": "सेवाएँ जैसी हैं वैसी दी जाती हैं। जहाँ क़ानून मना न करे, वहाँ हमारा दायित्व पिछले तीन महीनों में चुकाई गई फ़ीस तक सीमित है।",
+  "approved refunds go back to the original payment method within 7 working days. Your bank may take a few more days to show it. To request one, WhatsApp us with your invoice number.":
+    "मंज़ूर रिफंड 7 कार्य दिवसों में उसी भुगतान तरीके में वापस जाता है। बैंक में दिखने में कुछ दिन और लग सकते हैं। रिफंड के लिए अपने इनवॉइस नंबर के साथ हमें WhatsApp करें।",
+  Liability: "दायित्व की सीमा",
+  "Services are provided as-is. Liability is limited to fees paid in the prior three months, except where prohibited by law.":
+    "सेवाएँ जैसी हैं वैसी दी जाती हैं। जहाँ क़ानून मना न करे, वहाँ हमारा दायित्व पिछले तीन महीनों में चुकाई गई फ़ीस तक सीमित है।",
   "Questions? WhatsApp us at +91 94910 71248.": "कोई सवाल? +91 94910 71248 पर WhatsApp करें।",
   "Please enter your name.": "कृपया अपना नाम लिखें।",
   "Please enter a valid Indian mobile number.": "कृपया सही भारतीय मोबाइल नंबर लिखें।",
   "Please tick the box to continue.": "आगे बढ़ने के लिए कृपया बॉक्स पर टिक करें।",
-  "Too many tries. Please message us on WhatsApp.": "बहुत बार कोशिश हो गई। कृपया WhatsApp पर मैसेज करें।",
-  "Online payment is not available right now. Please message us on WhatsApp.": "अभी ऑनलाइन भुगतान उपलब्ध नहीं है। कृपया WhatsApp पर मैसेज करें।",
-  "Something went wrong. Please try again or message us on WhatsApp.": "कुछ गड़बड़ हो गई। फिर से कोशिश करें या WhatsApp पर मैसेज करें।",
+  "Too many tries. Please message us on WhatsApp.":
+    "बहुत बार कोशिश हो गई। कृपया WhatsApp पर मैसेज करें।",
+  "Online payment is not available right now. Please message us on WhatsApp.":
+    "अभी ऑनलाइन भुगतान उपलब्ध नहीं है। कृपया WhatsApp पर मैसेज करें।",
+  "Something went wrong. Please try again or message us on WhatsApp.":
+    "कुछ गड़बड़ हो गई। फिर से कोशिश करें या WhatsApp पर मैसेज करें।",
   "Pay 50% advance online": "50% एडवांस ऑनलाइन भरें",
-  "Advance": "एडवांस",
+  Advance: "एडवांस",
   "You pay now:": "अभी आप भरेंगे:",
   "WhatsApp number": "WhatsApp नंबर",
-  "You may contact me on WhatsApp about this order.": "इस ऑर्डर के बारे में आप मुझसे WhatsApp पर संपर्क कर सकते हैं।",
+  "You may contact me on WhatsApp about this order.":
+    "इस ऑर्डर के बारे में आप मुझसे WhatsApp पर संपर्क कर सकते हैं।",
   "Opening secure payment…": "सुरक्षित भुगतान खुल रहा है…",
   "Continue to secure payment": "सुरक्षित भुगतान पर आगे बढ़ें",
-  "Secure payment by Razorpay. The balance is due at go-live.": "Razorpay से सुरक्षित भुगतान। बाकी रकम go-live पर देनी होगी।",
+  "or pay in full and save": "या पूरा भुगतान करें और बचाएँ",
+  "Pay in full – save": "पूरा भुगतान करें – बचाएँ",
+  "Pay 50% advance": "50% अग्रिम भुगतान करें",
+  Discount: "छूट",
+  "Secure payment by Razorpay. Paid in full – no balance due.":
+    "Razorpay से सुरक्षित भुगतान। पूरा भुगतान – कोई बकाया नहीं।",
+  "Secure payment by Razorpay. The balance is due at go-live.":
+    "Razorpay से सुरक्षित भुगतान। बाकी रकम go-live पर देनी होगी।",
 };

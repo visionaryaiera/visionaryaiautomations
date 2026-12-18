@@ -175,7 +175,8 @@ export const te: Record<string, string> = {
   "3-day free trial on our demo number, trained on your business.":
     "మా డెమో నంబర్‌లో, మీ బిజినెస్‌పై ట్రైన్ చేసిన 3-రోజుల ఉచిత ట్రయల్.",
   "No lock-in": "లాక్-ఇన్ లేదు",
-  "Cancel your monthly plan anytime – no long contracts.": "నెలవారీ ప్లాన్ ఎప్పుడైనా ఆపేయవచ్చు – పెద్ద కాంట్రాక్టులు లేవు.",
+  "Cancel your monthly plan anytime – no long contracts.":
+    "నెలవారీ ప్లాన్ ఎప్పుడైనా ఆపేయవచ్చు – పెద్ద కాంట్రాక్టులు లేవు.",
   "Start free trial": "ఉచిత ట్రయల్ మొదలుపెట్టండి",
   "Read / leave a Google review": "Google రివ్యూ చదవండి / రాయండి",
   "Start the conversation": "మాట్లాడటం మొదలుపెట్టండి",
@@ -317,7 +318,8 @@ export const te: Record<string, string> = {
   "+ small monthly support & AI usage plan": "+ చిన్న నెలవారీ సపోర్ట్ & AI వాడకం ప్లాన్",
   "Exact amount in your personalised quotation": "కచ్చితమైన మొత్తం మీ వ్యక్తిగత కొటేషన్‌లో",
   Custom: "Custom",
-  "Try free for 3 days before you pay anything.": "ఏదైనా చెల్లించే ముందు 3 రోజులు ఉచితంగా ట్రై చేయండి.",
+  "Try free for 3 days before you pay anything.":
+    "ఏదైనా చెల్లించే ముందు 3 రోజులు ఉచితంగా ట్రై చేయండి.",
   "Meta WhatsApp & call charges billed at cost, no markup.":
     "Meta WhatsApp & కాల్ ఛార్జీలు అసలు ధరకే, అదనపు లాభం లేదు.",
   "3-day free trial on our demo number with your business details. No card needed.":
@@ -1005,15 +1007,21 @@ export const te: Record<string, string> = {
   "Ad-ready exports": "యాడ్‌కు సిద్ధమైన ఎక్స్‌పోర్ట్‌లు",
   "5 days": "5 రోజులు",
   "First cut delivered": "మొదటి కట్ డెలివరీ",
-  "Going live: what needs extra setup or approval": "Live కి వెళ్ళేటప్పుడు: ఏవి extra setup లేదా approval కావాలి",
-  "WhatsApp on your own number needs Meta's business approval – we guide you through it.": "మీ సొంత number లో WhatsApp కి Meta business approval కావాలి – దానికి మేము guide చేస్తాము.",
-  "Meta WhatsApp message and call charges are billed at cost, separately.": "Meta WhatsApp message, call charges అసలు ఖర్చుకే, విడిగా bill అవుతాయి.",
-  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.": "Voice calling, CRM మరియు ఇతర third-party integrations మీ setup కి తగ్గట్టు scope చేసి quote ఇస్తాము.",
+  "Going live: what needs extra setup or approval":
+    "Live కి వెళ్ళేటప్పుడు: ఏవి extra setup లేదా approval కావాలి",
+  "WhatsApp on your own number needs Meta's business approval – we guide you through it.":
+    "మీ సొంత number లో WhatsApp కి Meta business approval కావాలి – దానికి మేము guide చేస్తాము.",
+  "Meta WhatsApp message and call charges are billed at cost, separately.":
+    "Meta WhatsApp message, call charges అసలు ఖర్చుకే, విడిగా bill అవుతాయి.",
+  "Voice calling, CRM and other third-party integrations are scoped and quoted for your setup.":
+    "Voice calling, CRM మరియు ఇతర third-party integrations మీ setup కి తగ్గట్టు scope చేసి quote ఇస్తాము.",
   "About your business (optional)": "మీ business గురించి (optional)",
   "Preferred reply language": "Reply ఇవ్వాల్సిన భాష",
   "Same as the customer (auto)": "Customer భాషలోనే (auto)",
-  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.": "మీ registered WhatsApp number నుండి code పంపినప్పుడే మీ 72 గంటలు మొదలవుతాయి, ఎదురుచూసే సమయంలో కాదు.",
-  "Chat on WhatsApp — typically replies in minutes": "WhatsApp లో చాట్ చేయండి — సాధారణంగా నిమిషాల్లో జవాబు",
+  "Your 72 hours start when you send the code from your registered WhatsApp number, not while you wait.":
+    "మీ registered WhatsApp number నుండి code పంపినప్పుడే మీ 72 గంటలు మొదలవుతాయి, ఎదురుచూసే సమయంలో కాదు.",
+  "Chat on WhatsApp — typically replies in minutes":
+    "WhatsApp లో చాట్ చేయండి — సాధారణంగా నిమిషాల్లో జవాబు",
   "Call Visionary AI Automations": "Visionary AI Automations కి call చేయండి",
   "Outside India:": "భారత్ బయట:",
   "WhatsApp Chatbots": "WhatsApp చాట్‌బాట్‌లు",
@@ -1022,22 +1030,31 @@ export const te: Record<string, string> = {
   "Landing Pages": "ల్యాండింగ్ పేజీలు",
   "Previous slide": "ముందు స్లైడ్",
   "Next slide": "తర్వాత స్లైడ్",
-  "Workflows that run your business at 3 AM.": "తెల్లవారుజామున 3 గంటలకు కూడా మీ బిజినెస్‌ను నడిపే వర్క్‌ఫ్లోలు.",
-  "n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous.": "n8n ఆర్కెస్ట్రేషన్, CRM సింక్, లీడ్ రూటింగ్, API కనెక్షన్లు — ప్రతి ప్రాసెస్ ఆటోమేటిక్‌గా.",
+  "Workflows that run your business at 3 AM.":
+    "తెల్లవారుజామున 3 గంటలకు కూడా మీ బిజినెస్‌ను నడిపే వర్క్‌ఫ్లోలు.",
+  "n8n orchestration, CRM sync, lead routing, and API glue — every process, autonomous.":
+    "n8n ఆర్కెస్ట్రేషన్, CRM సింక్, లీడ్ రూటింగ్, API కనెక్షన్లు — ప్రతి ప్రాసెస్ ఆటోమేటిక్‌గా.",
   "Book, sell, and support — all in WhatsApp.": "బుకింగ్, సేల్స్, సపోర్ట్ — అన్నీ WhatsApp లోనే.",
-  "Conversational commerce that closes at midnight and speaks Telugu, English & Hindi.": "అర్ధరాత్రి కూడా సేల్ పూర్తి చేసే చాట్ — తెలుగు, ఇంగ్లీష్, హిందీ లో మాట్లాడుతుంది.",
+  "Conversational commerce that closes at midnight and speaks Telugu, English & Hindi.":
+    "అర్ధరాత్రి కూడా సేల్ పూర్తి చేసే చాట్ — తెలుగు, ఇంగ్లీష్, హిందీ లో మాట్లాడుతుంది.",
   "Human-like voice, machine-scale patience.": "మనిషిలాంటి గొంతు, ఎప్పుడూ తగ్గని ఓపిక.",
-  "Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls.": "ఇన్‌బౌండ్ రిసెప్షన్, ఔట్‌బౌండ్ సేల్స్ కాల్స్, ఫాలో-అప్‌లు — 24/7, ఒక్క కాల్ కూడా మిస్ కాదు.",
+  "Inbound receptionists, outbound sales callers, follow-ups — 24/7, zero missed calls.":
+    "ఇన్‌బౌండ్ రిసెప్షన్, ఔట్‌బౌండ్ సేల్స్ కాల్స్, ఫాలో-అప్‌లు — 24/7, ఒక్క కాల్ కూడా మిస్ కాదు.",
   "Your front desk, now infinite.": "మీ ఫ్రంట్ డెస్క్, ఇప్పుడు ఎప్పుడూ అందుబాటులో.",
-  "Answers, books, verifies, and routes — indistinguishable from your best receptionist.": "జవాబిస్తుంది, బుక్ చేస్తుంది, వెరిఫై చేస్తుంది, సరైన వ్యక్తికి పంపుతుంది — మీ బెస్ట్ రిసెప్షనిస్ట్ లాగే.",
+  "Answers, books, verifies, and routes — indistinguishable from your best receptionist.":
+    "జవాబిస్తుంది, బుక్ చేస్తుంది, వెరిఫై చేస్తుంది, సరైన వ్యక్తికి పంపుతుంది — మీ బెస్ట్ రిసెప్షనిస్ట్ లాగే.",
   "Back-office on autopilot.": "బ్యాక్-ఆఫీస్ పనులు ఆటోపైలట్‌లో.",
-  "Invoices, CRM hygiene, reports, and reminders — done before your team logs in.": "ఇన్వాయిస్‌లు, CRM అప్‌డేట్స్, రిపోర్ట్‌లు, రిమైండర్‌లు — మీ టీమ్ లాగిన్ అయ్యే ముందే పూర్తి.",
+  "Invoices, CRM hygiene, reports, and reminders — done before your team logs in.":
+    "ఇన్వాయిస్‌లు, CRM అప్‌డేట్స్, రిపోర్ట్‌లు, రిమైండర్‌లు — మీ టీమ్ లాగిన్ అయ్యే ముందే పూర్తి.",
   "Sites engineered to convert.": "కస్టమర్లను తెచ్చేలా తయారైన వెబ్‌సైట్‌లు.",
-  "SEO-first, fast, and stunning — with AI baked into every touchpoint.": "SEO తో, వేగంగా, అందంగా — ప్రతి చోటా AI తో.",
+  "SEO-first, fast, and stunning — with AI baked into every touchpoint.":
+    "SEO తో, వేగంగా, అందంగా — ప్రతి చోటా AI తో.",
   "One-page conversion machines.": "ఒకే పేజీలో లీడ్‌లు తెచ్చే పేజీలు.",
-  "Purpose-built for launches, ads, and campaigns — with sub-second LCP.": "లాంచ్‌లు, యాడ్స్, క్యాంపెయిన్‌ల కోసం ప్రత్యేకంగా — సెకను లోపే లోడ్ అవుతాయి.",
+  "Purpose-built for launches, ads, and campaigns — with sub-second LCP.":
+    "లాంచ్‌లు, యాడ్స్, క్యాంపెయిన్‌ల కోసం ప్రత్యేకంగా — సెకను లోపే లోడ్ అవుతాయి.",
   "Cinema-grade ads at internet speed.": "సినిమా క్వాలిటీ యాడ్స్, ఇంటర్నెట్ వేగంతో.",
-  "CGI, UGC, product spots, and motion graphics — engineered to scroll-stop.": "CGI, UGC, ప్రోడక్ట్ యాడ్స్, మోషన్ గ్రాఫిక్స్ — స్క్రోల్ ఆపి చూసేలా.",
+  "CGI, UGC, product spots, and motion graphics — engineered to scroll-stop.":
+    "CGI, UGC, ప్రోడక్ట్ యాడ్స్, మోషన్ గ్రాఫిక్స్ — స్క్రోల్ ఆపి చూసేలా.",
   // Trial form: 3 steps + industry questions
   "Clinic / Hospital": "క్లినిక్ / హాస్పిటల్",
   "Doctors & specialties": "డాక్టర్లు & స్పెషాలిటీలు",
@@ -1058,15 +1075,17 @@ export const te: Record<string, string> = {
   "Walk-in or appointment?": "వాక్-ఇన్ లేదా అపాయింట్‌మెంట్?",
   "Packages or memberships?": "ప్యాకేజీలు లేదా మెంబర్‌షిప్‌లు?",
   "For men, women or both?": "పురుషులకా, మహిళలకా, ఇద్దరికీనా?",
-  "Other": "ఇతర",
+  Other: "ఇతర",
   "Your business": "మీ బిజినెస్",
   "What customers ask": "కస్టమర్లు ఏం అడుగుతారు",
   "Fine-tune (optional)": "మెరుగుపరచండి (ఐచ్ఛికం)",
   "Google Maps link (optional)": "Google Maps లింక్ (ఐచ్ఛికం)",
   "Holidays / closed days": "సెలవులు / మూసి ఉండే రోజులు",
   "Website or Instagram (optional)": "వెబ్‌సైట్ లేదా Instagram (ఐచ్ఛికం)",
-  "Top 3 questions customers ask — with your answers": "కస్టమర్లు ఎక్కువగా అడిగే 3 ప్రశ్నలు — మీ జవాబులతో",
-  "This is what makes your AI sound like your own staff.": "ఇదే మీ AI ని మీ సొంత స్టాఫ్ లాగా మాట్లాడేలా చేస్తుంది.",
+  "Top 3 questions customers ask — with your answers":
+    "కస్టమర్లు ఎక్కువగా అడిగే 3 ప్రశ్నలు — మీ జవాబులతో",
+  "This is what makes your AI sound like your own staff.":
+    "ఇదే మీ AI ని మీ సొంత స్టాఫ్ లాగా మాట్లాడేలా చేస్తుంది.",
   "How should customers book or order?": "కస్టమర్లు ఎలా బుక్ లేదా ఆర్డర్ చేయాలి?",
   "Reply style": "జవాబు శైలి",
   "Friendly & warm": "స్నేహపూర్వకంగా",
@@ -1076,23 +1095,30 @@ export const te: Record<string, string> = {
   "Please choose your business type.": "దయచేసి మీ బిజినెస్ రకాన్ని ఎంచుకోండి.",
   "Please type your business type.": "దయచేసి మీ బిజినెస్ రకాన్ని టైప్ చేయండి.",
   "Please fill in the highlighted field.": "దయచేసి హైలైట్ చేసిన ఫీల్డ్ నింపండి.",
-  "Excellent — your AI will answer like your own staff.": "అద్భుతం — మీ AI మీ సొంత స్టాఫ్ లాగా జవాబిస్తుంది.",
-  "Good. Add your top customer questions to make it even sharper.": "బాగుంది. కస్టమర్లు ఎక్కువగా అడిగే ప్రశ్నలు జోడిస్తే ఇంకా ఖచ్చితంగా ఉంటుంది.",
-  "Add services, timings and common questions so your AI gives exact answers.": "మీ AI ఖచ్చితమైన జవాబులు ఇవ్వాలంటే సేవలు, టైమింగ్స్, తరచూ అడిగే ప్రశ్నలు జోడించండి.",
-  "Steps": "దశలు",
+  "Excellent — your AI will answer like your own staff.":
+    "అద్భుతం — మీ AI మీ సొంత స్టాఫ్ లాగా జవాబిస్తుంది.",
+  "Good. Add your top customer questions to make it even sharper.":
+    "బాగుంది. కస్టమర్లు ఎక్కువగా అడిగే ప్రశ్నలు జోడిస్తే ఇంకా ఖచ్చితంగా ఉంటుంది.",
+  "Add services, timings and common questions so your AI gives exact answers.":
+    "మీ AI ఖచ్చితమైన జవాబులు ఇవ్వాలంటే సేవలు, టైమింగ్స్, తరచూ అడిగే ప్రశ్నలు జోడించండి.",
+  Steps: "దశలు",
   "How well your AI will know your business": "మీ AI కి మీ బిజినెస్ ఎంత బాగా తెలుస్తుంది",
   "Business type": "బిజినెస్ రకం",
   "e.g. Gym, Interior design, Car showroom": "ఉదా: జిమ్, ఇంటీరియర్ డిజైన్, కార్ షోరూమ్",
   "Your business type": "మీ బిజినెస్ రకం",
-  "My prices change case by case — the AI should never quote a price, only offer a callback.": "నా ధరలు ఒక్కో కేసుకు మారుతాయి — AI ఎప్పుడూ ధర చెప్పకూడదు, కాల్‌బ్యాక్ మాత్రమే ఆఫర్ చేయాలి.",
-  "All optional — skip anything you like. More detail means sharper replies.": "అన్నీ ఐచ్ఛికమే — కావాలంటే వదిలేయండి. ఎక్కువ వివరాలు ఇస్తే జవాబులు ఇంకా ఖచ్చితంగా ఉంటాయి.",
-  "Back": "వెనక్కి",
-  "Next": "తర్వాత",
+  "My prices change case by case — the AI should never quote a price, only offer a callback.":
+    "నా ధరలు ఒక్కో కేసుకు మారుతాయి — AI ఎప్పుడూ ధర చెప్పకూడదు, కాల్‌బ్యాక్ మాత్రమే ఆఫర్ చేయాలి.",
+  "All optional — skip anything you like. More detail means sharper replies.":
+    "అన్నీ ఐచ్ఛికమే — కావాలంటే వదిలేయండి. ఎక్కువ వివరాలు ఇస్తే జవాబులు ఇంకా ఖచ్చితంగా ఉంటాయి.",
+  Back: "వెనక్కి",
+  Next: "తర్వాత",
   "Live in 7–14 days": "7–14 రోజుల్లో లైవ్",
-  "Live in 2–4 weeks (voice agent & integrations)": "2–4 వారాల్లో లైవ్ (వాయిస్ ఏజెంట్ & ఇంటిగ్రేషన్‌లు)",
+  "Live in 2–4 weeks (voice agent & integrations)":
+    "2–4 వారాల్లో లైవ్ (వాయిస్ ఏజెంట్ & ఇంటిగ్రేషన్‌లు)",
   "Timeline in your quotation": "టైమ్‌లైన్ మీ కొటేషన్‌లో",
   "Prices exclude GST (18% added on the invoice).": "ధరలకు GST అదనం (ఇన్వాయిస్‌లో 18% కలుపుతాం).",
-  "Payment: 50% advance to start, 50% at go-live.": "చెల్లింపు: మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50%.",
+  "Payment: 50% advance to start, 50% at go-live.":
+    "చెల్లింపు: మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50%.",
   "How many people work in your business?": "మీ బిజినెస్‌లో ఎంత మంది పనిచేస్తారు?",
   "Prefer not to say": "చెప్పకూడదనుకుంటున్నాను",
   "Just me": "నేను ఒక్కరినే",
@@ -1105,64 +1131,98 @@ export const te: Record<string, string> = {
   "₹15,000–35,000": "₹15,000–35,000",
   "₹35,000–75,000": "₹35,000–75,000",
   "₹75,000+": "₹75,000+",
-  "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI": "హైదరాబాద్ రెస్టారెంట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
-  "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.": "హైదరాబాద్ రెస్టారెంట్‌లు & కేఫ్‌ల కోసం AI WhatsApp అసిస్టెంట్: మెనూ, ధరలు చెబుతుంది, టేబుల్ బుకింగ్ తీసుకుంటుంది, టైమింగ్‌లు, లొకేషన్ తెలుగు, ఇంగ్లీష్ & హిందీలో చెబుతుంది. ఉచిత ట్రయల్.",
-  "For restaurants · cafes · cloud kitchens · caterers": "రెస్టారెంట్‌లు · కేఫ్‌లు · క్లౌడ్ కిచెన్‌లు · క్యాటరర్‌ల కోసం",
-  "Answer every food enquiry on WhatsApp – even at peak hours": "పీక్ టైమ్‌లో కూడా ప్రతి ఫుడ్ ఎంక్వైరీకి WhatsApp లో జవాబు",
-  "Customers ask for the menu, prices, timings and table availability while your staff are busy serving. Your AI assistant replies in seconds in Telugu, English or Hindi and takes the booking.": "మీ స్టాఫ్ సర్వ్ చేస్తూ బిజీగా ఉన్నప్పుడు కస్టమర్‌లు మెనూ, ధరలు, టైమింగ్‌లు, టేబుల్ అందుబాటు అడుగుతారు. మీ AI అసిస్టెంట్ తెలుగు, ఇంగ్లీష్ లేదా హిందీలో సెకన్లలో జవాబిచ్చి బుకింగ్ తీసుకుంటుంది.",
+  "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI":
+    "హైదరాబాద్ రెస్టారెంట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.":
+    "హైదరాబాద్ రెస్టారెంట్‌లు & కేఫ్‌ల కోసం AI WhatsApp అసిస్టెంట్: మెనూ, ధరలు చెబుతుంది, టేబుల్ బుకింగ్ తీసుకుంటుంది, టైమింగ్‌లు, లొకేషన్ తెలుగు, ఇంగ్లీష్ & హిందీలో చెబుతుంది. ఉచిత ట్రయల్.",
+  "For restaurants · cafes · cloud kitchens · caterers":
+    "రెస్టారెంట్‌లు · కేఫ్‌లు · క్లౌడ్ కిచెన్‌లు · క్యాటరర్‌ల కోసం",
+  "Answer every food enquiry on WhatsApp – even at peak hours":
+    "పీక్ టైమ్‌లో కూడా ప్రతి ఫుడ్ ఎంక్వైరీకి WhatsApp లో జవాబు",
+  "Customers ask for the menu, prices, timings and table availability while your staff are busy serving. Your AI assistant replies in seconds in Telugu, English or Hindi and takes the booking.":
+    "మీ స్టాఫ్ సర్వ్ చేస్తూ బిజీగా ఉన్నప్పుడు కస్టమర్‌లు మెనూ, ధరలు, టైమింగ్‌లు, టేబుల్ అందుబాటు అడుగుతారు. మీ AI అసిస్టెంట్ తెలుగు, ఇంగ్లీష్ లేదా హిందీలో సెకన్లలో జవాబిచ్చి బుకింగ్ తీసుకుంటుంది.",
   "Menu questions missed during rush hours": "రష్ అవర్స్‌లో మెనూ ప్రశ్నలు మిస్ అవుతాయి",
-  "Staff answer the same timing & location questions": "స్టాఫ్ అవే టైమింగ్, లొకేషన్ ప్రశ్నలకు జవాబిస్తారు",
+  "Staff answer the same timing & location questions":
+    "స్టాఫ్ అవే టైమింగ్, లొకేషన్ ప్రశ్నలకు జవాబిస్తారు",
   "Table bookings lost in calls and chats": "కాల్స్, చాట్‌లలో టేబుల్ బుకింగ్‌లు పోతాయి",
   "Party and catering enquiries not followed up": "పార్టీ, క్యాటరింగ్ ఎంక్వైరీలకు ఫాలో-అప్ ఉండదు",
   "Every customer answered in seconds, 24/7": "ప్రతి కస్టమర్‌కి 24/7 సెకన్లలో జవాబు",
-  "Menu, prices, timings & location answered automatically": "మెనూ, ధరలు, టైమింగ్‌లు, లొకేషన్ ఆటోమేటిక్‌గా",
+  "Menu, prices, timings & location answered automatically":
+    "మెనూ, ధరలు, టైమింగ్‌లు, లొకేషన్ ఆటోమేటిక్‌గా",
   "Table bookings confirmed on WhatsApp": "టేబుల్ బుకింగ్‌లు WhatsApp లో కన్ఫర్మ్",
-  "Party & catering leads tracked for follow-up": "పార్టీ & క్యాటరింగ్ లీడ్‌లు ఫాలో-అప్ కోసం ట్రాక్",
+  "Party & catering leads tracked for follow-up":
+    "పార్టీ & క్యాటరింగ్ లీడ్‌లు ఫాలో-అప్ కోసం ట్రాక్",
   "Menu & prices": "మెనూ & ధరలు",
-  "Shares your menu, prices and today's specials the moment a customer asks.": "కస్టమర్ అడిగిన వెంటనే మీ మెనూ, ధరలు, ఈరోజు స్పెషల్స్ పంపుతుంది.",
+  "Shares your menu, prices and today's specials the moment a customer asks.":
+    "కస్టమర్ అడిగిన వెంటనే మీ మెనూ, ధరలు, ఈరోజు స్పెషల్స్ పంపుతుంది.",
   "Table booking": "టేబుల్ బుకింగ్",
-  "Customer picks a day, time and number of guests; the booking is confirmed on WhatsApp.": "కస్టమర్ రోజు, టైమ్, ఎంత మంది అని ఎంచుకుంటారు; బుకింగ్ WhatsApp లో కన్ఫర్మ్ అవుతుంది.",
+  "Customer picks a day, time and number of guests; the booking is confirmed on WhatsApp.":
+    "కస్టమర్ రోజు, టైమ్, ఎంత మంది అని ఎంచుకుంటారు; బుకింగ్ WhatsApp లో కన్ఫర్మ్ అవుతుంది.",
   "Party & catering enquiries": "పార్టీ & క్యాటరింగ్ ఎంక్వైరీలు",
-  "Collects date, guests and budget, then passes the lead to your manager to close.": "తేదీ, అతిథుల సంఖ్య, బడ్జెట్ తీసుకుని లీడ్‌ని మీ మేనేజర్‌కి అందిస్తుంది.",
-  "Happy customers get a review link after their visit to grow your rating.": "సంతోషంగా ఉన్న కస్టమర్‌లకు విజిట్ తర్వాత రివ్యూ లింక్ వెళ్తుంది, మీ రేటింగ్ పెరుగుతుంది.",
-  "Customer books a table for Saturday dinner": "కస్టమర్ శనివారం డిన్నర్‌కి టేబుల్ బుక్ చేస్తున్నారు",
-  "Can customers order and pay through the chatbot?": "కస్టమర్‌లు చాట్‌బాట్ ద్వారా ఆర్డర్ చేసి పే చేయగలరా?",
-  "It takes order and booking enquiries and passes them to your team. Online payment or POS integration is scoped separately in your quotation.": "ఇది ఆర్డర్, బుకింగ్ ఎంక్వైరీలు తీసుకుని మీ టీమ్‌కి అందిస్తుంది. ఆన్‌లైన్ పేమెంట్ లేదా POS ఇంటిగ్రేషన్ మీ కొటేషన్‌లో విడిగా చెబుతాం.",
+  "Collects date, guests and budget, then passes the lead to your manager to close.":
+    "తేదీ, అతిథుల సంఖ్య, బడ్జెట్ తీసుకుని లీడ్‌ని మీ మేనేజర్‌కి అందిస్తుంది.",
+  "Happy customers get a review link after their visit to grow your rating.":
+    "సంతోషంగా ఉన్న కస్టమర్‌లకు విజిట్ తర్వాత రివ్యూ లింక్ వెళ్తుంది, మీ రేటింగ్ పెరుగుతుంది.",
+  "Customer books a table for Saturday dinner":
+    "కస్టమర్ శనివారం డిన్నర్‌కి టేబుల్ బుక్ చేస్తున్నారు",
+  "Can customers order and pay through the chatbot?":
+    "కస్టమర్‌లు చాట్‌బాట్ ద్వారా ఆర్డర్ చేసి పే చేయగలరా?",
+  "It takes order and booking enquiries and passes them to your team. Online payment or POS integration is scoped separately in your quotation.":
+    "ఇది ఆర్డర్, బుకింగ్ ఎంక్వైరీలు తీసుకుని మీ టీమ్‌కి అందిస్తుంది. ఆన్‌లైన్ పేమెంట్ లేదా POS ఇంటిగ్రేషన్ మీ కొటేషన్‌లో విడిగా చెబుతాం.",
   "Can it reply in Telugu?": "తెలుగులో జవాబిస్తుందా?",
-  "Yes – it replies in Telugu, English or Hindi, in the language the customer writes in.": "అవును – కస్టమర్ ఏ భాషలో రాస్తే ఆ భాషలో, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిస్తుంది.",
+  "Yes – it replies in Telugu, English or Hindi, in the language the customer writes in.":
+    "అవును – కస్టమర్ ఏ భాషలో రాస్తే ఆ భాషలో, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిస్తుంది.",
   "AI for restaurants": "రెస్టారెంట్‌ల కోసం AI",
-  "Coaching Institute AI WhatsApp Chatbot | Visionary AI": "హైదరాబాద్ కోచింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
-  "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.": "హైదరాబాద్ కోచింగ్ సెంటర్‌లు & స్కూల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, బ్యాచ్ టైమింగ్‌లు చెబుతుంది, డెమో క్లాస్ బుక్ చేస్తుంది, అడ్మిషన్ ఫాలో-అప్ తెలుగు, ఇంగ్లీష్ & హిందీలో.",
-  "For coaching · tuition · schools · training institutes": "కోచింగ్ · ట్యూషన్ · స్కూల్‌లు · ట్రైనింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం",
-  "Turn every course enquiry into a demo class – on WhatsApp": "ప్రతి కోర్స్ ఎంక్వైరీని WhatsApp లో డెమో క్లాస్‌గా మార్చండి",
-  "Students and parents ask about fees, batches and timings in the evening and on weekends. Your AI assistant answers in Telugu, English or Hindi, books a demo class and reminds them to come.": "విద్యార్థులు, తల్లిదండ్రులు సాయంత్రాలు, వీకెండ్‌లలో ఫీజులు, బ్యాచ్‌లు, టైమింగ్‌లు అడుగుతారు. మీ AI అసిస్టెంట్ తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిచ్చి డెమో క్లాస్ బుక్ చేసి, రావాలని గుర్తు చేస్తుంది.",
+  "Coaching Institute AI WhatsApp Chatbot | Visionary AI":
+    "హైదరాబాద్ కోచింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.":
+    "హైదరాబాద్ కోచింగ్ సెంటర్‌లు & స్కూల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, బ్యాచ్ టైమింగ్‌లు చెబుతుంది, డెమో క్లాస్ బుక్ చేస్తుంది, అడ్మిషన్ ఫాలో-అప్ తెలుగు, ఇంగ్లీష్ & హిందీలో.",
+  "For coaching · tuition · schools · training institutes":
+    "కోచింగ్ · ట్యూషన్ · స్కూల్‌లు · ట్రైనింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం",
+  "Turn every course enquiry into a demo class – on WhatsApp":
+    "ప్రతి కోర్స్ ఎంక్వైరీని WhatsApp లో డెమో క్లాస్‌గా మార్చండి",
+  "Students and parents ask about fees, batches and timings in the evening and on weekends. Your AI assistant answers in Telugu, English or Hindi, books a demo class and reminds them to come.":
+    "విద్యార్థులు, తల్లిదండ్రులు సాయంత్రాలు, వీకెండ్‌లలో ఫీజులు, బ్యాచ్‌లు, టైమింగ్‌లు అడుగుతారు. మీ AI అసిస్టెంట్ తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిచ్చి డెమో క్లాస్ బుక్ చేసి, రావాలని గుర్తు చేస్తుంది.",
   "Evening and weekend enquiries answered late": "సాయంత్రం, వీకెండ్ ఎంక్వైరీలకు ఆలస్యంగా జవాబు",
-  "Counsellors repeat fees & batch details all day": "కౌన్సిలర్‌లు రోజంతా ఫీజు, బ్యాచ్ వివరాలు చెబుతుంటారు",
+  "Counsellors repeat fees & batch details all day":
+    "కౌన్సిలర్‌లు రోజంతా ఫీజు, బ్యాచ్ వివరాలు చెబుతుంటారు",
   "Demo class no-shows": "డెమో క్లాస్‌కి రాకపోవడం",
-  "Admission leads from ads not followed up": "యాడ్స్ నుంచి వచ్చిన అడ్మిషన్ లీడ్‌లకు ఫాలో-అప్ ఉండదు",
-  "Every student and parent answered in seconds, 24/7": "ప్రతి విద్యార్థి, తల్లిదండ్రులకు 24/7 సెకన్లలో జవాబు",
-  "Fees, batches, timings & location answered automatically": "ఫీజులు, బ్యాచ్‌లు, టైమింగ్‌లు, లొకేషన్ ఆటోమేటిక్‌గా",
+  "Admission leads from ads not followed up":
+    "యాడ్స్ నుంచి వచ్చిన అడ్మిషన్ లీడ్‌లకు ఫాలో-అప్ ఉండదు",
+  "Every student and parent answered in seconds, 24/7":
+    "ప్రతి విద్యార్థి, తల్లిదండ్రులకు 24/7 సెకన్లలో జవాబు",
+  "Fees, batches, timings & location answered automatically":
+    "ఫీజులు, బ్యాచ్‌లు, టైమింగ్‌లు, లొకేషన్ ఆటోమేటిక్‌గా",
   "Demo classes booked with reminders": "రిమైండర్‌లతో డెమో క్లాస్ బుకింగ్",
   "Every admission lead scored and followed up": "ప్రతి అడ్మిషన్ లీడ్‌కి స్కోర్, ఫాలో-అప్",
   "Fees & batch details": "ఫీజులు & బ్యాచ్ వివరాలు",
-  "Answers course fees, batch timings, duration and location the moment someone asks.": "ఎవరైనా అడిగిన వెంటనే కోర్స్ ఫీజు, బ్యాచ్ టైమింగ్, వ్యవధి, లొకేషన్ చెబుతుంది.",
+  "Answers course fees, batch timings, duration and location the moment someone asks.":
+    "ఎవరైనా అడిగిన వెంటనే కోర్స్ ఫీజు, బ్యాచ్ టైమింగ్, వ్యవధి, లొకేషన్ చెబుతుంది.",
   "Demo class booking": "డెమో క్లాస్ బుకింగ్",
-  "Student picks a demo slot; confirmation and a reminder are sent automatically.": "విద్యార్థి డెమో స్లాట్ ఎంచుకుంటారు; కన్ఫర్మేషన్, రిమైండర్ ఆటోమేటిక్‌గా వెళ్తాయి.",
+  "Student picks a demo slot; confirmation and a reminder are sent automatically.":
+    "విద్యార్థి డెమో స్లాట్ ఎంచుకుంటారు; కన్ఫర్మేషన్, రిమైండర్ ఆటోమేటిక్‌గా వెళ్తాయి.",
   "Admission follow-ups": "అడ్మిషన్ ఫాలో-అప్‌లు",
-  "Interested students are scored and followed up, so your counsellors call the right people first.": "ఆసక్తి ఉన్న విద్యార్థులకు స్కోర్ ఇచ్చి ఫాలో-అప్ చేస్తుంది, మీ కౌన్సిలర్‌లు ముందు సరైన వాళ్ళకి కాల్ చేస్తారు.",
+  "Interested students are scored and followed up, so your counsellors call the right people first.":
+    "ఆసక్తి ఉన్న విద్యార్థులకు స్కోర్ ఇచ్చి ఫాలో-అప్ చేస్తుంది, మీ కౌన్సిలర్‌లు ముందు సరైన వాళ్ళకి కాల్ చేస్తారు.",
   "Parents in their language": "తల్లిదండ్రులకు వారి భాషలో",
-  "Replies in Telugu, English or Hindi – whichever the parent writes in.": "తల్లిదండ్రులు ఏ భాషలో రాస్తే ఆ భాషలో, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబు.",
-  "Parent books a demo class at 9:15 PM": "తల్లిదండ్రులు రాత్రి 9:15 కి డెమో క్లాస్ బుక్ చేస్తున్నారు",
-  "Can it share fees and batch details exactly as we set them?": "మేము పెట్టిన ఫీజు, బ్యాచ్ వివరాలు అలాగే చెబుతుందా?",
-  "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.": "అవును. మీరు ఇచ్చిన ఫీజులు, బ్యాచ్‌లు, ఆఫర్‌లు మాత్రమే చెబుతుంది; మిగతావి మీ కౌన్సిలర్‌కి వెళ్తాయి.",
-  "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.": "అవును – ఉచిత ట్రయల్ తర్వాత అధికారిక Meta API ద్వారా మీ ఇన్‌స్టిట్యూట్ WhatsApp Business నంబర్‌కి కనెక్ట్ చేస్తాం.",
+  "Replies in Telugu, English or Hindi – whichever the parent writes in.":
+    "తల్లిదండ్రులు ఏ భాషలో రాస్తే ఆ భాషలో, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబు.",
+  "Parent books a demo class at 9:15 PM":
+    "తల్లిదండ్రులు రాత్రి 9:15 కి డెమో క్లాస్ బుక్ చేస్తున్నారు",
+  "Can it share fees and batch details exactly as we set them?":
+    "మేము పెట్టిన ఫీజు, బ్యాచ్ వివరాలు అలాగే చెబుతుందా?",
+  "Yes. It only shares the fees, batches and offers you give us; anything else goes to your counsellor.":
+    "అవును. మీరు ఇచ్చిన ఫీజులు, బ్యాచ్‌లు, ఆఫర్‌లు మాత్రమే చెబుతుంది; మిగతావి మీ కౌన్సిలర్‌కి వెళ్తాయి.",
+  "Yes – after the free trial we connect it to your institute's WhatsApp Business number using the official Meta API.":
+    "అవును – ఉచిత ట్రయల్ తర్వాత అధికారిక Meta API ద్వారా మీ ఇన్‌స్టిట్యూట్ WhatsApp Business నంబర్‌కి కనెక్ట్ చేస్తాం.",
   "AI for coaching institutes": "కోచింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం AI",
   "Meta-verified business": "Meta వెరిఫైడ్ బిజినెస్",
   "MSME (Udyam) registered": "MSME (ఉద్యమ్) రిజిస్టర్డ్",
   "GST registered": "GST రిజిస్టర్డ్",
-  "Guides": "గైడ్‌లు",
+  Guides: "గైడ్‌లు",
   "Guides for business owners": "బిజినెస్ ఓనర్‌ల కోసం గైడ్‌లు",
-  "Plain-language answers before you invest in AI.": "AI లో పెట్టుబడి పెట్టే ముందు సులభమైన భాషలో జవాబులు.",
+  "Plain-language answers before you invest in AI.":
+    "AI లో పెట్టుబడి పెట్టే ముందు సులభమైన భాషలో జవాబులు.",
   "In English": "ఇంగ్లీష్‌లో",
   "Read guide": "గైడ్ చదవండి",
   "All guides": "అన్ని గైడ్‌లు",
@@ -1172,18 +1232,24 @@ export const te: Record<string, string> = {
   "Please check your phone number.": "దయచేసి మీ ఫోన్ నంబర్ సరిచూడండి.",
   "Please tick the box so we can call you.": "మేము మీకు కాల్ చేయడానికి దయచేసి బాక్స్ టిక్ చేయండి.",
   "Please pick a day and time.": "దయచేసి రోజు, సమయం ఎంచుకోండి.",
-  "Sorry, that time was just taken. Please pick another one.": "క్షమించండి, ఆ సమయం ఇప్పుడే బుక్ అయింది. దయచేసి వేరేది ఎంచుకోండి.",
-  "This number already has a call booked. To change it, message us on WhatsApp.": "ఈ నంబర్‌కు ఇప్పటికే కాల్ బుక్ అయి ఉంది. మార్చాలంటే WhatsAppలో మెసేజ్ చేయండి.",
-  "Too many bookings right now. Please message us on WhatsApp.": "ప్రస్తుతం చాలా బుకింగ్‌లు ఉన్నాయి. దయచేసి WhatsAppలో మెసేజ్ చేయండి.",
-  "Online booking is paused. Please message us on WhatsApp.": "ఆన్‌లైన్ బుకింగ్ తాత్కాలికంగా ఆపాము. దయచేసి WhatsAppలో మెసేజ్ చేయండి.",
+  "Sorry, that time was just taken. Please pick another one.":
+    "క్షమించండి, ఆ సమయం ఇప్పుడే బుక్ అయింది. దయచేసి వేరేది ఎంచుకోండి.",
+  "This number already has a call booked. To change it, message us on WhatsApp.":
+    "ఈ నంబర్‌కు ఇప్పటికే కాల్ బుక్ అయి ఉంది. మార్చాలంటే WhatsAppలో మెసేజ్ చేయండి.",
+  "Too many bookings right now. Please message us on WhatsApp.":
+    "ప్రస్తుతం చాలా బుకింగ్‌లు ఉన్నాయి. దయచేసి WhatsAppలో మెసేజ్ చేయండి.",
+  "Online booking is paused. Please message us on WhatsApp.":
+    "ఆన్‌లైన్ బుకింగ్ తాత్కాలికంగా ఆపాము. దయచేసి WhatsAppలో మెసేజ్ చేయండి.",
   "Free · No card needed": "ఉచితం · కార్డ్ అవసరం లేదు",
   "Book a free 10-minute call": "ఉచిత 10 నిమిషాల కాల్ బుక్ చేయండి",
-  "Pick a time that suits you. Our expert calls you, understands your business and tells you what AI can do for you, with a clear price.": "మీకు వీలైన సమయం ఎంచుకోండి. మా ఎక్స్‌పర్ట్ మీకు కాల్ చేసి, మీ బిజినెస్ గురించి తెలుసుకుని, AI మీకు ఏం చేయగలదో, ధర ఎంతో స్పష్టంగా చెబుతారు.",
+  "Pick a time that suits you. Our expert calls you, understands your business and tells you what AI can do for you, with a clear price.":
+    "మీకు వీలైన సమయం ఎంచుకోండి. మా ఎక్స్‌పర్ట్ మీకు కాల్ చేసి, మీ బిజినెస్ గురించి తెలుసుకుని, AI మీకు ఏం చేయగలదో, ధర ఎంతో స్పష్టంగా చెబుతారు.",
   "10 minutes": "10 నిమిషాలు",
   "We call you": "మేమే కాల్ చేస్తాం",
   "Telugu, English or Hindi": "తెలుగు, ఇంగ్లీష్ లేదా హిందీ",
   "Your call is booked": "మీ కాల్ బుక్ అయింది",
-  "Our expert will call you at this time. Please keep your phone with you.": "ఈ సమయానికి మా ఎక్స్‌పర్ట్ మీకు కాల్ చేస్తారు. దయచేసి ఫోన్ దగ్గర ఉంచుకోండి.",
+  "Our expert will call you at this time. Please keep your phone with you.":
+    "ఈ సమయానికి మా ఎక్స్‌పర్ట్ మీకు కాల్ చేస్తారు. దయచేసి ఫోన్ దగ్గర ఉంచుకోండి.",
   "Add to my calendar": "నా క్యాలెండర్‌లో చేర్చండి",
   "Need to change or cancel the call?": "కాల్ మార్చాలా, రద్దు చేయాలా?",
   "Loading free times…": "ఖాళీ సమయాలు లోడ్ అవుతున్నాయి…",
@@ -1194,13 +1260,15 @@ export const te: Record<string, string> = {
   "2. Pick a time (IST)": "2. సమయం ఎంచుకోండి (IST)",
   "3. Your details": "3. మీ వివరాలు",
   "What would you like help with?": "మీకు ఏ పనిలో సహాయం కావాలి?",
-  "You may call me and send me WhatsApp messages about this call.": "ఈ కాల్ గురించి మీరు నాకు కాల్ చేయవచ్చు, WhatsApp మెసేజ్‌లు పంపవచ్చు.",
+  "You may call me and send me WhatsApp messages about this call.":
+    "ఈ కాల్ గురించి మీరు నాకు కాల్ చేయవచ్చు, WhatsApp మెసేజ్‌లు పంపవచ్చు.",
   "Booking…": "బుక్ అవుతోంది…",
   "Book my free call": "నా ఉచిత కాల్ బుక్ చేయండి",
   // pricing page + Quote Builder
   "Build your quote": "మీ కొటేషన్ అంచనా చూడండి",
-  "Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.": "మీకు కావాల్సినవి ఎంచుకోండి, వెంటనే అంచనా చూడండి – ఫోన్ నంబర్ అవసరం లేదు. మీ అవసరాలు అర్థం చేసుకున్న తర్వాత ఫార్మల్ కొటేషన్‌లో ఫైనల్ ధర ఖరారు చేస్తాం.",
-  "Recommended": "సిఫార్సు",
+  "Pick what you need and see an estimate instantly – no phone number needed. Final prices are confirmed in your formal quotation after we understand your scope.":
+    "మీకు కావాల్సినవి ఎంచుకోండి, వెంటనే అంచనా చూడండి – ఫోన్ నంబర్ అవసరం లేదు. మీ అవసరాలు అర్థం చేసుకున్న తర్వాత ఫార్మల్ కొటేషన్‌లో ఫైనల్ ధర ఖరారు చేస్తాం.",
+  Recommended: "సిఫార్సు",
   "Not included:": "ఇందులో లేనివి:",
   "Delivery:": "డెలివరీ:",
   "revision round": "రివిజన్ రౌండ్",
@@ -1209,15 +1277,16 @@ export const te: Record<string, string> = {
   "Your estimate": "మీ అంచనా",
   "Select services to see an estimate.": "అంచనా చూడటానికి సేవలు ఎంచుకోండి.",
   "in kit": "కిట్‌లో",
-  "quote": "కొటేషన్",
+  quote: "కొటేషన్",
   "One-time": "ఒకసారి",
   "One-time total": "ఒకసారి మొత్తం",
-  "Monthly": "నెలకు",
+  Monthly: "నెలకు",
   "Monthly total": "నెలవారీ మొత్తం",
   "Estimate only – not a binding quotation.": "ఇది అంచనా మాత్రమే – ఫైనల్ కొటేషన్ కాదు.",
-  "\"from\" prices depend on scope.": "\"నుండి\" ధరలు మీ పని పరిధిపై ఆధారపడి ఉంటాయి.",
+  '"from" prices depend on scope.': '"నుండి" ధరలు మీ పని పరిధిపై ఆధారపడి ఉంటాయి.',
   "Custom items are priced in your quotation.": "కస్టమ్ సేవల ధర మీ కొటేషన్‌లో చెబుతాం.",
-  "Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.": "యాడ్ బడ్జెట్, డొమైన్, హోస్టింగ్, ఇతర సబ్‌స్క్రిప్షన్‌లు, వాడకం ఛార్జీలు (కాల్స్, మెసేజ్‌లు, AI) చెప్పకపోతే వేరుగా ఉంటాయి.",
+  "Ad budgets, domain, hosting, third-party subscriptions and usage charges (calls, messages, AI) are separate unless stated.":
+    "యాడ్ బడ్జెట్, డొమైన్, హోస్టింగ్, ఇతర సబ్‌స్క్రిప్షన్‌లు, వాడకం ఛార్జీలు (కాల్స్, మెసేజ్‌లు, AI) చెప్పకపోతే వేరుగా ఉంటాయి.",
   "Get formal quotation on WhatsApp": "WhatsApp లో ఫార్మల్ కొటేషన్ పొందండి",
   "Custom quote": "కస్టమ్ కొటేషన్",
   "AI agent packages": "AI ఏజెంట్ ప్యాకేజీలు",
@@ -1226,58 +1295,87 @@ export const te: Record<string, string> = {
   "WhatsApp Automation": "WhatsApp ఆటోమేషన్",
   "Voice AI": "వాయిస్ AI",
   "CRM Development": "CRM డెవలప్‌మెంట్",
-  "Digital Marketing (monthly, ad budget excluded)": "డిజిటల్ మార్కెటింగ్ (నెలవారీ, యాడ్ బడ్జెట్ వేరు)",
+  "Digital Marketing (monthly, ad budget excluded)":
+    "డిజిటల్ మార్కెటింగ్ (నెలవారీ, యాడ్ బడ్జెట్ వేరు)",
   "Combo kits": "కాంబో కిట్లు",
   "Add-ons": "అదనపు సేవలు",
-  "One-time setup · monthly support plan is in your quotation": "ఒకసారి సెటప్ · నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో",
-  "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.": "స్పష్టమైన ప్రారంభ ధరలు, దాచిన ఛార్జీలు లేవు. కింద ప్యాకేజీ ఎంచుకోండి, లేదా మీ సొంత అంచనా చూడండి.",
-  "Need more than one service? Build your quote →": "ఒకటి కంటే ఎక్కువ సేవలు కావాలా? మీ కొటేషన్ అంచనా చూడండి →",
+  "One-time setup · monthly support plan is in your quotation":
+    "ఒకసారి సెటప్ · నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో",
+  "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.":
+    "స్పష్టమైన ప్రారంభ ధరలు, దాచిన ఛార్జీలు లేవు. కింద ప్యాకేజీ ఎంచుకోండి, లేదా మీ సొంత అంచనా చూడండి.",
+  "Need more than one service? Build your quote →":
+    "ఒకటి కంటే ఎక్కువ సేవలు కావాలా? మీ కొటేషన్ అంచనా చూడండి →",
   "Compare all features": "అన్ని ఫీచర్లను పోల్చండి",
   more: "ఇంకా",
   // terms page (owner-approved policy, 17 Dec 2026)
   "Back home": "హోమ్‌కు తిరిగి",
   "Terms of Service": "సేవా నిబంధనలు",
   "Last updated: 17 December 2026": "చివరిగా మార్చింది: 17 డిసెంబర్ 2026",
-  "This is a translation. If it differs from the English version, the English version applies.": "ఇది అనువాదం. ఇంగ్లీష్ వెర్షన్‌తో తేడా ఉంటే, ఇంగ్లీష్ వెర్షనే వర్తిస్తుంది.",
-  "These terms govern your use of the Visionary AI Automations website and services.": "Visionary AI Automations వెబ్‌సైట్ మరియు సేవల వాడకానికి ఈ నిబంధనలు వర్తిస్తాయి.",
+  "This is a translation. If it differs from the English version, the English version applies.":
+    "ఇది అనువాదం. ఇంగ్లీష్ వెర్షన్‌తో తేడా ఉంటే, ఇంగ్లీష్ వెర్షనే వర్తిస్తుంది.",
+  "These terms govern your use of the Visionary AI Automations website and services.":
+    "Visionary AI Automations వెబ్‌సైట్ మరియు సేవల వాడకానికి ఈ నిబంధనలు వర్తిస్తాయి.",
   "Use of service": "సేవ వాడకం",
-  "You agree to use our services lawfully and not to attempt to disrupt, reverse engineer, or misuse them.": "మా సేవలను చట్టబద్ధంగా వాడతారని, వాటిని అడ్డుకోవడానికి, రివర్స్ ఇంజనీర్ చేయడానికి లేదా దుర్వినియోగం చేయడానికి ప్రయత్నించరని మీరు అంగీకరిస్తున్నారు.",
-  "Engagements": "పెయిడ్ ప్రాజెక్టులు",
-  "Paid engagements are governed by a separate written statement of work signed by both parties.": "పెయిడ్ ప్రాజెక్టులకు ఇరు పక్షాలు సంతకం చేసిన ప్రత్యేక వర్క్ ఒప్పందం (statement of work) వర్తిస్తుంది.",
+  "You agree to use our services lawfully and not to attempt to disrupt, reverse engineer, or misuse them.":
+    "మా సేవలను చట్టబద్ధంగా వాడతారని, వాటిని అడ్డుకోవడానికి, రివర్స్ ఇంజనీర్ చేయడానికి లేదా దుర్వినియోగం చేయడానికి ప్రయత్నించరని మీరు అంగీకరిస్తున్నారు.",
+  Engagements: "పెయిడ్ ప్రాజెక్టులు",
+  "Paid engagements are governed by a separate written statement of work signed by both parties.":
+    "పెయిడ్ ప్రాజెక్టులకు ఇరు పక్షాలు సంతకం చేసిన ప్రత్యేక వర్క్ ఒప్పందం (statement of work) వర్తిస్తుంది.",
   "Payments, cancellation & refunds": "చెల్లింపులు, క్యాన్సిలేషన్ & రీఫండ్‌లు",
   "Try before you pay:": "చెల్లించే ముందు ట్రై చేయండి:",
   "the 3-day free trial needs no payment.": "3 రోజుల ఉచిత ట్రయల్‌కు ఎలాంటి చెల్లింపు అవసరం లేదు.",
   "Setup payment:": "సెటప్ చెల్లింపు:",
-  "50% advance to start, 50% at go-live (UPI, bank transfer or payment link). Prices exclude GST (18% added on the invoice). An invoice is provided for every payment.": "మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50% (UPI, బ్యాంక్ ట్రాన్స్‌ఫర్ లేదా పేమెంట్ లింక్). ధరలలో GST లేదు (ఇన్‌వాయిస్‌లో 18% కలుపుతాం). ప్రతి చెల్లింపుకు ఇన్‌వాయిస్ ఇస్తాం.",
+  "50% advance to start, 50% at go-live (UPI, bank transfer or payment link). Prices exclude GST (18% added on the invoice). An invoice is provided for every payment.":
+    "మొదలుపెట్టడానికి 50% అడ్వాన్స్, లైవ్ అయ్యాక 50% (UPI, బ్యాంక్ ట్రాన్స్‌ఫర్ లేదా పేమెంట్ లింక్). ధరలలో GST లేదు (ఇన్‌వాయిస్‌లో 18% కలుపుతాం). ప్రతి చెల్లింపుకు ఇన్‌వాయిస్ ఇస్తాం.",
   "Cancelling before work starts:": "పని మొదలుకాకముందే క్యాన్సిల్ చేస్తే:",
-  "if you cancel before we begin work on your project, the advance is refunded in full.": "మీ ప్రాజెక్ట్ పని మేము మొదలుపెట్టకముందే క్యాన్సిల్ చేస్తే, అడ్వాన్స్ పూర్తిగా తిరిగి ఇస్తాం.",
+  "if you cancel before we begin work on your project, the advance is refunded in full.":
+    "మీ ప్రాజెక్ట్ పని మేము మొదలుపెట్టకముందే క్యాన్సిల్ చేస్తే, అడ్వాన్స్ పూర్తిగా తిరిగి ఇస్తాం.",
   "Cancelling after work starts:": "పని మొదలైన తర్వాత క్యాన్సిల్ చేస్తే:",
-  "the advance covers work already done and is not refundable. The go-live balance is not charged if the project is cancelled before go-live.": "అడ్వాన్స్ ఇప్పటికే చేసిన పనికి సరిపోతుంది, తిరిగి ఇవ్వబడదు. లైవ్ అవ్వకముందే ప్రాజెక్ట్ క్యాన్సిల్ అయితే మిగతా బ్యాలెన్స్ వసూలు చేయం.",
+  "the advance covers work already done and is not refundable. The go-live balance is not charged if the project is cancelled before go-live.":
+    "అడ్వాన్స్ ఇప్పటికే చేసిన పనికి సరిపోతుంది, తిరిగి ఇవ్వబడదు. లైవ్ అవ్వకముందే ప్రాజెక్ట్ క్యాన్సిల్ అయితే మిగతా బ్యాలెన్స్ వసూలు చేయం.",
   "Monthly plans:": "నెలవారీ ప్లాన్‌లు:",
-  "no lock-in. Cancel anytime with 30 days' notice. The current billing period already paid is not refunded. Yearly plans can be cancelled at renewal; the current year is not refunded.": "లాక్-ఇన్ లేదు. 30 రోజుల ముందస్తు సమాచారంతో ఎప్పుడైనా ఆపేయవచ్చు. ఇప్పటికే చెల్లించిన ప్రస్తుత బిల్లింగ్ కాలానికి రీఫండ్ ఉండదు. సంవత్సర ప్లాన్‌లను రెన్యువల్ సమయంలో ఆపేయవచ్చు; ప్రస్తుత సంవత్సరానికి రీఫండ్ ఉండదు.",
+  "no lock-in. Cancel anytime with 30 days' notice. The current billing period already paid is not refunded. Yearly plans can be cancelled at renewal; the current year is not refunded.":
+    "లాక్-ఇన్ లేదు. 30 రోజుల ముందస్తు సమాచారంతో ఎప్పుడైనా ఆపేయవచ్చు. ఇప్పటికే చెల్లించిన ప్రస్తుత బిల్లింగ్ కాలానికి రీఫండ్ ఉండదు. సంవత్సర ప్లాన్‌లను రెన్యువల్ సమయంలో ఆపేయవచ్చు; ప్రస్తుత సంవత్సరానికి రీఫండ్ ఉండదు.",
   "Third-party charges": "థర్డ్-పార్టీ ఛార్జీలు",
-  "(WhatsApp/Meta conversation charges, call minutes, domain, hosting, ad budgets and other subscriptions) are paid to those providers and are not refundable by us.": "(WhatsApp/Meta సంభాషణ ఛార్జీలు, కాల్ నిమిషాలు, డొమైన్, హోస్టింగ్, యాడ్ బడ్జెట్‌లు, ఇతర సబ్‌స్క్రిప్షన్‌లు) ఆ సంస్థలకే చెల్లిస్తాం, వాటిని మేము రీఫండ్ చేయలేం.",
+  "(WhatsApp/Meta conversation charges, call minutes, domain, hosting, ad budgets and other subscriptions) are paid to those providers and are not refundable by us.":
+    "(WhatsApp/Meta సంభాషణ ఛార్జీలు, కాల్ నిమిషాలు, డొమైన్, హోస్టింగ్, యాడ్ బడ్జెట్‌లు, ఇతర సబ్‌స్క్రిప్షన్‌లు) ఆ సంస్థలకే చెల్లిస్తాం, వాటిని మేము రీఫండ్ చేయలేం.",
   "Bug fixes:": "బగ్ ఫిక్స్‌లు:",
-  "for 30 days after handover we fix defects in what we delivered at no extra cost, unless your agreement says otherwise.": "హ్యాండోవర్ తర్వాత 30 రోజుల పాటు, మేము ఇచ్చిన దానిలో లోపాలను అదనపు ఖర్చు లేకుండా సరిచేస్తాం (మీ ఒప్పందంలో వేరేగా ఉంటే తప్ప).",
+  "for 30 days after handover we fix defects in what we delivered at no extra cost, unless your agreement says otherwise.":
+    "హ్యాండోవర్ తర్వాత 30 రోజుల పాటు, మేము ఇచ్చిన దానిలో లోపాలను అదనపు ఖర్చు లేకుండా సరిచేస్తాం (మీ ఒప్పందంలో వేరేగా ఉంటే తప్ప).",
   "No result guarantees:": "ఫలితాలకు గ్యారెంటీ లేదు:",
-  "we do not promise leads, sales, rankings or other business results.": "లీడ్‌లు, సేల్స్, ర్యాంకింగ్‌లు లేదా ఇతర బిజినెస్ ఫలితాలకు మేము హామీ ఇవ్వం.",
+  "we do not promise leads, sales, rankings or other business results.":
+    "లీడ్‌లు, సేల్స్, ర్యాంకింగ్‌లు లేదా ఇతర బిజినెస్ ఫలితాలకు మేము హామీ ఇవ్వం.",
   "How refunds are paid:": "రీఫండ్ ఎలా ఇస్తాం:",
-  "approved refunds go back to the original payment method within 7 working days. Your bank may take a few more days to show it. To request one, WhatsApp us with your invoice number.": "ఆమోదించిన రీఫండ్ 7 పని దినాల్లో మీరు చెల్లించిన పద్ధతికే తిరిగి వెళ్తుంది. మీ బ్యాంక్‌లో కనిపించడానికి ఇంకొన్ని రోజులు పట్టవచ్చు. రీఫండ్ కోసం మీ ఇన్‌వాయిస్ నంబర్‌తో మాకు WhatsApp చేయండి.",
-  "Liability": "బాధ్యత పరిమితి",
-  "Services are provided as-is. Liability is limited to fees paid in the prior three months, except where prohibited by law.": "సేవలు ఉన్నవి ఉన్నట్లుగా అందిస్తాం. చట్టం అనుమతించని చోట తప్ప, మా బాధ్యత గత మూడు నెలల్లో చెల్లించిన ఫీజుకు మాత్రమే పరిమితం.",
-  "Questions? WhatsApp us at +91 94910 71248.": "ప్రశ్నలు ఉన్నాయా? +91 94910 71248 కి WhatsApp చేయండి.",
+  "approved refunds go back to the original payment method within 7 working days. Your bank may take a few more days to show it. To request one, WhatsApp us with your invoice number.":
+    "ఆమోదించిన రీఫండ్ 7 పని దినాల్లో మీరు చెల్లించిన పద్ధతికే తిరిగి వెళ్తుంది. మీ బ్యాంక్‌లో కనిపించడానికి ఇంకొన్ని రోజులు పట్టవచ్చు. రీఫండ్ కోసం మీ ఇన్‌వాయిస్ నంబర్‌తో మాకు WhatsApp చేయండి.",
+  Liability: "బాధ్యత పరిమితి",
+  "Services are provided as-is. Liability is limited to fees paid in the prior three months, except where prohibited by law.":
+    "సేవలు ఉన్నవి ఉన్నట్లుగా అందిస్తాం. చట్టం అనుమతించని చోట తప్ప, మా బాధ్యత గత మూడు నెలల్లో చెల్లించిన ఫీజుకు మాత్రమే పరిమితం.",
+  "Questions? WhatsApp us at +91 94910 71248.":
+    "ప్రశ్నలు ఉన్నాయా? +91 94910 71248 కి WhatsApp చేయండి.",
   "Please enter your name.": "దయచేసి మీ పేరు ఇవ్వండి.",
   "Please enter a valid Indian mobile number.": "దయచేసి సరైన భారతీయ మొబైల్ నంబర్ ఇవ్వండి.",
   "Please tick the box to continue.": "కొనసాగడానికి దయచేసి బాక్స్ టిక్ చేయండి.",
-  "Too many tries. Please message us on WhatsApp.": "చాలా సార్లు ప్రయత్నించారు. దయచేసి WhatsApp లో మెసేజ్ చేయండి.",
-  "Online payment is not available right now. Please message us on WhatsApp.": "ప్రస్తుతం ఆన్‌లైన్ చెల్లింపు అందుబాటులో లేదు. దయచేసి WhatsApp లో మెసేజ్ చేయండి.",
-  "Something went wrong. Please try again or message us on WhatsApp.": "ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp లో మెసేజ్ చేయండి.",
+  "Too many tries. Please message us on WhatsApp.":
+    "చాలా సార్లు ప్రయత్నించారు. దయచేసి WhatsApp లో మెసేజ్ చేయండి.",
+  "Online payment is not available right now. Please message us on WhatsApp.":
+    "ప్రస్తుతం ఆన్‌లైన్ చెల్లింపు అందుబాటులో లేదు. దయచేసి WhatsApp లో మెసేజ్ చేయండి.",
+  "Something went wrong. Please try again or message us on WhatsApp.":
+    "ఏదో తప్పు జరిగింది. మళ్ళీ ప్రయత్నించండి లేదా WhatsApp లో మెసేజ్ చేయండి.",
   "Pay 50% advance online": "50% అడ్వాన్స్ ఆన్‌లైన్‌లో చెల్లించండి",
-  "Advance": "అడ్వాన్స్",
+  Advance: "అడ్వాన్స్",
   "You pay now:": "ఇప్పుడు మీరు చెల్లించేది:",
   "WhatsApp number": "WhatsApp నంబర్",
-  "You may contact me on WhatsApp about this order.": "ఈ ఆర్డర్ గురించి నన్ను WhatsApp లో సంప్రదించవచ్చు.",
+  "You may contact me on WhatsApp about this order.":
+    "ఈ ఆర్డర్ గురించి నన్ను WhatsApp లో సంప్రదించవచ్చు.",
   "Opening secure payment…": "సురక్షిత చెల్లింపు తెరుస్తోంది…",
   "Continue to secure payment": "సురక్షిత చెల్లింపుకు కొనసాగండి",
-  "Secure payment by Razorpay. The balance is due at go-live.": "Razorpay ద్వారా సురక్షిత చెల్లింపు. మిగతా మొత్తం go-live సమయంలో చెల్లించాలి.",
+  "or pay in full and save": "లేదా పూర్తిగా చెల్లించి ఆదా చేయండి",
+  "Pay in full – save": "పూర్తిగా చెల్లించండి – ఆదా",
+  "Pay 50% advance": "50% అడ్వాన్స్ చెల్లించండి",
+  Discount: "తగ్గింపు",
+  "Secure payment by Razorpay. Paid in full – no balance due.":
+    "Razorpay ద్వారా సురక్షిత చెల్లింపు. పూర్తిగా చెల్లించారు – మిగతా బాకీ లేదు.",
+  "Secure payment by Razorpay. The balance is due at go-live.":
+    "Razorpay ద్వారా సురక్షిత చెల్లింపు. మిగతా మొత్తం go-live సమయంలో చెల్లించాలి.",
 };

@@ -17,6 +17,13 @@ import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
 import type { ServiceMeta } from "@/lib/services";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
+import { PayAdvance } from "./PayAdvance";
+
+// Services that can be paid online (50% advance); the server decides the amount and whether checkout is on.
+const CHECKOUT_KEY: Record<string, string> = {
+  "voice-agent": "voice",
+  "ai-business-website": "website",
+};
 
 const accentClasses: Record<string, { text: string; bg: string; ring: string; grad: string }> = {
   blue: {
@@ -170,6 +177,11 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               {t(service.hero.subtitle)}
             </p>
             <div className="mt-8">{ctaRow}</div>
+            {CHECKOUT_KEY[service.slug] && (
+              <div className="mt-4 max-w-sm">
+                <PayAdvance plan={CHECKOUT_KEY[service.slug]} />
+              </div>
+            )}
           </motion.div>
 
           {/* Interactive mock */}
