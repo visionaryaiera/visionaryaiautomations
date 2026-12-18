@@ -534,8 +534,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
           </button>
         </form>
         <p className="mt-4 text-[11px] text-zinc-500">
-          Not a phone call. Rule-based demo using your browser's speech features (no paid AI);
-          nothing is recorded or stored by us.
+          Not a phone call. Rule-based demo: your voice is recognised in your browser and is not
+          recorded or stored by us.{" "}
+          {sarvam
+            ? "Replies are read aloud with a natural Indian AI voice (only the reply text goes to our voice provider)."
+            : "Replies use your browser's built-in voice."}
         </p>
       </div>
       <div className="rounded-3xl border border-white/5 bg-surface p-6">
