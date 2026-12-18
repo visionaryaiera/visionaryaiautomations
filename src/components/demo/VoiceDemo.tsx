@@ -20,7 +20,6 @@ import {
 
 // Browser-only voice demo: Web Speech API (recognition + synthesis). No phone numbers, no paid STT/TTS,
 // no recordings stored. Recognition may be processed by the browser vendor; support varies by device.
-const LIMIT_MS = 5 * 60_000;
 const SILENCE_MS = 9_000; // stop listening after this long with no speech
 const MAX_RETRIES = 2; // silent / network retries before pausing (never loops forever)
 
@@ -94,7 +93,6 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const [lang, setLangState] = useState<Lang>("en");
   const token = useRef(0); // bumps on End / Clear / mode change → late callbacks are ignored
   const retries = useRef(0);
-  const started = useRef<number | null>(null);
   const speakTimer = useRef<number | null>(null);
   const voicesRef = useRef<SpeechSynthesisVoice[]>([]);
   const lastSpoken = useRef<string | null>(null); // for the echo guard
@@ -157,6 +155,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     session.current = { ...newSession(m, session.current.lang, session.current.langLocked) };
     vmRef.current = VM0;
     setVm(VM0);
+    closeSession();
     setLines([]);
     setSample(null);
     preview.current?.pause();
@@ -276,14 +275,70 @@ export function VoiceDemo({ b }: { b: Industry }) {
     );
   };
 
-  const overLimit = () => started.current !== null && Date.now() - started.current > LIMIT_MS;
+  // Live demo session from our server: default 60 s, 2 per visitor per day, one at a time (owner can change/stop it).
+  const demo = useRef<{ id: string | null; until: number } | null>(null);
+  const [left, setLeft] = useState<number | null>(null);
+  const [starting, setStarting] = useState(false);
+  const tick = useRef<number | null>(null);
+  const endRef = useRef<() => void>(() => {});
+  const overLimit = () => demo.current !== null && Date.now() > demo.current.until;
+  const stopTimer = () => {
+    if (tick.current) window.clearInterval(tick.current);
+    tick.current = null;
+    setLeft(null);
+  };
+  const openSession = async (): Promise<boolean> => {
+    const r = await fetch(`${VOICE_API}/session`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId: visitorId() }),
+      signal: AbortSignal.timeout(6000),
+    }).catch(() => null);
+    const j = r ? await r.json().catch(() => ({})) : {};
+    if (r && !r.ok) {
+      setNote(
+        r.status === 429
+          ? "You've used today's free live demos. You can still listen to the samples — or start a free 3-day trial for your own business."
+          : r.status === 409
+            ? "A live demo is already running in another tab. Close it, or wait a minute."
+            : r.status === 503
+              ? "The live demo is paused right now — you can still listen to the samples."
+              : "Couldn't start the live demo. Please try again.",
+      );
+      return false;
+    }
+    const sec = r ? Number(j.seconds) || 60 : 60; // server unreachable → a local 60 s demo (free browser voice only)
+    demo.current = { id: r ? String(j.session || "") : null, until: Date.now() + sec * 1000 };
+    setLeft(sec);
+    if (tick.current) window.clearInterval(tick.current);
+    tick.current = window.setInterval(() => {
+      const s = Math.max(0, Math.ceil(((demo.current?.until ?? 0) - Date.now()) / 1000));
+      setLeft(s);
+      if (s <= 0) {
+        endRef.current();
+        setNote("Demo time is up. Like it? Start a free 3-day trial trained on your own business.");
+      }
+    }, 1000);
+    return true;
+  };
+  const closeSession = () => {
+    stopTimer();
+    const d = demo.current;
+    demo.current = null;
+    if (d?.id)
+      fetch(`${VOICE_API}/session/end`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId: visitorId(), session: d.id }),
+      }).catch(() => {});
+  };
 
   const handle = (heard: string) => {
     const text = heard.trim().slice(0, MAX_INPUT);
     if (!text) return;
     if (overLimit()) {
-      setNote("Demo limit reached (5 minutes). Start a free trial for more.");
-      return go("END");
+      setNote("Demo time is up. Like it? Start a free 3-day trial trained on your own business.");
+      return endRef.current();
     }
     const r = respond(session.current, text, b);
     session.current = r.s;
@@ -318,7 +373,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     const r = await fetch(`${VOICE_API}/answer`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ visitorId: visitorId(), industry: b.id, lang: l, text, history }),
+      body: JSON.stringify({ visitorId: visitorId(), session: demo.current?.id, industry: b.id, lang: l, text, history }),
       signal: AbortSignal.timeout(9000),
     }).catch(() => null);
     if (r?.status === 429 || r?.status === 503) aiOnRef.current = false; // limit reached / switched off → rule engine only
@@ -530,10 +585,13 @@ export function VoiceDemo({ b }: { b: Industry }) {
     };
   };
 
-  const start = () => {
+  const start = async () => {
+    if (starting) return; // rapid clicks → one request
     setNote("");
-    if (overLimit()) return setNote("Demo limit reached (5 minutes). Start a free trial for more.");
-    started.current ??= Date.now();
+    setStarting(true);
+    const ok = await openSession();
+    setStarting(false);
+    if (!ok) return;
     token.current++;
     retries.current = 0;
     preview.current?.pause();
@@ -576,8 +634,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
     window.speechSynthesis?.cancel();
     audio.current?.pause();
     setInterim("");
+    closeSession();
     go("END");
   };
+  endRef.current = end;
+  useEffect(() => () => closeSession(), []); // eslint-disable-line react-hooks/exhaustive-deps -- leaving the page frees the session
   const stopSpeaking = () => {
     window.speechSynthesis?.cancel();
     audio.current?.pause();
@@ -691,7 +752,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
 
         <button
           type="button"
-          onClick={active ? end : start}
+          onClick={active ? end : () => void start()}
+          disabled={starting}
           aria-label={active ? "End conversation" : "Start voice conversation"}
           className={`mx-auto mt-5 flex size-24 items-center justify-center rounded-full text-white shadow-xl transition ${active ? "bg-rose-500 hover:bg-rose-600" : "bg-[#25D366] hover:scale-105"} ${vm.s === "listening" ? "animate-pulse" : ""}`}
         >
@@ -706,6 +768,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
           aria-live="polite"
         >
           {st.label}
+          {active && left !== null && ` · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} left`}
         </p>
 
         <div className="mt-4 flex flex-wrap justify-center gap-1.5">
@@ -760,7 +823,6 @@ export function VoiceDemo({ b }: { b: Industry }) {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            started.current ??= Date.now();
             handle(typed);
             setTyped("");
           }}
