@@ -71,7 +71,9 @@ const STATUS: Record<VM["s"], { label: string; cls: string }> = {
 };
 
 export function VoiceDemo({ b }: { b: Industry }) {
-  const [mode, setMode] = useState<Mode>("business");
+  // On our own site the demo opens as OUR sales assistant (Visionary AI services + published prices).
+  // A shared industry link (?industry=salon) or picking a sample business switches to that business.
+  const [mode, setMode] = useState<Mode>("vai");
   const [vm, setVm] = useState<VM>(VM0);
   const vmRef = useRef<VM>(VM0);
   const [lines, setLines] = useState<Line[]>([]);
@@ -81,7 +83,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const [rate, setRate] = useState(1);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [support, setSupport] = useState({ rec: false, tts: false });
-  const session = useRef<Session>(newSession());
+  const session = useRef<Session>(newSession("vai"));
   const [lang, setLangState] = useState<Lang>("en");
   const token = useRef(0); // bumps on End / Clear / mode change → late callbacks are ignored
   const retries = useRef(0);
@@ -135,7 +137,13 @@ export function VoiceDemo({ b }: { b: Industry }) {
     setNote("");
   };
   // New sample business → fresh conversation.
-  useEffect(() => reset(), [b]); // eslint-disable-line react-hooks/exhaustive-deps
+  const firstB = useRef(true);
+  useEffect(() => {
+    const m: Mode = firstB.current && !new URLSearchParams(window.location.search).has("industry") ? "vai" : "business";
+    firstB.current = false;
+    setMode(m);
+    reset(m);
+  }, [b]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const canSpeak = sarvam || (support.tts && !!pickVoice(voices, lang));
 
