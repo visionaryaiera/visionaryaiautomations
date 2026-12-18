@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "node --test tests/",
-    "sync:pricing": "node scripts/sync-pricing.mjs"
+    "sync:pricing": "node scripts/sync-pricing.mjs",
+    "sync:demo": "node scripts/sync-demo.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.4.0",

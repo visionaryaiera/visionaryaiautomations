@@ -1,0 +1,644 @@
+{
+ "note": "Fictional sample businesses for the Visionary AI voice demo.",
+ "industries": [
+  {
+   "id": "clinic",
+   "business": "Smile Care Dental (sample)",
+   "location": "Kukatpally, Hyderabad",
+   "timings": "Mon–Sat 10 AM – 8 PM, Sunday closed",
+   "services": [
+    {
+     "name": "Consultation",
+     "price": "₹300"
+    },
+    {
+     "name": "Teeth cleaning",
+     "price": "₹800"
+    },
+    {
+     "name": "Root canal",
+     "price": "from ₹4,500"
+    },
+    {
+     "name": "Braces",
+     "price": "from ₹35,000"
+    }
+   ],
+   "slots": [
+    "Today 5:00 PM",
+    "Today 6:30 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 4:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you accept insurance?",
+     "a": "Yes, most major health insurance cards are accepted. Please bring your card."
+    },
+    {
+     "q": "Is parking available?",
+     "a": "Yes, free parking is available in front of the clinic."
+    },
+    {
+     "q": "Is root canal painful?",
+     "a": "It is done under local anaesthesia, so most patients feel little or no pain."
+    }
+   ],
+   "medical": true
+  },
+  {
+   "id": "realestate",
+   "business": "Green Acres Properties (sample)",
+   "location": "Kompally, Hyderabad",
+   "timings": "All days 9 AM – 7 PM",
+   "services": [
+    {
+     "name": "2 BHK flat",
+     "price": "from ₹55 lakh"
+    },
+    {
+     "name": "3 BHK flat",
+     "price": "from ₹82 lakh"
+    },
+    {
+     "name": "Open plot (200 sq yd)",
+     "price": "from ₹40 lakh"
+    },
+    {
+     "name": "Site visit",
+     "price": "Free"
+    }
+   ],
+   "slots": [
+    "Saturday 10:00 AM",
+    "Saturday 4:00 PM",
+    "Sunday 11:00 AM",
+    "Sunday 3:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Is it RERA approved?",
+     "a": "Yes, the sample project lists its RERA number on the brochure. Ask us for the brochure."
+    },
+    {
+     "q": "Do you help with home loans?",
+     "a": "Yes, we work with leading banks and help with the loan paperwork."
+    },
+    {
+     "q": "When is possession?",
+     "a": "Ready-to-move and under-construction options are both available. Possession dates are in the brochure."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "restaurant",
+   "business": "Spice Route Kitchen (sample)",
+   "location": "Madhapur, Hyderabad",
+   "timings": "All days 12 PM – 11 PM",
+   "services": [
+    {
+     "name": "Chicken biryani",
+     "price": "₹280"
+    },
+    {
+     "name": "Veg thali",
+     "price": "₹220"
+    },
+    {
+     "name": "Family pack (4 people)",
+     "price": "₹999"
+    },
+    {
+     "name": "Party order (20+ people)",
+     "price": "on request"
+    }
+   ],
+   "slots": [
+    "Today 7:30 PM",
+    "Today 9:00 PM",
+    "Tomorrow 1:00 PM",
+    "Tomorrow 8:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you deliver?",
+     "a": "Yes, we deliver within 5 km. Delivery is free above ₹500."
+    },
+    {
+     "q": "Do you take table bookings?",
+     "a": "Yes, you can book a table here in the chat."
+    },
+    {
+     "q": "Do you have veg options?",
+     "a": "Yes, we have a full veg menu cooked in a separate kitchen."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "salon",
+   "business": "Glow Studio Salon (sample)",
+   "location": "Banjara Hills, Hyderabad",
+   "timings": "Tue–Sun 10 AM – 9 PM, Monday closed",
+   "services": [
+    {
+     "name": "Haircut",
+     "price": "₹400"
+    },
+    {
+     "name": "Facial",
+     "price": "from ₹1,200"
+    },
+    {
+     "name": "Bridal package",
+     "price": "from ₹15,000"
+    },
+    {
+     "name": "Hair spa",
+     "price": "₹1,500"
+    }
+   ],
+   "slots": [
+    "Today 4:00 PM",
+    "Today 7:00 PM",
+    "Tomorrow 12:00 PM",
+    "Tomorrow 6:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you have women stylists?",
+     "a": "Yes, we have both women and men stylists."
+    },
+    {
+     "q": "Which products do you use?",
+     "a": "We use professional salon brands; ask the stylist for options."
+    },
+    {
+     "q": "Do you do home service?",
+     "a": "Bridal packages include home service. Other services are in the salon."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "coaching",
+   "business": "BrightPath Academy (sample)",
+   "location": "Dilsukhnagar, Hyderabad",
+   "timings": "Mon–Sat 7 AM – 9 PM",
+   "services": [
+    {
+     "name": "Spoken English (2 months)",
+     "price": "₹6,000"
+    },
+    {
+     "name": "Bank exams batch",
+     "price": "₹18,000"
+    },
+    {
+     "name": "Class 10 tuition (monthly)",
+     "price": "₹3,500"
+    },
+    {
+     "name": "Free demo class",
+     "price": "Free"
+    }
+   ],
+   "slots": [
+    "Tomorrow 7:00 AM",
+    "Tomorrow 6:00 PM",
+    "Saturday 10:00 AM",
+    "Sunday 10:00 AM"
+   ],
+   "faqs": [
+    {
+     "q": "Are online classes available?",
+     "a": "Yes, every batch has an online option with recorded sessions."
+    },
+    {
+     "q": "What are the batch timings?",
+     "a": "Morning 7 AM, evening 6 PM and weekend batches are available."
+    },
+    {
+     "q": "Do you give study material?",
+     "a": "Yes, printed notes and practice tests are included in the fee."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "retail",
+   "business": "Trendz Fashion Store (sample)",
+   "location": "Ameerpet, Hyderabad",
+   "timings": "All days 10 AM – 10 PM",
+   "services": [
+    {
+     "name": "Sarees",
+     "price": "from ₹1,499"
+    },
+    {
+     "name": "Kurtis",
+     "price": "from ₹699"
+    },
+    {
+     "name": "Men's shirts",
+     "price": "from ₹899"
+    },
+    {
+     "name": "Home delivery",
+     "price": "Free above ₹1,999"
+    }
+   ],
+   "slots": [
+    "Today 6:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 5:00 PM",
+    "Saturday 12:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Can I return or exchange?",
+     "a": "Exchange within 7 days with the bill and tags. Sale items are final."
+    },
+    {
+     "q": "Do you have COD?",
+     "a": "Yes, cash on delivery is available within Hyderabad."
+    },
+    {
+     "q": "Do you have new arrivals?",
+     "a": "New stock arrives every week. We can send photos here on WhatsApp."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "gym",
+   "business": "PowerFit Gym (sample)",
+   "location": "Madhapur, Hyderabad",
+   "timings": "Mon–Sat 5 AM – 10 PM, Sunday 6 AM – 12 PM",
+   "services": [
+    {
+     "name": "Monthly membership",
+     "price": "₹1,500"
+    },
+    {
+     "name": "Quarterly membership",
+     "price": "₹4,000"
+    },
+    {
+     "name": "Personal training",
+     "price": "₹6,000/month"
+    },
+    {
+     "name": "Free trial session",
+     "price": "₹0"
+    }
+   ],
+   "slots": [
+    "Today 6:00 PM",
+    "Tomorrow 6:00 AM",
+    "Tomorrow 7:00 PM",
+    "Saturday 8:00 AM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you have a trainer for beginners?",
+     "a": "Yes, a floor trainer helps every new member with a simple plan in the first week."
+    },
+    {
+     "q": "Is there a ladies batch?",
+     "a": "Yes, there is a ladies-only batch every day from 10 AM to 12 PM."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "ecommerce",
+   "business": "TrendKart Online Store (sample)",
+   "location": "Online — ships across India",
+   "timings": "Orders 24×7 · Support Mon–Sat 9 AM – 9 PM",
+   "services": [
+    {
+     "name": "Cotton kurtis",
+     "price": "from ₹599"
+    },
+    {
+     "name": "Men's shirts",
+     "price": "from ₹699"
+    },
+    {
+     "name": "Express delivery",
+     "price": "₹99"
+    },
+    {
+     "name": "Gift wrapping",
+     "price": "₹49"
+    }
+   ],
+   "slots": [
+    "Today 7:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 6:00 PM",
+    "Saturday 12:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "How can I track my order?",
+     "a": "Share your order number here and we will send the live tracking link."
+    },
+    {
+     "q": "What is your return policy?",
+     "a": "Unused items can be returned within 7 days of delivery for a refund."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "hotel",
+   "business": "Lakeview Residency (sample)",
+   "location": "Hussain Sagar, Hyderabad",
+   "timings": "Front desk 24×7 · Check-in 12 PM, check-out 11 AM",
+   "services": [
+    {
+     "name": "Deluxe room",
+     "price": "₹3,200/night"
+    },
+    {
+     "name": "Suite",
+     "price": "₹5,800/night"
+    },
+    {
+     "name": "Breakfast",
+     "price": "₹350/person"
+    },
+    {
+     "name": "Airport pickup",
+     "price": "₹1,200"
+    }
+   ],
+   "slots": [
+    "Tonight",
+    "Tomorrow night",
+    "This weekend",
+    "Next Friday"
+   ],
+   "faqs": [
+    {
+     "q": "Is early check-in possible?",
+     "a": "Early check-in depends on availability; from 9 AM it is free when the room is ready."
+    },
+    {
+     "q": "Do you have parking?",
+     "a": "Yes, free covered parking for guests."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "hospital",
+   "business": "CityCare Multispeciality Hospital (sample)",
+   "location": "Ameerpet, Hyderabad",
+   "timings": "OPD Mon–Sat 9 AM – 5 PM · Emergency 24×7 · Visiting hours 4 PM – 7 PM",
+   "services": [
+    {
+     "name": "OPD consultation",
+     "price": "₹500"
+    },
+    {
+     "name": "General health check-up",
+     "price": "₹1,999"
+    },
+    {
+     "name": "Cardiology OPD",
+     "price": "₹800"
+    },
+    {
+     "name": "Paediatrics OPD",
+     "price": "₹600"
+    }
+   ],
+   "slots": [
+    "Today 3:00 PM",
+    "Tomorrow 10:00 AM",
+    "Tomorrow 12:30 PM",
+    "Saturday 11:00 AM"
+   ],
+   "faqs": [
+    {
+     "q": "What are the visiting hours?",
+     "a": "Visiting hours are 4 PM to 7 PM, two visitors per patient."
+    },
+    {
+     "q": "Which departments do you have?",
+     "a": "General medicine, cardiology, orthopaedics, paediatrics and gynaecology."
+    }
+   ],
+   "medical": true
+  },
+  {
+   "id": "itservices",
+   "business": "CodeNest Technologies (sample)",
+   "location": "HITEC City, Hyderabad",
+   "timings": "Mon–Fri 9:30 AM – 6:30 PM",
+   "services": [
+    {
+     "name": "Business website",
+     "price": "from ₹15,000"
+    },
+    {
+     "name": "Mobile app",
+     "price": "from ₹80,000"
+    },
+    {
+     "name": "Annual maintenance",
+     "price": "from ₹12,000/year"
+    },
+    {
+     "name": "Free requirement call",
+     "price": "₹0"
+    }
+   ],
+   "slots": [
+    "Today 4:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 3:00 PM",
+    "Monday 10:30 AM"
+   ],
+   "faqs": [
+    {
+     "q": "How long does a website take?",
+     "a": "A standard business website takes about 2 to 3 weeks after content is ready."
+    },
+    {
+     "q": "Do you give support after delivery?",
+     "a": "Yes, 30 days of free support, then an optional maintenance plan."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "travel",
+   "business": "Wanderlust Tours & Travels (sample)",
+   "location": "Begumpet, Hyderabad",
+   "timings": "Mon–Sat 10 AM – 7 PM",
+   "services": [
+    {
+     "name": "Goa 3N/4D package",
+     "price": "from ₹12,999/person"
+    },
+    {
+     "name": "Kerala 4N/5D package",
+     "price": "from ₹18,500/person"
+    },
+    {
+     "name": "Tirupati 1-day trip",
+     "price": "from ₹3,499/person"
+    },
+    {
+     "name": "Visa assistance",
+     "price": "from ₹1,500"
+    }
+   ],
+   "slots": [
+    "Today 5:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 4:00 PM",
+    "Saturday 12:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Are flights included?",
+     "a": "Packages include hotel, sightseeing and transfers; flights can be added at actual cost."
+    },
+    {
+     "q": "Can I pay in instalments?",
+     "a": "Yes, book with 25% advance and pay the balance 15 days before travel."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "automobile",
+   "business": "SpeedWay Motors (sample)",
+   "location": "Kondapur, Hyderabad",
+   "timings": "Showroom Mon–Sun 9:30 AM – 8 PM · Service Mon–Sat 9 AM – 6 PM",
+   "services": [
+    {
+     "name": "Test drive",
+     "price": "₹0"
+    },
+    {
+     "name": "General car service",
+     "price": "from ₹3,499"
+    },
+    {
+     "name": "Bike service",
+     "price": "from ₹799"
+    },
+    {
+     "name": "Car wash & polish",
+     "price": "₹999"
+    }
+   ],
+   "slots": [
+    "Today 5:00 PM",
+    "Tomorrow 10:00 AM",
+    "Tomorrow 3:00 PM",
+    "Sunday 11:00 AM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you offer pickup for service?",
+     "a": "Yes, free pickup and drop within 10 km for car service."
+    },
+    {
+     "q": "Is loan available?",
+     "a": "Yes, our finance desk helps with loans from partner banks; approval is by the bank."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "finance",
+   "business": "SecureLife Finance Desk (sample)",
+   "location": "Dilsukhnagar, Hyderabad",
+   "timings": "Mon–Sat 10 AM – 6 PM",
+   "services": [
+    {
+     "name": "Insurance consultation",
+     "price": "₹0"
+    },
+    {
+     "name": "Health insurance renewal help",
+     "price": "₹0"
+    },
+    {
+     "name": "Loan document help",
+     "price": "₹0"
+    },
+    {
+     "name": "Tax filing help",
+     "price": "from ₹999"
+    }
+   ],
+   "slots": [
+    "Today 4:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 3:00 PM",
+    "Saturday 12:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Which documents are needed?",
+     "a": "Usually ID proof, address proof and income proof; our advisor confirms the exact list."
+    },
+    {
+     "q": "Which policy is best for me?",
+     "a": "That depends on your needs — a licensed advisor will explain options on a free call."
+    }
+   ],
+   "medical": false
+  },
+  {
+   "id": "other",
+   "business": "Sri Sai Services (sample)",
+   "location": "Secunderabad, Hyderabad",
+   "timings": "Mon–Sat 10 AM – 8 PM",
+   "services": [
+    {
+     "name": "Basic service",
+     "price": "from ₹499"
+    },
+    {
+     "name": "Premium service",
+     "price": "from ₹1,499"
+    },
+    {
+     "name": "Home visit",
+     "price": "₹200"
+    },
+    {
+     "name": "Free enquiry",
+     "price": "₹0"
+    }
+   ],
+   "slots": [
+    "Today 5:00 PM",
+    "Tomorrow 11:00 AM",
+    "Tomorrow 4:00 PM",
+    "Saturday 12:00 PM"
+   ],
+   "faqs": [
+    {
+     "q": "Do you offer home visits?",
+     "a": "Yes, home visits are available within the city for ₹200."
+    },
+    {
+     "q": "How do I pay?",
+     "a": "UPI, card and cash are accepted."
+    }
+   ],
+   "medical": false
+  }
+ ]
+}

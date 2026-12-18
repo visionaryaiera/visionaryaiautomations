@@ -82,6 +82,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const [vm, setVm] = useState<VM>(VM0);
   const vmRef = useRef<VM>(VM0);
   const [lines, setLines] = useState<Line[]>([]);
+  const linesRef = useRef<Line[]>([]);
+  linesRef.current = lines;
   const [interim, setInterim] = useState("");
   const [note, setNote] = useState("");
   const [typed, setTyped] = useState("");
@@ -106,6 +108,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const genderRef = useRef<VoiceGender>("female");
   genderRef.current = gender;
   const [sample, setSample] = useState<Line[] | null>(null);
+  const aiOnRef = useRef(false); // demo AI answers (owner switch "demo_ai" in the CRM)
   // Pre-generated welcome audio (owner generates once in the CRM; playing it costs nothing). Text may be owner-edited.
   type Clip = { text: string; female?: string; male?: string };
   const [clips, setClips] = useState<Record<string, Partial<Record<Lang, Clip>>>>({});
@@ -127,6 +130,10 @@ export function VoiceDemo({ b }: { b: Industry }) {
     fetch(VOICE_API)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setSarvam(!!j?.on))
+      .catch(() => {});
+    fetch(`${VOICE_API}/answer`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => (aiOnRef.current = !!j?.on))
       .catch(() => {});
     fetch(`${VOICE_API}/samples`)
       .then((r) => (r.ok ? r.json() : null))
@@ -291,8 +298,32 @@ export function VoiceDemo({ b }: { b: Industry }) {
     go("HEARD");
     const { reply } = r.turn;
     const out = reply.slots ? `${reply.text} ${reply.slots.join(", ")}?` : reply.text;
+    // Not understood by the free rule engine → ask the demo AI (sample-business facts only); else the rule reply.
+    if (reply.intent === "unknown" && r.s.mode === "business" && aiOnRef.current) {
+      const tk = token.current;
+      setLines((l) => [...l, { who: "caller", text }]);
+      void askAi(text, r.s.lang).then((ai) => {
+        if (tk !== token.current) return;
+        const final = ai ?? out;
+        setLines((l) => [...l, { who: "agent", text: final, link: ai ? undefined : reply.link }]);
+        say(final, r.s.lang);
+      });
+      return;
+    }
     setLines((l) => [...l, { who: "caller", text }, { who: "agent", text: out, link: reply.link }]);
     say(out, r.s.lang);
+  };
+  const askAi = async (text: string, l: Lang): Promise<string | null> => {
+    const history = linesRef.current.slice(-4);
+    const r = await fetch(`${VOICE_API}/answer`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ visitorId: visitorId(), industry: b.id, lang: l, text, history }),
+      signal: AbortSignal.timeout(9000),
+    }).catch(() => null);
+    if (r?.status === 429 || r?.status === 503) aiOnRef.current = false; // limit reached / switched off → rule engine only
+    const j = r?.ok ? await r.json().catch(() => null) : null;
+    return typeof j?.text === "string" && j.text.trim() ? j.text.trim() : null;
   };
 
   // Microphone: runs ONLY while the machine is "listening"; leaving that state aborts it.

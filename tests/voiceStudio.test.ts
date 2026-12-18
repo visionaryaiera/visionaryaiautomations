@@ -35,3 +35,9 @@ test("sample conversation answers from the business data in each language", () =
     }
   }
 });
+
+test("published demo facts file is up to date (run: npm run sync:demo)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { demoJson } = await import("../src/lib/demo/demoJson.ts");
+  assert.equal(readFileSync(new URL("../public/demo-industries.json", import.meta.url), "utf8"), demoJson());
+});
