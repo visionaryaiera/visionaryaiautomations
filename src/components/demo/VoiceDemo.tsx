@@ -45,6 +45,21 @@ const recCtor = (): RecCtor | undefined => {
   return w.SpeechRecognition || w.webkitSpeechRecognition;
 };
 
+const VOICE_API = "https://api.visionaryaiautomations.com/api/voice";
+/** Same anonymous visitor id as the chat widget / track.js (no personal data). */
+function visitorId(): string {
+  try {
+    let v = localStorage.getItem("vai_vid");
+    if (!v || !/^[a-zA-Z0-9_-]{12,64}$/.test(v)) {
+      v = (crypto.randomUUID?.() || `${Date.now()}${Math.random()}`).replace(/[^a-zA-Z0-9]/g, "").slice(0, 32);
+      localStorage.setItem("vai_vid", v);
+    }
+    return v;
+  } catch {
+    return "demo_visitor_anon01";
+  }
+}
+
 const STATUS: Record<VM["s"], { label: string; cls: string }> = {
   idle: { label: "Ready", cls: "bg-zinc-700 text-zinc-200" },
   listening: { label: "Listening…", cls: "bg-emerald-500/20 text-emerald-300" },
@@ -76,6 +91,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const lastSpoken = useRef<string | null>(null); // for the echo guard
   const endAfterSpeak = useRef(false); // customer said goodbye → end the call after the reply
   const rateRef = useRef(1);
+  // Natural Indian voice from our server (Sarvam). The key stays on the server; daily ₹ cap there. Browser voice is the fallback.
+  const [sarvam, setSarvam] = useState(false);
+  const sarvamRef = useRef(false);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  sarvamRef.current = sarvam;
   voicesRef.current = voices;
   rateRef.current = rate;
 
@@ -88,6 +108,10 @@ export function VoiceDemo({ b }: { b: Industry }) {
   useEffect(() => {
     const tts = "speechSynthesis" in window;
     setSupport({ rec: !!recCtor(), tts });
+    fetch(VOICE_API)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setSarvam(!!j?.on))
+      .catch(() => {});
     if (!tts) return;
     const load = () => setVoices(window.speechSynthesis.getVoices());
     load();
@@ -102,6 +126,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     token.current++;
     if (speakTimer.current) window.clearTimeout(speakTimer.current);
     if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    audio.current?.pause();
     session.current = { ...newSession(m, session.current.lang, session.current.langLocked) };
     vmRef.current = VM0;
     setVm(VM0);
@@ -112,7 +137,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
   // New sample business → fresh conversation.
   useEffect(() => reset(), [b]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const canSpeak = support.tts && !!pickVoice(voices, lang);
+  const canSpeak = sarvam || (support.tts && !!pickVoice(voices, lang));
 
   const finishSpeaking = (tk: number) => {
     if (tk !== token.current) return;
@@ -129,6 +154,39 @@ export function VoiceDemo({ b }: { b: Industry }) {
   // Reads refs, not render values: this also runs from recogniser callbacks created on earlier renders.
   const say = (text: string, l: Lang) => {
     const tk = token.current;
+    if (sarvamRef.current) {
+      const spoken = speechText(text, l);
+      if (!spoken) return finishSpeaking(tk);
+      lastSpoken.current = spoken;
+      go("SPEAK");
+      fetch(`${VOICE_API}/tts?lang=${l}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ visitorId: visitorId(), text: spoken }),
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j: { audio?: string } | null) => {
+          if (tk !== token.current) return;
+          if (!j?.audio) return browserSay(text, l, tk); // cap reached / provider down → browser voice
+          window.speechSynthesis?.cancel();
+          audio.current?.pause();
+          const a = new Audio(`data:audio/wav;base64,${j.audio}`);
+          a.playbackRate = rateRef.current;
+          audio.current = a;
+          a.onended = () => finishSpeaking(tk);
+          a.onerror = () => finishSpeaking(tk);
+          a.play().catch(() => finishSpeaking(tk));
+          speakTimer.current = window.setTimeout(() => {
+            a.pause();
+            finishSpeaking(tk);
+          }, speakTimeoutMs(spoken, rateRef.current) + 8000);
+        })
+        .catch(() => browserSay(text, l, tk));
+      return;
+    }
+    browserSay(text, l, tk);
+  };
+  const browserSay = (text: string, l: Lang, tk: number) => {
     const voice = "speechSynthesis" in window ? pickVoice(voicesRef.current, l) : null;
     if (!voice) return finishSpeaking(tk); // text only — never a wrong-language voice
     const rate = rateRef.current;
@@ -143,7 +201,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     u.pitch = 1;
     u.onend = () => finishSpeaking(tk);
     u.onerror = () => finishSpeaking(tk);
-    go("SPEAK");
+    if (vmRef.current.s !== "speaking") go("SPEAK");
     window.speechSynthesis.speak(u);
     speakTimer.current = window.setTimeout(
       () => {
@@ -301,11 +359,13 @@ export function VoiceDemo({ b }: { b: Industry }) {
     token.current++;
     if (speakTimer.current) window.clearTimeout(speakTimer.current);
     window.speechSynthesis?.cancel();
+    audio.current?.pause();
     setInterim("");
     go("END");
   };
   const stopSpeaking = () => {
     window.speechSynthesis?.cancel();
+    audio.current?.pause();
     finishSpeaking(token.current);
   };
   const chooseLang = (l: Lang) => {
