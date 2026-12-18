@@ -310,7 +310,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
         setVm(vmRef.current);
       } else {
         retries.current = 0;
-        setNote("I didn't hear anything, so the mic is paused. Tap Unmute to talk again.");
+        setNote("I didn't hear anything, so the mic is paused. Check that your microphone is not muted, then tap Unmute.");
         go("NO_SPEECH");
       }
     };
