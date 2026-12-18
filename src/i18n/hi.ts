@@ -1,6 +1,10 @@
 // Hindi (हिन्दी). Key = exact English text. Common business terms (WhatsApp, AI, CRM, SEO) stay in English
 // as Indian business owners use them. Please have a native speaker review before major campaigns.
 export const hi: Record<string, string> = {
+  "Hook, problem, solution and offer – scene by scene.":
+    "हुक, समस्या, समाधान और ऑफ़र – सीन दर सीन।",
+  "New enquiry → qualify → CRM → team alert, fully automatic.":
+    "नई पूछताछ → क्वालिफ़ाई → CRM → टीम अलर्ट, पूरी तरह ऑटोमैटिक।",
   // nav
   Services: "सेवाएँ",
   Showcase: "शोकेस",
@@ -883,8 +887,6 @@ export const hi: Record<string, string> = {
   "We monitor & improve": "हम मॉनिटर करते और सुधारते हैं",
   "Alerts if anything breaks; monthly improvements.": "कुछ भी रुके तो अलर्ट; हर महीने सुधार।",
   "Lead workflow": "लीड वर्कफ़्लो",
-  "New enquiry → qualify → CRM → team alert, fully automatic.":
-    "नई पूछताछ → क्वालिफ़ाई → CRM → टीम अलर्ट, पूरी तरह ऑटोमैटिक।",
   "Daily summary on WhatsApp": "WhatsApp पर रोज़ाना समरी",
   "Leads, bookings and follow-ups in one message every morning.":
     "लीड, बुकिंग और फ़ॉलो-अप — हर सुबह एक ही मैसेज में।",
@@ -977,8 +979,6 @@ export const hi: Record<string, string> = {
   "Test & improve": "टेस्ट और सुधार",
   "Variants for A/B testing; we refresh monthly.": "A/B टेस्टिंग के लिए वेरिएंट; हर महीने नए।",
   "Storyboard frames": "स्टोरीबोर्ड फ़्रेम",
-  "Hook, problem, solution and offer – scene by scene.":
-    "हुक, समस्या, समाधान और ऑफ़र – सीन दर सीन।",
   "Ad variants": "ऐड वेरिएंट",
   "Different hooks and formats ready for testing.":
     "टेस्टिंग के लिए तैयार अलग-अलग हुक और फ़ॉर्मेट।",
@@ -1286,11 +1286,6 @@ export const hi: Record<string, string> = {
   "Website Development": "वेबसाइट डेवलपमेंट",
   "AI Media & Video": "AI मीडिया और वीडियो",
   "WhatsApp Automation": "WhatsApp ऑटोमेशन",
-  "Voice AI": "वॉइस AI",
-  "CRM Development": "CRM डेवलपमेंट",
-  "Digital Marketing (monthly, ad budget excluded)": "डिजिटल मार्केटिंग (मासिक, विज्ञापन बजट अलग)",
-  "Combo kits": "कॉम्बो किट",
-  "Add-ons": "ऐड-ऑन",
   "One-time setup · monthly support plan is in your quotation":
     "एक बार सेटअप · मासिक सपोर्ट प्लान आपके कोटेशन में",
   "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.":

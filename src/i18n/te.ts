@@ -1,6 +1,10 @@
 // Telugu (తెలుగు). Key = exact English text. Common business terms (WhatsApp, AI, CRM, SEO) stay in English
 // as Telugu business owners use them. Please have a native speaker review before major campaigns.
 export const te: Record<string, string> = {
+  "Hook, problem, solution and offer – scene by scene.":
+    "హుక్, సమస్య, పరిష్కారం, ఆఫర్ – సీన్ బై సీన్.",
+  "New enquiry → qualify → CRM → team alert, fully automatic.":
+    "కొత్త ఎంక్వయిరీ → క్వాలిఫై → CRM → టీమ్ అలర్ట్, పూర్తిగా ఆటోమేటిక్.",
   // nav
   Services: "సేవలు",
   Showcase: "షోకేస్",
@@ -882,8 +886,6 @@ export const te: Record<string, string> = {
   "Alerts if anything breaks; monthly improvements.":
     "ఏదైనా ఆగిపోతే అలర్ట్; ప్రతి నెలా మెరుగుదలలు.",
   "Lead workflow": "లీడ్ వర్క్‌ఫ్లో",
-  "New enquiry → qualify → CRM → team alert, fully automatic.":
-    "కొత్త ఎంక్వయిరీ → క్వాలిఫై → CRM → టీమ్ అలర్ట్, పూర్తిగా ఆటోమేటిక్.",
   "Daily summary on WhatsApp": "WhatsApp లో రోజువారీ సమ్మరీ",
   "Leads, bookings and follow-ups in one message every morning.":
     "లీడ్‌లు, బుకింగ్‌లు, ఫాలో-అప్‌లు — ప్రతి ఉదయం ఒకే మెసేజ్‌లో.",
@@ -980,8 +982,6 @@ export const te: Record<string, string> = {
   "Variants for A/B testing; we refresh monthly.":
     "A/B టెస్టింగ్‌కు వేరియంట్‌లు; ప్రతి నెలా కొత్తవి.",
   "Storyboard frames": "స్టోరీబోర్డ్ ఫ్రేమ్‌లు",
-  "Hook, problem, solution and offer – scene by scene.":
-    "హుక్, సమస్య, పరిష్కారం, ఆఫర్ – సీన్ బై సీన్.",
   "Ad variants": "యాడ్ వేరియంట్‌లు",
   "Different hooks and formats ready for testing.":
     "టెస్టింగ్‌కు సిద్ధంగా వేర్వేరు హుక్‌లు, ఫార్మాట్‌లు.",
@@ -1293,12 +1293,6 @@ export const te: Record<string, string> = {
   "Website Development": "వెబ్‌సైట్ డెవలప్‌మెంట్",
   "AI Media & Video": "AI మీడియా & వీడియో",
   "WhatsApp Automation": "WhatsApp ఆటోమేషన్",
-  "Voice AI": "వాయిస్ AI",
-  "CRM Development": "CRM డెవలప్‌మెంట్",
-  "Digital Marketing (monthly, ad budget excluded)":
-    "డిజిటల్ మార్కెటింగ్ (నెలవారీ, యాడ్ బడ్జెట్ వేరు)",
-  "Combo kits": "కాంబో కిట్లు",
-  "Add-ons": "అదనపు సేవలు",
   "One-time setup · monthly support plan is in your quotation":
     "ఒకసారి సెటప్ · నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో",
   "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.":
