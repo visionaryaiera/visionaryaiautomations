@@ -102,6 +102,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const genderRef = useRef<VoiceGender>("female");
   genderRef.current = gender;
   const [sample, setSample] = useState<Line[] | null>(null);
+  // Pre-generated welcome audio (owner generates once in the CRM; playing it costs nothing). Text may be owner-edited.
+  type Clip = { text: string; female?: string; male?: string };
+  const [clips, setClips] = useState<Record<string, Partial<Record<Lang, Clip>>>>({});
+  const clipsRef = useRef(clips);
+  clipsRef.current = clips;
   sarvamRef.current = sarvam;
   voicesRef.current = voices;
   rateRef.current = rate;
@@ -118,6 +123,10 @@ export function VoiceDemo({ b }: { b: Industry }) {
     fetch(VOICE_API)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setSarvam(!!j?.on))
+      .catch(() => {});
+    fetch(`${VOICE_API}/samples`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => j?.samples && setClips(j.samples))
       .catch(() => {});
     if (!tts) return;
     const load = () => setVoices(window.speechSynthesis.getVoices());
@@ -139,6 +148,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
     setVm(VM0);
     setLines([]);
     setSample(null);
+    preview.current?.pause();
+    setPreviewing(false);
     setInterim("");
     setNote("");
   };
@@ -199,6 +210,34 @@ export function VoiceDemo({ b }: { b: Industry }) {
       return;
     }
     browserSay(text, l, tk);
+  };
+  // Stored sample audio: no API call, no cost. Falls back to live voice if the file cannot play.
+  const playUrl = (url: string, text: string) => {
+    const tk = token.current;
+    window.speechSynthesis?.cancel();
+    audio.current?.pause();
+    lastSpoken.current = speechText(text, session.current.lang);
+    go("SPEAK");
+    const a = new Audio(url);
+    a.playbackRate = rateRef.current;
+    audio.current = a;
+    a.onended = () => finishSpeaking(tk);
+    a.onerror = () => { if (tk === token.current) say(text, session.current.lang); };
+    a.play().catch(() => { if (tk === token.current) say(text, session.current.lang); });
+    speakTimer.current = window.setTimeout(() => { a.pause(); finishSpeaking(tk); }, 30_000);
+  };
+  const [previewing, setPreviewing] = useState(false);
+  const preview = useRef<HTMLAudioElement | null>(null);
+  const listenWelcome = () => {
+    const url = clips[b.id]?.[lang]?.[gender];
+    if (!url) return;
+    if (previewing) { preview.current?.pause(); return setPreviewing(false); }
+    preview.current?.pause();
+    const a = new Audio(url);
+    preview.current = a;
+    a.onended = a.onerror = () => setPreviewing(false);
+    setPreviewing(true);
+    a.play().catch(() => setPreviewing(false));
   };
   const browserSay = (text: string, l: Lang, tk: number) => {
     const voice = "speechSynthesis" in window ? pickVoice(voicesRef.current, l) : null;
@@ -357,6 +396,8 @@ export function VoiceDemo({ b }: { b: Industry }) {
     started.current ??= Date.now();
     token.current++;
     retries.current = 0;
+    preview.current?.pause();
+    setPreviewing(false);
     go("START");
     if (!support.rec)
       setNote(
@@ -364,17 +405,21 @@ export function VoiceDemo({ b }: { b: Industry }) {
       );
     if (!lines.length) {
       const og = opening(session.current, b);
-      const w = session.current.mode === "business" ? welcomeFor(b, session.current.lang) : null;
+      const l0 = session.current.lang;
+      const clip = session.current.mode === "business" ? clipsRef.current[b.id]?.[l0] : undefined;
+      const w = session.current.mode === "business" ? (clip?.text ?? welcomeFor(b, l0)) : null;
       const g = w ? { ...og, text: w } : og;
       setLines([{ who: "agent", text: g.text }]);
       go("HEARD"); // stop the mic while greeting
-      say(g.text, session.current.lang);
+      const url = clip?.[genderRef.current];
+      if (url) playUrl(url, g.text);
+      else say(g.text, l0);
     }
   };
   const showSample = () => {
     if (sample) return setSample(null);
     let ss: Session = newSession("business", lang, true);
-    const out: Line[] = [{ who: "agent", text: welcomeFor(b, lang) ?? opening(ss, b).text }];
+    const out: Line[] = [{ who: "agent", text: clips[b.id]?.[lang]?.text ?? welcomeFor(b, lang) ?? opening(ss, b).text }];
     let at = Date.now();
     for (const q of sampleQuestions(lang)) {
       const r = respond(ss, q, b, (at += 5000));
@@ -469,6 +514,11 @@ export function VoiceDemo({ b }: { b: Industry }) {
             </button>
           ))}
         </div>
+        {mode === "business" && !active && clips[b.id]?.[lang]?.[gender] && (
+          <button type="button" onClick={listenWelcome} className="mt-2 mr-3 text-xs text-accent-cyan underline-offset-2 hover:underline">
+            {previewing ? "⏹ Stop" : "🔊 Listen to the welcome"}
+          </button>
+        )}
         {mode === "business" && (
           <button type="button" onClick={showSample} className="mt-2 text-xs text-accent-cyan underline-offset-2 hover:underline">
             {sample ? "Hide sample conversation" : "📄 See a sample conversation"}
