@@ -4,6 +4,7 @@ import { MAX_INPUT } from "@/lib/demo/faqEngine";
 import type { Industry } from "@/lib/demo/industries";
 import { LANGS, localeOf, type Lang } from "@/lib/demo/lang";
 import { newSession, opening, respond, setLang, type Mode, type Session } from "@/lib/demo/session";
+import { VOICE_GENDERS, sampleQuestions, welcomeFor, type VoiceGender } from "@/lib/demo/voiceStudio";
 import {
   MIC_DELAY_MS,
   VM0,
@@ -97,6 +98,10 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const [sarvam, setSarvam] = useState(false);
   const sarvamRef = useRef(false);
   const audio = useRef<HTMLAudioElement | null>(null);
+  const [gender, setGender] = useState<VoiceGender>("female");
+  const genderRef = useRef<VoiceGender>("female");
+  genderRef.current = gender;
+  const [sample, setSample] = useState<Line[] | null>(null);
   sarvamRef.current = sarvam;
   voicesRef.current = voices;
   rateRef.current = rate;
@@ -133,6 +138,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     vmRef.current = VM0;
     setVm(VM0);
     setLines([]);
+    setSample(null);
     setInterim("");
     setNote("");
   };
@@ -170,7 +176,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
       fetch(`${VOICE_API}/tts?lang=${l}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ visitorId: visitorId(), text: spoken }),
+        body: JSON.stringify({ visitorId: visitorId(), text: spoken, voice: genderRef.current }),
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((j: { audio?: string } | null) => {
@@ -357,11 +363,27 @@ export function VoiceDemo({ b }: { b: Industry }) {
         "Voice input isn't supported in this browser — type below (Chrome or Edge work best).",
       );
     if (!lines.length) {
-      const g = opening(session.current, b);
+      const og = opening(session.current, b);
+      const w = session.current.mode === "business" ? welcomeFor(b, session.current.lang) : null;
+      const g = w ? { ...og, text: w } : og;
       setLines([{ who: "agent", text: g.text }]);
       go("HEARD"); // stop the mic while greeting
       say(g.text, session.current.lang);
     }
+  };
+  const showSample = () => {
+    if (sample) return setSample(null);
+    let ss: Session = newSession("business", lang, true);
+    const out: Line[] = [{ who: "agent", text: welcomeFor(b, lang) ?? opening(ss, b).text }];
+    let at = Date.now();
+    for (const q of sampleQuestions(lang)) {
+      const r = respond(ss, q, b, (at += 5000));
+      ss = r.s;
+      const rp = r.turn?.reply;
+      const opts = rp?.slots?.length ? `\n• ${rp.slots.slice(0, 4).join("\n• ")}` : "";
+      if (rp) out.push({ who: "caller", text: q }, { who: "agent", text: rp.text + opts });
+    }
+    setSample(out);
   };
   const end = () => {
     token.current++;
@@ -379,6 +401,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
   const chooseLang = (l: Lang) => {
     session.current = setLang(session.current, l);
     setLangState(l);
+    setSample(null);
     setNote("");
   };
   const chooseMode = (m: Mode) => {
@@ -433,6 +456,34 @@ export function VoiceDemo({ b }: { b: Industry }) {
             </button>
           ))}
         </div>
+        <div className="mt-2 flex justify-center gap-1.5" role="group" aria-label="Voice">
+          {VOICE_GENDERS.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              onClick={() => setGender(g.id)}
+              aria-pressed={gender === g.id}
+              className={`rounded-full px-3 py-1 text-xs ${gender === g.id ? "bg-white/10 text-white" : "border border-white/10 text-zinc-400"}`}
+            >
+              {g.label[lang]}
+            </button>
+          ))}
+        </div>
+        {mode === "business" && (
+          <button type="button" onClick={showSample} className="mt-2 text-xs text-accent-cyan underline-offset-2 hover:underline">
+            {sample ? "Hide sample conversation" : "📄 See a sample conversation"}
+          </button>
+        )}
+        {sample && mode === "business" && (
+          <div className="mx-auto mt-2 max-w-md space-y-1.5 rounded-2xl border border-white/10 bg-white/5 p-3 text-left text-xs">
+            {sample.map((l, i) => (
+              <p key={i} className={l.who === "caller" ? "text-zinc-300" : "text-white"}>
+                <span className="font-semibold">{l.who === "caller" ? "Caller: " : "AI: "}</span>
+                <span className="whitespace-pre-line">{l.text}</span>
+              </p>
+            ))}
+          </div>
+        )}
         {!canSpeak && (!support.tts || voices.length > 0) && (
           <p className="mt-2 text-[11px] leading-relaxed text-amber-300">
             No {LANGS.find((l) => l.id === lang)?.label} voice on this device — replies show as

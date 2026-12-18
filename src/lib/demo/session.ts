@@ -2,6 +2,7 @@
 // Adds what the single-message engines can't do: language choice, conversation memory (what we just offered,
 // so "yes" / "avunu" / "haan" / "no" make sense), booking slot → name, duplicate protection, varied
 // clarification → human handover, no word-for-word repeats, polite closing, and the Visionary AI sales mode.
+import { medicalGuard } from "./voiceStudio.ts";
 import type { Industry } from "./industries";
 import {
   answer,
@@ -316,6 +317,14 @@ export function respond(
   if (script && !s.langLocked) s.lang = script;
   const t = texts(s.lang);
   if (!key) return { s, turn: { reply: { intent: "unknown", text: t.empty } } };
+
+  // Clinic / hospital: emergencies and medical-advice questions get a fixed safe reply before anything else.
+  const safe = s.mode === "business" ? medicalGuard(text, b, s.lang) : null;
+  if (safe) {
+    const reply: EngineReply = { intent: safe.kind === "emergency" ? "human" : "faq", text: safe.text };
+    s.prevReply = reply;
+    return { s, turn: { reply, note: safe.kind === "emergency" ? "Safety: emergency → 108 / 112" : "Safety: no medical advice" } };
+  }
 
   // Conversation control (both modes): repeat, filler, who-are-you, slow down, "I'll think", language.
   const ctl = control(text);

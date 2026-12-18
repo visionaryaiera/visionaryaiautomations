@@ -15,9 +15,9 @@ test("zero billable operations: every paid flag stays off", () => {
     if (k.startsWith("PAID_")) assert.equal(v, false, `${k} must be false`);
 });
 
-test("sample businesses: 6 fictional industries with complete data", () => {
-  assert.equal(INDUSTRIES.length, 6);
-  assert.equal(new Set(INDUSTRIES.map((i) => i.id)).size, 6, "unique ids");
+test("sample businesses: 15 fictional industries with complete data", () => {
+  assert.equal(INDUSTRIES.length, 15);
+  assert.equal(new Set(INDUSTRIES.map((i) => i.id)).size, 15, "unique ids");
   for (const b of INDUSTRIES) {
     assert.match(b.business, /\(sample\)/i, `${b.id} must be labelled as a sample`);
     assert.ok(
