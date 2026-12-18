@@ -48,6 +48,10 @@ const recCtor = (): RecCtor | undefined => {
 
 const VOICE_API = "https://api.visionaryaiautomations.com/api/voice";
 /** Same anonymous visitor id as the chat widget / track.js (no personal data). */
+// Server speech-to-text (Sarvam) is used only where the browser has no free recogniser (iPhone Safari, Firefox).
+const canRecord = () =>
+  typeof window !== "undefined" && typeof MediaRecorder !== "undefined" && !!navigator.mediaDevices?.getUserMedia;
+
 function visitorId(): string {
   try {
     let v = localStorage.getItem("vai_vid");
@@ -295,6 +299,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
   useEffect(() => {
     if (!micShouldRun(vm)) return;
     const R = recCtor();
+    if (!R && sarvamRef.current && canRecord()) return serverListen();
     if (!R) {
       setNote(
         "Voice input isn't supported in this browser — type below (Chrome or Edge work best).",
@@ -390,6 +395,110 @@ export function VoiceDemo({ b }: { b: Industry }) {
     };
   }, [vm, lang]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Record one utterance → our server (Sarvam STT) → text. Stops by itself after ~1.4 s of silence (max 10 s);
+  // a silent recording is never uploaded (no cost). Returns the cleanup for the mic effect.
+  const serverListen = () => {
+    const tk = token.current;
+    let stream: MediaStream | null = null, ctx: AudioContext | null = null, rec: MediaRecorder | null = null;
+    let raf = 0, stopped = false;
+    const timers: number[] = [];
+    const release = () => {
+      cancelAnimationFrame(raf);
+      timers.forEach((t) => window.clearTimeout(t));
+      stream?.getTracks().forEach((t) => t.stop());
+      ctx?.close().catch(() => {});
+    };
+    const retryOrPause = () => {
+      if (tk !== token.current) return;
+      if (retries.current < MAX_RETRIES) {
+        retries.current++;
+        go("SPOKEN"); // processing → listening: listen again
+      } else {
+        retries.current = 0;
+        go("SPOKEN");
+        setNote("I didn't hear anything, so the mic is paused. Check that your microphone is not muted, then tap Unmute.");
+        go("NO_SPEECH");
+      }
+    };
+    const upload = async (blob: Blob, sec: number) => {
+      const l = session.current.lang;
+      const r = await fetch(`${VOICE_API}/stt?lang=${l}&sec=${Math.ceil(sec)}&visitorId=${visitorId()}`, {
+        method: "POST",
+        headers: { "Content-Type": blob.type || "audio/webm" },
+        body: blob,
+      }).catch(() => null);
+      if (tk !== token.current) return;
+      const j = r ? await r.json().catch(() => ({})) : {};
+      if (r?.ok && j.text) {
+        retries.current = 0;
+        if (isEcho(j.text, lastSpoken.current)) return go("SPOKEN");
+        setInterim("");
+        return handle(j.text);
+      }
+      if (r && (r.status === 429 || r.status === 503)) {
+        setNote("Voice input limit reached for today — please type below.");
+        go("SPOKEN");
+        return go("MUTE");
+      }
+      if (!r) setNote("Network problem with voice input — please try again or type below.");
+      retryOrPause();
+    };
+    const opener = window.setTimeout(async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      } catch {
+        if (tk !== token.current) return;
+        setNote("Microphone permission was blocked. Allow it in the browser settings, or type below.");
+        return go("ERROR");
+      }
+      if (tk !== token.current || stopped) return release();
+      const chunks: Blob[] = [];
+      rec = new MediaRecorder(stream);
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      const t0 = Date.now();
+      let heardAt = 0, peak = 0;
+      rec.onstop = () => {
+        release();
+        if (tk !== token.current || stopped) return;
+        go("HEARD"); // shows "Processing"
+        if (peak < 0.02) return retryOrPause(); // nothing said → nothing sent (no cost)
+        void upload(new Blob(chunks, { type: rec?.mimeType || "audio/webm" }), (Date.now() - t0) / 1000);
+      };
+      rec.start();
+      try {
+        ctx = new AudioContext();
+        const an = ctx.createAnalyser();
+        an.fftSize = 1024;
+        ctx.createMediaStreamSource(stream).connect(an);
+        const buf = new Float32Array(an.fftSize);
+        const tick = () => {
+          an.getFloatTimeDomainData(buf);
+          let sum = 0;
+          for (const v of buf) sum += v * v;
+          const rms = Math.sqrt(sum / buf.length);
+          peak = Math.max(peak, rms);
+          const now = Date.now();
+          if (rms > 0.02) heardAt = now;
+          const quietAfterSpeech = heardAt && now - heardAt > 1400;
+          const noSpeech = !heardAt && now - t0 > SILENCE_MS;
+          if ((quietAfterSpeech || noSpeech || now - t0 > 10_000) && rec?.state === "recording") return rec.stop();
+          raf = requestAnimationFrame(tick);
+        };
+        tick();
+      } catch {
+        timers.push(window.setTimeout(() => rec?.state === "recording" && rec.stop(), 6000)); // no analyser: fixed 6 s clip
+      }
+    }, MIC_DELAY_MS);
+    return () => {
+      // the state left "listening" (we moved to processing, or the user muted / ended): close the mic.
+      window.clearTimeout(opener);
+      if (rec?.state === "recording") {
+        stopped = true; // muted / ended / typed meanwhile → drop the clip (a finished clip already stopped itself)
+        rec.stop();
+      } else release();
+    };
+  };
+
   const start = () => {
     setNote("");
     if (overLimit()) return setNote("Demo limit reached (5 minutes). Start a free trial for more.");
@@ -399,7 +508,7 @@ export function VoiceDemo({ b }: { b: Industry }) {
     preview.current?.pause();
     setPreviewing(false);
     go("START");
-    if (!support.rec)
+    if (!support.rec && !(sarvam && canRecord()))
       setNote(
         "Voice input isn't supported in this browser — type below (Chrome or Edge work best).",
       );
