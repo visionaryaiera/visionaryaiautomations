@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Check, Minus, Sparkles, ShieldCheck, Gift, Calculator } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
+import { PayAdvance } from "./PayAdvance";
 import { amount, amountUsd, inr, usd } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
@@ -266,6 +267,7 @@ export function Pricing() {
                     fullWidth
                   />
                 )}
+                {p.monthly && <PayAdvance plan={p.name.toLowerCase()} />}
               </div>
             </div>
           );
@@ -292,11 +294,17 @@ export function Pricing() {
       </div>
       {(PRICE_TERMS.gst || PRICE_TERMS.payment) && (
         <p className="mt-3 text-center text-xs text-zinc-500">
-          {[PRICE_TERMS.gst, PRICE_TERMS.payment].filter(Boolean).map((x) => t(x!)).join(" · ")}
+          {[PRICE_TERMS.gst, PRICE_TERMS.payment]
+            .filter(Boolean)
+            .map((x) => t(x!))
+            .join(" · ")}
         </p>
       )}
       <p className="mt-3 text-center text-sm">
-        <a href={`${lang === "en" ? "" : "/" + lang}/pricing#quote`} className="text-accent-cyan underline-offset-4 hover:underline">
+        <a
+          href={`${lang === "en" ? "" : "/" + lang}/pricing#quote`}
+          className="text-accent-cyan underline-offset-4 hover:underline"
+        >
           {t("Need more than one service? Build your quote →")}
         </a>
       </p>
@@ -305,36 +313,36 @@ export function Pricing() {
         <summary className="mx-auto flex w-fit cursor-pointer list-none items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-2.5 text-sm text-zinc-300 hover:border-white/25 [&::-webkit-details-marker]:hidden">
           {t("Compare all features")} <span className="transition group-open:rotate-180">▾</span>
         </summary>
-      <div className="mt-6 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
-        <table className="w-full min-w-[560px] text-sm">
-          <thead>
-            <tr className="border-b border-white/5 text-left">
-              <th className="p-4 font-medium text-zinc-400">{t("Compare plans")}</th>
-              {["Starter", "Growth", "Pro"].map((n) => (
-                <th key={n} className="p-4 text-center font-semibold">
-                  {n}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {ROWS.map(([label, a, b, c]) => (
-              <tr key={label} className="border-b border-white/5 last:border-0">
-                <td className="p-4 text-zinc-300">{t(label)}</td>
-                <td className="p-4 text-center">
-                  <Cell v={a} />
-                </td>
-                <td className="p-4 text-center">
-                  <Cell v={b} />
-                </td>
-                <td className="p-4 text-center">
-                  <Cell v={c} />
-                </td>
+        <div className="mt-6 overflow-x-auto rounded-3xl border border-white/5 bg-surface">
+          <table className="w-full min-w-[560px] text-sm">
+            <thead>
+              <tr className="border-b border-white/5 text-left">
+                <th className="p-4 font-medium text-zinc-400">{t("Compare plans")}</th>
+                {["Starter", "Growth", "Pro"].map((n) => (
+                  <th key={n} className="p-4 text-center font-semibold">
+                    {n}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+            </thead>
+            <tbody>
+              {ROWS.map(([label, a, b, c]) => (
+                <tr key={label} className="border-b border-white/5 last:border-0">
+                  <td className="p-4 text-zinc-300">{t(label)}</td>
+                  <td className="p-4 text-center">
+                    <Cell v={a} />
+                  </td>
+                  <td className="p-4 text-center">
+                    <Cell v={b} />
+                  </td>
+                  <td className="p-4 text-center">
+                    <Cell v={c} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
 
       <Roi />
