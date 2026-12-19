@@ -11,7 +11,7 @@ test("website prices unchanged and no private monthly amounts", () => {
     pro: 74999,
     voice: 24999,
     automation: 19999,
-    video: 4999,
+    video: 999,
   };
   for (const [k, v] of Object.entries(want)) assert.equal(amount(k), v, k);
   assert.equal(price("starter"), "₹14,999");

@@ -467,8 +467,8 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     pricing: [
       {
         name: m("Single video"),
-        price: `${price("video")}`,
-        usd: priceUsd("video"),
+        price: `from ${price("video")}`,
+        usd: `from ${priceUsd("video")}`,
         unit: "/video",
         perks: [
           m("15–30 sec AI video ad"),

@@ -49,8 +49,8 @@ export const PRICES: Record<string, PriceItem> = {
   "video": {
     "label": "AI video ad",
     "kind": "per_video",
-    "type": "fixed",
-    "amount": 4999,
+    "type": "starting",
+    "amount": 999,
     "usd": 79
   }
 };
