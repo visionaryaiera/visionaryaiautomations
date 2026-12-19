@@ -11,8 +11,6 @@ test("website prices unchanged and no private monthly amounts", () => {
     pro: 74999,
     voice: 24999,
     automation: 19999,
-    website: 24999,
-    website_premium: 49999,
     video: 4999,
     video_pack: 14999,
   };
@@ -20,6 +18,8 @@ test("website prices unchanged and no private monthly amounts", () => {
   assert.equal(price("starter"), "₹14,999");
   assert.equal(PRICES.enterprise.type, "custom");
   assert.throws(() => amount("nope"));
+  for (const id of ["website", "website_premium"])
+    assert.throws(() => amount(id), undefined, `${id} was removed by the owner`);
   const src = readFileSync(new URL("../src/lib/pricing.ts", import.meta.url), "utf8");
   assert.ok(!src.includes("internal_monthly"));
   const pricing = readFileSync(
@@ -34,6 +34,11 @@ test("website copy matches the bot's pricing.json (when the bot repo is next to 
   const bot = new URL("../../whatsapp-ai-agent/pricing.json", import.meta.url);
   if (!existsSync(bot)) return t.skip("bot repo not found");
   const src = JSON.parse(readFileSync(bot, "utf8"));
+  assert.deepEqual(
+    Object.keys(PRICES).sort(),
+    Object.keys(src.items).sort(),
+    "run npm run sync:pricing",
+  );
   for (const [id, it] of Object.entries<any>(src.items)) {
     assert.ok(PRICES[id], `missing ${id} – run npm run sync:pricing`);
     assert.equal(PRICES[id].amount, it.amount, `${id} differs – run npm run sync:pricing`);

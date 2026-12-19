@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowLeft, Check, X, AlertTriangle, Building2, Sparkles } from "lucide-react";
@@ -18,11 +18,12 @@ import type { ServiceMeta } from "@/lib/services";
 import { m, useLang, useT } from "@/i18n";
 import { LOCALE_PATHS } from "@/lib/seo";
 import { PayAdvance } from "./PayAdvance";
+import { CATALOG_URL } from "./QuoteBuilder";
+import { inr } from "@/lib/pricing";
 
 // Services that can be paid online (50% advance); the server decides the amount and whether checkout is on.
 const CHECKOUT_KEY: Record<string, string> = {
   "voice-agent": "voice",
-  "ai-business-website": "website",
 };
 
 const accentClasses: Record<string, { text: string; bg: string; ring: string; grad: string }> = {
@@ -75,12 +76,36 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
   const formUrl = realForm ?? buildWhatsAppUrl(service.key, lang);
   // Prices stay as published; only the words around them are translated.
   const unitText = (u: string) => (u.startsWith(" ") ? " " : "") + t(u.trim());
-  const priceText = (p: string) => p.replace(/^from /, `${t(m("from"))} `);
+  const priceText = (p: string) => {
+    if (p === "Custom quote") return t(m("Custom quote"));
+    if (!p.startsWith("from ")) return p;
+    // Telugu / Hindi put "from" after the amount
+    return lang === "en" ? p : `${p.slice(5)} ${t(m("from"))}`;
+  };
   // Units used in serviceExtras: m("setup") m("one-time") m("/video") m("/month")
 
   useEffect(() => {
     trackServiceView(service.slug);
   }, [service.slug]);
+
+  // Cards with a catalogId follow the price published in the CRM; the written price shows until it loads.
+  const [live, setLive] = useState<Record<string, number>>({});
+  const fromCatalog = !!extra?.pricing.some((p) => p.catalogId);
+  useEffect(() => {
+    if (!fromCatalog) return;
+    let off = false;
+    fetch(CATALOG_URL)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (off || !Array.isArray(d?.items)) return;
+        const ok = d.items.filter((x: { price?: number }) => Number.isInteger(x.price));
+        setLive(Object.fromEntries(ok.map((x: { id: string; price: number }) => [x.id, x.price])));
+      })
+      .catch(() => {});
+    return () => {
+      off = true;
+    };
+  }, [fromCatalog]);
 
   const ctaRow = (
     <div className="flex flex-col items-start gap-3">
@@ -448,7 +473,9 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                 {t("Tailored AI Solutions. Exclusive Business Benefits. No lock-in.")}
               </p>
             </div>
-            <div className="mt-10 grid gap-4 md:grid-cols-2">
+            <div
+              className={`mt-10 grid gap-4 ${extra.pricing.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+            >
               {extra.pricing.map((p) => (
                 <div
                   key={p.name}
@@ -456,7 +483,9 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
                 >
                   <div className="text-lg font-semibold text-white">{t(p.name)}</div>
                   <div className="mt-3 text-3xl font-semibold tracking-tight">
-                    {priceText(p.price)}
+                    {priceText(
+                      p.catalogId && live[p.catalogId] ? `from ${inr(live[p.catalogId])}` : p.price,
+                    )}
                     {p.unit && (
                       <span className="text-sm font-normal text-zinc-400">{unitText(p.unit)}</span>
                     )}

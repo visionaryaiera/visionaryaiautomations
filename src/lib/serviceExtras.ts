@@ -14,6 +14,8 @@ export interface PriceCard {
   note?: string;
   perks: string[];
   featured?: boolean;
+  /** id in the CRM catalog (/api/catalog): the published price replaces `price` on the page */
+  catalogId?: string;
 }
 
 export interface ServiceExtra {
@@ -369,30 +371,41 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     ],
     pricing: [
       {
-        name: m("Business website"),
-        price: `${price("website")}`,
-        usd: priceUsd("website"),
+        name: m("Landing page"),
+        price: "from ₹2,999",
+        catalogId: "web_landing",
         unit: " one-time",
-        note: m("+ small monthly hosting & care plan – in your quotation"),
-        featured: true,
+        note: m("Domain & hosting charged separately"),
         perks: [
-          m("Up to 6 pages, mobile-first"),
-          m("AI chat + WhatsApp button"),
-          m("Local SEO & Google setup"),
-          m("Hosting, SSL & updates"),
+          m("Single-page website"),
+          m("Mobile responsive"),
+          m("WhatsApp button"),
+          m("Contact form"),
         ],
       },
       {
-        name: m("Premium website"),
-        price: `${price("website_premium")}`,
-        usd: priceUsd("website_premium"),
+        name: m("Starter website"),
+        price: "from ₹4,999",
+        catalogId: "web_starter",
         unit: " one-time",
-        note: m("+ small monthly hosting & care plan – in your quotation"),
+        note: m("Domain & hosting charged separately"),
+        featured: true,
         perks: [
-          m("Up to 15 pages + blog"),
+          m("Up to 5 standard pages"),
+          m("Reusable template design"),
+          m("WhatsApp button + contact form"),
+          m("Basic SEO setup"),
+        ],
+      },
+      {
+        name: m("Custom AI website"),
+        price: "Custom quote",
+        note: m("Exact price in your quotation after we understand your scope"),
+        perks: [
+          m("AI chat that answers visitors 24/7"),
           m("Booking & lead forms to CRM"),
-          m("Analytics & ad tracking"),
-          m("Speed & SEO optimisation"),
+          m("Local SEO & Google setup"),
+          m("More pages, blog or online shop"),
         ],
       },
     ],
