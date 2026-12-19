@@ -153,8 +153,9 @@ export function trackWhatsAppClick(source: string, service: ServiceKey = "genera
   }
   try {
     window.fbq?.("trackCustom", "WhatsAppClick", { source, service });
-    // Meta standard event: lets WhatsApp ads optimise for people who start a chat (custom event above kept for old audiences).
-    window.fbq?.("track", "Contact", { content_name: service, source });
+    // The standard "Contact" event for a tapped WhatsApp link is sent once by track.js (browser + server, same id).
+    // The lead form opens WhatsApp without a link, so it is reported here.
+    if (source === "lead-form") window.vaiTrack?.("WhatsAppClick", { label: source });
   } catch {
     /* no-op */
   }

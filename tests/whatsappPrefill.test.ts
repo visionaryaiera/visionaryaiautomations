@@ -30,22 +30,24 @@ test("placeholder Google Forms are never linked (service pages fall back to What
   assert.equal(isValidFormUrl("https://forms.gle/abc123"), true);
 });
 
-test("WhatsApp clicks send GA4 whatsapp_click + Meta WhatsAppClick and the standard Contact event", async () => {
+test("WhatsApp clicks send GA4 whatsapp_click + Meta WhatsAppClick ; Contact is left to track.js so a tap counts once", async () => {
   const { trackWhatsAppClick } = await import("../src/lib/whatsapp.ts");
   const calls: unknown[][] = [];
   const g = globalThis as unknown as { window?: unknown };
-  g.window = { gtag: (...a: unknown[]) => calls.push(["gtag", ...a]), fbq: (...a: unknown[]) => calls.push(["fbq", ...a]) };
+  g.window = { gtag: (...a: unknown[]) => calls.push(["gtag", ...a]), fbq: (...a: unknown[]) => calls.push(["fbq", ...a]), vaiTrack: (...a: unknown[]) => calls.push(["vai", ...a]) };
   try {
     trackWhatsAppClick("service-page-voice-agent-requirements", "voice-agent");
+    trackWhatsAppClick("lead-form", "general"); // opens WhatsApp without a link, so it reports itself
   } finally {
     delete g.window;
   }
   assert.deepEqual(calls.map((c) => c.slice(0, 3)), [
     ["gtag", "event", "whatsapp_click"],
     ["fbq", "trackCustom", "WhatsAppClick"],
-    ["fbq", "track", "Contact"],
+    ["gtag", "event", "whatsapp_click"],
+    ["fbq", "trackCustom", "WhatsAppClick"],
+    ["vai", "WhatsAppClick", { label: "lead-form" }],
   ]);
-  assert.deepEqual(calls[2][3], { content_name: "voice-agent", source: "service-page-voice-agent-requirements" });
 });
 
 test("no component links a Google Form directly (only via realFormUrl, which skips placeholders)", async () => {
