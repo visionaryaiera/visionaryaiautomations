@@ -161,7 +161,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <Scripts />
         {/* Vision AI chat widget (served by api.visionaryaiautomations.com) */}
         <script
-          src="https://api.visionaryaiautomations.com/widget.js?v=20261218c"
+          src="https://api.visionaryaiautomations.com/widget.js?v=20261220a"
           data-bottom="156"
           data-right="19"
           defer
