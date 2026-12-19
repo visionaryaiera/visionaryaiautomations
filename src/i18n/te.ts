@@ -1293,6 +1293,7 @@ export const te: Record<string, string> = {
   "Website Development": "వెబ్‌సైట్ డెవలప్‌మెంట్",
   "AI Media & Video": "AI మీడియా & వీడియో",
   "WhatsApp Automation": "WhatsApp ఆటోమేషన్",
+  "With AI chat, local SEO & Google setup": "AI chat, local SEO, Google setup తో",
   "One-time setup · monthly support plan is in your quotation":
     "ఒకసారి సెటప్ · నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో",
   "Clear starting prices, no hidden fees. Pick a package below, or build your own estimate.":

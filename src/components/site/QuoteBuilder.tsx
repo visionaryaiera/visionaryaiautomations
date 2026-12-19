@@ -36,7 +36,8 @@ function liveItems(): Item[] {
       id: "p:" + id, name, group, price: p.type === "custom" ? null : p.amount,
       billing: p.kind === "monthly" ? "monthly" : "one_time", starting: p.type === "starting",
       exclusive: wa ? "wa" : undefined, recommended: !!p.popular,
-      note: wa && p.type !== "custom" ? "One-time setup · monthly support plan is in your quotation" : undefined,
+      note: wa && p.type !== "custom" ? "One-time setup · monthly support plan is in your quotation"
+        : id.startsWith("website") ? "With AI chat, local SEO & Google setup" : undefined,
     } satisfies Item;
   });
 }
