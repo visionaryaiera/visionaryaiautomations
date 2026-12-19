@@ -379,7 +379,7 @@ export default function Landing() {
     const msg = `Hello Visionary AI Automations,\n\nI'd like a free consultation.\n\nName: ${lead.name}\nBusiness: ${lead.business}\nPhone: ${lead.phone}\nService: ${lead.service}`;
     const url = `https://wa.me/919491071248?text=${encodeURIComponent(msg)}`;
     trackWhatsAppClick("lead-form", lead.service);
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(window.vaiWaUrl?.(url) ?? url, "_blank", "noopener,noreferrer");
     toast.success(t("Opening WhatsApp — we reply within minutes."));
   };
 

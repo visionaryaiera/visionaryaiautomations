@@ -128,6 +128,7 @@ export function BookPage() {
           website: get("website"),
           lang,
           source: source.current,
+          via: window.vaiSource?.() ?? undefined,
         }),
       });
       const j = await r.json().catch(() => ({}));

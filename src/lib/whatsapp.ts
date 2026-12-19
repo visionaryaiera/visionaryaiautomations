@@ -136,6 +136,10 @@ declare global {
     fbq?: (...args: unknown[]) => void;
     dataLayer?: unknown[];
     vaiTrack?: (name: string, props?: Record<string, unknown>) => void;
+    /** track.js: where this visitor came from (null without cookie consent). */
+    vaiSource?: () => string | null;
+    /** track.js: adds that source to a WhatsApp link's message (link clicks get it by themselves). */
+    vaiWaUrl?: (url: string) => string;
   }
 }
 

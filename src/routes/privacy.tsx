@@ -55,7 +55,8 @@ function Privacy() {
             </li>
             <li>
               Website usage, only with your cookie consent: pages visited, buttons clicked and the
-              ad or link that brought you to us. With that consent we also use Google Analytics and
+              ad or link that brought you to us (a WhatsApp message you start from our website then ends
+              with a short “Ref” line naming it, which you can delete). With that consent we also use Google Analytics and
               Meta (Facebook/Instagram) measurement, which set their own cookies.
             </li>
             <li>Call bookings you make with us (date, time and the expert assigned).</li>

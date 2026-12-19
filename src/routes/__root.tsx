@@ -168,7 +168,7 @@ function RootShell({ children }: { children: ReactNode }) {
         />
         {/* First-party, consent-based analytics (Visionary event hub) */}
         <script
-          src="https://api.visionaryaiautomations.com/track.js?v=20261220"
+          src="https://api.visionaryaiautomations.com/track.js?v=20261220b"
           data-tenant="visionary"
           data-privacy="/privacy"
           defer
