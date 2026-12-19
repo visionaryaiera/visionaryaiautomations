@@ -12,13 +12,12 @@ test("website prices unchanged and no private monthly amounts", () => {
     voice: 24999,
     automation: 19999,
     video: 4999,
-    video_pack: 14999,
   };
   for (const [k, v] of Object.entries(want)) assert.equal(amount(k), v, k);
   assert.equal(price("starter"), "₹14,999");
   assert.equal(PRICES.enterprise.type, "custom");
   assert.throws(() => amount("nope"));
-  for (const id of ["website", "website_premium"])
+  for (const id of ["website", "website_premium", "video_pack"])
     assert.throws(() => amount(id), undefined, `${id} was removed by the owner`);
   const src = readFileSync(new URL("../src/lib/pricing.ts", import.meta.url), "utf8");
   assert.ok(!src.includes("internal_monthly"));

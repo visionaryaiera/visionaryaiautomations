@@ -988,11 +988,6 @@ export const hi: Record<string, string> = {
   "Script + voice-over": "स्क्रिप्ट + वॉइस-ओवर",
   "2 revisions": "2 रिवीज़न",
   "Reels / Shorts / Feed sizes": "Reels / Shorts / Feed साइज़",
-  "Monthly pack": "मासिक पैक",
-  "4 videos a month": "महीने में 4 वीडियो",
-  "Variants for A/B testing": "A/B टेस्टिंग के लिए वेरिएंट",
-  "Telugu & English": "तेलुगु और अंग्रेज़ी",
-  "Ad-ready exports": "ऐड के लिए तैयार एक्सपोर्ट",
   "5 days": "5 दिन",
   "First cut delivered": "पहला कट डिलीवर",
   "Going live: what needs extra setup or approval":

@@ -24,7 +24,7 @@ const LIVE_NAMES: Record<string, [string, string]> = {
   starter: ["WhatsApp AI – Starter", "AI agent packages"], growth: ["WhatsApp AI – Growth", "AI agent packages"],
   pro: ["WhatsApp AI – Pro", "AI agent packages"], enterprise: ["WhatsApp AI – Enterprise", "AI agent packages"],
   voice: ["Voice AI agent (add-on)", "AI agent packages"], automation: ["Custom business automation", "AI agent packages"],
-  video: ["AI video ad (per video)", "AI Media & Video"], video_pack: ["AI video ads – 4 per month", "AI Media & Video"],
+  video: ["AI video ad (per video)", "AI Media & Video"],
 };
 
 function liveItems(): Item[] {

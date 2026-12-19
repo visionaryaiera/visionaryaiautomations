@@ -474,7 +474,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               </p>
             </div>
             <div
-              className={`mt-10 grid gap-4 ${extra.pricing.length > 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}
+              className={`mt-10 grid gap-4 ${["", "max-w-md", "md:grid-cols-2"][extra.pricing.length] ?? "md:grid-cols-3"}`}
             >
               {extra.pricing.map((p) => (
                 <div

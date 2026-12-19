@@ -52,13 +52,6 @@ export const PRICES: Record<string, PriceItem> = {
     "type": "fixed",
     "amount": 4999,
     "usd": 79
-  },
-  "video_pack": {
-    "label": "AI video ads (4 per month)",
-    "kind": "monthly",
-    "type": "fixed",
-    "amount": 14999,
-    "usd": 249
   }
 };
 

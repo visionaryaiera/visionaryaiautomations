@@ -991,11 +991,6 @@ export const te: Record<string, string> = {
   "Script + voice-over": "స్క్రిప్ట్ + వాయిస్ ఓవర్",
   "2 revisions": "2 రివిజన్‌లు",
   "Reels / Shorts / Feed sizes": "Reels / Shorts / Feed సైజ్‌లు",
-  "Monthly pack": "నెలవారీ ప్యాక్",
-  "4 videos a month": "నెలకు 4 వీడియోలు",
-  "Variants for A/B testing": "A/B టెస్టింగ్‌కు వేరియంట్‌లు",
-  "Telugu & English": "తెలుగు & ఇంగ్లీష్",
-  "Ad-ready exports": "యాడ్‌కు సిద్ధమైన ఎక్స్‌పోర్ట్‌లు",
   "5 days": "5 రోజులు",
   "First cut delivered": "మొదటి కట్ డెలివరీ",
   "Going live: what needs extra setup or approval":

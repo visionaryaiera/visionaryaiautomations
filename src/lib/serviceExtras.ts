@@ -477,19 +477,6 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
           m("Reels / Shorts / Feed sizes"),
         ],
       },
-      {
-        name: m("Monthly pack"),
-        price: `${price("video_pack")}`,
-        usd: priceUsd("video_pack"),
-        unit: "/month",
-        featured: true,
-        perks: [
-          m("4 videos a month"),
-          m("Variants for A/B testing"),
-          m("Telugu & English"),
-          m("Ad-ready exports"),
-        ],
-      },
     ],
   },
 };
