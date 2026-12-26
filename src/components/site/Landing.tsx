@@ -410,7 +410,7 @@ export default function Landing() {
 
       {/* Nav */}
       <nav className="fixed top-2 z-50 w-full px-3 sm:px-4 pt-2">
-        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between rounded-full border border-white/10 bg-canvas/70 px-3 sm:px-4 backdrop-blur-xl ring-1 ring-black/5">
+        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-canvas/70 px-3 sm:px-4 backdrop-blur-xl ring-1 ring-black/5">
           <a href="#top" className="flex items-center gap-2 min-w-0">
             <img
               src="/logo.png"
@@ -419,7 +419,7 @@ export default function Landing() {
             />
             <span className="text-sm font-semibold tracking-tight truncate">Visionary AI</span>
           </a>
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden xl:flex items-center gap-4">
             {nav.map((n) => (
               <a
                 key={n.href}
@@ -432,14 +432,14 @@ export default function Landing() {
           </div>
           <Link
             to={lp("/trial")}
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-[#25D366]/60 transition-transform hover:scale-[1.02] active:scale-95"
+            className="hidden sm:inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[#25D366] px-4 py-1.5 text-xs font-semibold text-white ring-1 ring-[#25D366]/60 transition-transform hover:scale-[1.02] active:scale-95"
           >
             <MessageCircle className="size-3" />
             {t("Free 3-day trial")}
           </Link>
           <LanguageSwitcher />
           <button
-            className="md:hidden inline-flex size-9 items-center justify-center rounded-full border border-white/10"
+            className="xl:hidden inline-flex size-9 items-center justify-center rounded-full border border-white/10"
             onClick={() => setMenuOpen((v) => !v)}
             aria-label="Toggle menu"
           >
@@ -447,7 +447,7 @@ export default function Landing() {
           </button>
         </div>
         {menuOpen && (
-          <div className="md:hidden mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-canvas/95 p-4 backdrop-blur-xl">
+          <div className="xl:hidden mx-auto mt-2 max-w-6xl rounded-2xl border border-white/10 bg-canvas/95 p-4 backdrop-blur-xl">
             <div className="grid gap-1">
               {nav.map((n) => (
                 <a
