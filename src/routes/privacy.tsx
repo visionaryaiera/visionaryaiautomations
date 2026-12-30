@@ -33,7 +33,7 @@ function Privacy() {
           ← Back home
         </Link>
         <h1 className="mt-6 text-4xl font-semibold tracking-tight">Privacy Policy</h1>
-        <p className="mt-4 text-sm text-zinc-500">Last updated: 21 November 2026</p>
+        <p className="mt-4 text-sm text-zinc-500">Last updated: 30 December 2026</p>
         <div className="prose prose-invert mt-10 space-y-6 text-zinc-300">
           <p>
             Visionary AI Automations ("we", "us") builds AI chatbots, voice agents and business
@@ -58,6 +58,11 @@ function Privacy() {
               ad or link that brought you to us (a WhatsApp message you start from our website then ends
               with a short “Ref” line naming it, which you can delete). With that consent we also use Google Analytics and
               Meta (Facebook/Instagram) measurement, which set their own cookies.
+            </li>
+            <li>
+              If you start a WhatsApp chat from one of our Facebook or Instagram ads: the click ID Meta
+              gives us for that ad. We may tell Meta that this click led to an enquiry or a booked call,
+              to measure our ads. We do not send your name, phone number or messages for this.
             </li>
             <li>Call bookings you make with us (date, time and the expert assigned).</li>
           </ul>
