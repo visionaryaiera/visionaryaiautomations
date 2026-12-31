@@ -1481,4 +1481,10 @@ export const te: Record<string, string> = {
     "సెటప్ {starter} (ఒక్కసారి) నుంచి మొదలు. ఆటోమేటిక్ ఫాలో-అప్‌లు, రివ్యూ రిక్వెస్ట్‌లు {growth} ప్లాన్‌లో ఉంటాయి. చిన్న నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో చెబుతాం.",
   "AI automation agency Hyderabad":
     "AI ఆటోమేషన్ ఏజెన్సీ హైదరాబాద్",
+  "AI shares prices and books free slots on WhatsApp.":
+    "AI ధరలు చెప్పి, ఖాళీ స్లాట్‌లను WhatsApp లోనే బుక్ చేస్తుంది.",
+  "Fewer empty chairs, no double bookings.":
+    "ఖాళీ కుర్చీలు తక్కువ, డబుల్ బుకింగ్‌లు ఉండవు.",
+  "See how it works":
+    "ఎలా పనిచేస్తుందో చూడండి",
 };

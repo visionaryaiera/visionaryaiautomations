@@ -1473,4 +1473,10 @@ export const hi: Record<string, string> = {
     "सेटअप {starter} (एक बार) से शुरू। ऑटोमैटिक फ़ॉलो-अप और रिव्यू रिक्वेस्ट {growth} प्लान में हैं। छोटा मासिक सपोर्ट प्लान आपके कोटेशन में बताया जाता है।",
   "AI automation agency Hyderabad":
     "AI ऑटोमेशन एजेंसी हैदराबाद",
+  "AI shares prices and books free slots on WhatsApp.":
+    "AI कीमतें बताता है और खाली स्लॉट WhatsApp पर बुक करता है।",
+  "Fewer empty chairs, no double bookings.":
+    "कम खाली कुर्सियाँ, डबल बुकिंग नहीं।",
+  "See how it works":
+    "देखें यह कैसे काम करता है",
 };

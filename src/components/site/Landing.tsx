@@ -26,6 +26,8 @@ import {
   Stethoscope,
   Building2,
   GraduationCap,
+  Scissors,
+  type LucideIcon,
   UtensilsCrossed,
   Factory,
   ShoppingBag,
@@ -179,10 +181,18 @@ const process = [
   "Success",
 ];
 
-const industries = [
+const industries: {
+  icon: LucideIcon;
+  label: string;
+  page?: string; // its own page, when there is one
+  problem: string;
+  solution: string;
+  benefit: string;
+}[] = [
   {
     icon: Stethoscope,
     label: m("Dental Clinics & Hospitals"),
+    page: "/ai-chatbot-for-clinics-hyderabad",
     problem: m("Missed calls and no-shows drain revenue."),
     solution: m("AI receptionist books, reminds, and follows up 24/7."),
     benefit: m("Full appointment book, zero missed calls."),
@@ -190,6 +200,7 @@ const industries = [
   {
     icon: Building2,
     label: m("Real Estate"),
+    page: "/ai-chatbot-for-real-estate-hyderabad",
     problem: m("Slow lead response kills conversion."),
     solution: m("WhatsApp AI qualifies buyers in seconds."),
     benefit: m("More site visits, faster closings."),
@@ -197,6 +208,7 @@ const industries = [
   {
     icon: GraduationCap,
     label: m("Education"),
+    page: "/ai-chatbot-for-coaching-institutes-hyderabad",
     problem: m("Admissions teams overwhelmed by enquiries."),
     solution: m("Automated funnels handle enquiry → counseling → enrollment."),
     benefit: m("Higher enrollment, lower cost per lead."),
@@ -204,9 +216,18 @@ const industries = [
   {
     icon: UtensilsCrossed,
     label: m("Restaurants"),
+    page: "/ai-chatbot-for-restaurants-hyderabad",
     problem: m("Manual bookings and repeat-order chaos."),
     solution: m("WhatsApp bot for reservations, menus, and reorders."),
     benefit: m("More covers, loyal regulars."),
+  },
+  {
+    icon: Scissors,
+    label: m("Salons & spas"),
+    page: "/ai-chatbot-for-salons-hyderabad",
+    problem: m("Messages unanswered while you are with a client"),
+    solution: m("AI shares prices and books free slots on WhatsApp."),
+    benefit: m("Fewer empty chairs, no double bookings."),
   },
   {
     icon: ShoppingBag,
@@ -889,6 +910,15 @@ export default function Landing() {
                     <dd className="mt-1 text-zinc-300">{t(it.benefit)}</dd>
                   </div>
                 </dl>
+                {it.page && (
+                  <a
+                    href={localePath(it.page, lang)}
+                    aria-label={`${t(it.label)}: ${t("See how it works")}`}
+                    className="mt-5 inline-block text-sm text-accent-cyan hover:underline"
+                  >
+                    {t("See how it works")} →
+                  </a>
+                )}
               </div>
             ))}
           </div>
@@ -1020,7 +1050,7 @@ export default function Landing() {
           title="Guides for business owners"
           desc="Plain-language answers before you invest in AI."
         >
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {GUIDES.map((g) => (
               <a
                 key={g.slug}
