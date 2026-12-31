@@ -22,6 +22,8 @@ const EN_PATHS = {
   realestate: "/ai-chatbot-for-real-estate-hyderabad",
   restaurants: "/ai-chatbot-for-restaurants-hyderabad",
   coaching: "/ai-chatbot-for-coaching-institutes-hyderabad",
+  salons: "/ai-chatbot-for-salons-hyderabad",
+  agency: "/ai-automation-agency-hyderabad",
 } as const;
 export type LocalePage = keyof typeof EN_PATHS;
 

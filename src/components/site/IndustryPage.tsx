@@ -5,7 +5,7 @@ import { BookCallLink } from "./BookCallLink";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { price } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
-import { LOCALE_PATHS } from "@/lib/seo";
+import { LOCALE_PATHS, type LocalePage } from "@/lib/seo";
 
 /** FAQ answers name prices as {starter} / {growth}; the published amount is filled in after translation. */
 const withPrices = (s: string) => s.replace(/\{(\w+)\}/g, (_, id: string) => price(id));
@@ -19,8 +19,13 @@ export interface IndustryMeta {
   subtitle: string;
   before: string[];
   after: string[];
+  /** heading above the features (default: "What your AI assistant does") */
+  featuresTitle?: string;
   features: { title: string; desc: string }[];
   shots: { src: string; title: string }[];
+  /** links to other pages, kept in the page language */
+  linksTitle?: string;
+  links?: { l: string; page: LocalePage }[];
   faq: { q: string; a: string }[];
 }
 
@@ -220,6 +225,89 @@ export const INDUSTRIES: Record<string, IndustryMeta> = {
       { q: m("How much does it cost?"), a: m("Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.") },
     ],
   },
+  salons: {
+    slug: "ai-chatbot-for-salons-hyderabad",
+    seoTitle: m("Salon & Spa AI WhatsApp Chatbot Hyderabad | Visionary AI"),
+    seoDescription: m("AI WhatsApp assistant for Hyderabad salons, spas & beauty parlours: shares service prices, books appointments, sends reminders in Telugu, English & Hindi."),
+    kicker: m("For salons · spas · beauty parlours · bridal studios"),
+    title: m("Fill your salon chairs from WhatsApp – while your hands are busy"),
+    subtitle: m("Customers ask for prices, timings and free slots while you are with a client. Your AI assistant replies in Telugu, English or Hindi, books the appointment and sends a reminder."),
+    before: [
+      m("Messages unanswered while you are with a client"),
+      m("Price list sent by hand many times a day"),
+      m("Two people booked for the same time"),
+      m("Empty chairs when customers forget to come"),
+    ],
+    after: [
+      m("Every customer gets a reply in seconds, day and night"),
+      m("Services, prices, timings & location answered automatically"),
+      m("Only free slots are offered"),
+      m("Reminders before every appointment"),
+    ],
+    features: [
+      { title: m("Appointment booking"), desc: m("Customer picks the service, day and time on WhatsApp and gets a confirmation at once.") },
+      { title: m("Service & price list"), desc: m("Shares hair, skin, nail and bridal service prices exactly as you set them.") },
+      { title: m("Bridal & party enquiries"), desc: m("Collects the date, place and number of people, then passes the lead to you to close.") },
+      { title: m("Google reviews"), desc: m("Happy customers get a review link after their visit to grow your rating.") },
+    ],
+    shots: [
+      { src: "/showcase/chatbot-1.webp", title: m("Sample WhatsApp chat that ends in a booking") },
+      { src: "/showcase/chatbot-2.webp", title: m("Every enquiry tracked with its source") },
+    ],
+    faq: [
+      { q: m("Can customers choose their stylist?"), a: m("The assistant can note the preferred stylist with the booking. Separate calendars for each stylist are scoped in your quotation.") },
+      { q: m("Will it give discounts on its own?"), a: m("No. It only shares the prices and offers you approve; anything else comes to you.") },
+      { q: m("How much does it cost?"), a: m("Setup starts at {starter} one-time. Automatic follow-ups and review requests are part of the {growth} plan. A small monthly support plan is shared in your personalised quotation.") },
+    ],
+  },
+  agency: {
+    slug: "ai-automation-agency-hyderabad",
+    seoTitle: m("AI Automation Agency in Hyderabad | Visionary AI"),
+    seoDescription: m("Hyderabad AI automation agency for small businesses: WhatsApp AI assistants, voice agents, websites and CRM in Telugu, English & Hindi. Free 3-day trial."),
+    kicker: m("AI automation agency · Hyderabad"),
+    title: m("An AI automation agency in Hyderabad that answers your customers for you"),
+    subtitle: m("We set up AI assistants that reply on WhatsApp, answer calls, book appointments and keep every enquiry in one place. You see it working with your own business details before you pay."),
+    before: [
+      m("Enquiries after work hours wait until morning"),
+      m("The same questions typed again and again"),
+      m("Leads spread across WhatsApp, calls and Instagram"),
+      m("Nobody remembers to follow up"),
+    ],
+    after: [
+      m("Every customer gets a reply in seconds, day and night"),
+      m("Your team steps in only when a person is needed"),
+      m("Every enquiry saved with its source"),
+      m("Reminders and follow-ups go out on time"),
+    ],
+    featuresTitle: m("What we set up for you"),
+    features: [
+      { title: m("WhatsApp AI assistant"), desc: m("Answers questions, shares your prices and books appointments on the official WhatsApp Business Platform.") },
+      { title: m("AI voice agent for calls"), desc: m("Talks to callers in Telugu, English or Hindi and passes the details to your team.") },
+      { title: m("Workflow automation & CRM"), desc: m("Connects your forms, sheets, WhatsApp and CRM so nothing is copied by hand.") },
+      { title: m("Websites & AI video ads"), desc: m("Business websites with an AI chat, and short video ads that bring people to your WhatsApp.") },
+    ],
+    shots: [
+      { src: "/showcase/automation-1.webp", title: m("An automation connecting enquiries to the CRM") },
+      { src: "/showcase/chatbot-2.webp", title: m("Every enquiry tracked with its source") },
+    ],
+    linksTitle: m("See each service and industry"),
+    links: [
+      { l: m("WhatsApp AI assistant"), page: "whatsapp-chatbot" },
+      { l: m("AI voice agent for calls"), page: "voice-agent" },
+      { l: m("Workflow automation & CRM"), page: "ai-automation" },
+      { l: m("AI for clinics"), page: "clinics" },
+      { l: m("AI for real estate"), page: "realestate" },
+      { l: m("AI for restaurants"), page: "restaurants" },
+      { l: m("AI for coaching institutes"), page: "coaching" },
+      { l: m("AI for salons"), page: "salons" },
+    ],
+    faq: [
+      { q: m("What does an AI automation agency do?"), a: m("It finds the repeated work in your business – replies, bookings, reminders, data entry – and sets up AI tools to do it, connected to the apps you already use.") },
+      { q: m("Do you work only in Hyderabad?"), a: m("We are based in Hyderabad and work with businesses across India. Setup, testing and support are done online, on WhatsApp and on calls.") },
+      { q: m("How long does the setup take?"), a: m("Starter and Growth plans usually go live in 7–14 days. Voice agents and custom integrations take 2–4 weeks.") },
+      { q: m("How much does it cost?"), a: m("Setup starts at {starter} one-time, plus a small monthly support plan shared in your personalised quotation.") },
+    ],
+  },
 };
 
 export function IndustryPage({ data }: { data: IndustryMeta }) {
@@ -312,7 +400,7 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
 
       <section className="mx-auto max-w-6xl px-6 py-12">
         <h2 className="text-3xl font-semibold tracking-tight text-white">
-          {t("What your AI assistant does")}
+          {data.featuresTitle ? t(data.featuresTitle) : t("What your AI assistant does")}
         </h2>
         <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {data.features.map((f) => (
@@ -349,6 +437,24 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
           ))}
         </div>
       </section>
+
+      {data.links && data.linksTitle && (
+        <section className="mx-auto max-w-6xl px-6 py-12">
+          <h2 className="text-3xl font-semibold tracking-tight text-white">{t(data.linksTitle)}</h2>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {data.links.map((x) => (
+              <li key={x.page}>
+                <Link
+                  to={LOCALE_PATHS[x.page][lang]}
+                  className="block h-full rounded-2xl border border-white/5 bg-surface p-5 text-sm font-medium text-neutral-100 transition hover:border-accent-cyan/40"
+                >
+                  {t(x.l)} →
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <section className="mx-auto max-w-3xl px-6 py-12">
         <h2 className="text-3xl font-semibold tracking-tight text-white">{t("FAQ")}</h2>

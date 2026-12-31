@@ -1345,6 +1345,8 @@ export default function Landing() {
                 { l: m("AI for real estate"), h: "/ai-chatbot-for-real-estate-hyderabad" },
                 { l: m("AI for restaurants"), h: "/ai-chatbot-for-restaurants-hyderabad" },
                 { l: m("AI for coaching institutes"), h: "/ai-chatbot-for-coaching-institutes-hyderabad" },
+                { l: m("AI for salons"), h: "/ai-chatbot-for-salons-hyderabad" },
+                { l: m("AI automation agency Hyderabad"), h: "/ai-automation-agency-hyderabad" },
                 { l: m("Guides"), h: "/guides" },
                 { l: m("Free 3-day trial"), h: "/trial" },
                 { l: m("Book a free call"), h: "/book" },

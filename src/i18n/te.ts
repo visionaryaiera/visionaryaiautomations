@@ -1373,4 +1373,112 @@ export const te: Record<string, string> = {
     "Razorpay ద్వారా సురక్షిత చెల్లింపు. పూర్తిగా చెల్లించారు – మిగతా బాకీ లేదు.",
   "Secure payment by Razorpay. The balance is due at go-live.":
     "Razorpay ద్వారా సురక్షిత చెల్లింపు. మిగతా మొత్తం go-live సమయంలో చెల్లించాలి.",
+  "AI Automation Agency in Hyderabad | Visionary AI":
+    "హైదరాబాద్‌లో AI ఆటోమేషన్ ఏజెన్సీ | Visionary AI",
+  "Hyderabad AI automation agency for small businesses: WhatsApp AI assistants, voice agents, websites and CRM in Telugu, English & Hindi. Free 3-day trial.":
+    "చిన్న బిజినెస్‌ల కోసం హైదరాబాద్ AI ఆటోమేషన్ ఏజెన్సీ: WhatsApp AI అసిస్టెంట్, వాయిస్ ఏజెంట్, వెబ్‌సైట్, CRM – తెలుగు, ఇంగ్లీష్ & హిందీలో. 3 రోజుల ఉచిత ట్రయల్.",
+  "AI automation agency · Hyderabad":
+    "AI ఆటోమేషన్ ఏజెన్సీ · హైదరాబాద్",
+  "An AI automation agency in Hyderabad that answers your customers for you":
+    "మీ కస్టమర్‌లకు మీ తరఫున జవాబిచ్చే హైదరాబాద్ AI ఆటోమేషన్ ఏజెన్సీ",
+  "We set up AI assistants that reply on WhatsApp, answer calls, book appointments and keep every enquiry in one place. You see it working with your own business details before you pay.":
+    "WhatsApp లో జవాబిచ్చే, కాల్స్ మాట్లాడే, అపాయింట్‌మెంట్‌లు బుక్ చేసే, ప్రతి ఎంక్వైరీని ఒకే చోట ఉంచే AI అసిస్టెంట్‌లను మేము సెట్ చేస్తాం. డబ్బు కట్టే ముందే మీ బిజినెస్ వివరాలతో పని చేయడం చూడవచ్చు.",
+  "Enquiries after work hours wait until morning":
+    "పని వేళల తర్వాత వచ్చే ఎంక్వైరీలు ఉదయం వరకు వేచి ఉంటాయి",
+  "The same questions typed again and again":
+    "అవే ప్రశ్నలకు మళ్లీ మళ్లీ టైప్ చేయడం",
+  "Leads spread across WhatsApp, calls and Instagram":
+    "లీడ్‌లు WhatsApp, కాల్స్, Instagram లో చెల్లాచెదురుగా ఉంటాయి",
+  "Nobody remembers to follow up":
+    "ఫాలో-అప్ చేయడం ఎవరికీ గుర్తుండదు",
+  "Every customer gets a reply in seconds, day and night":
+    "ప్రతి కస్టమర్‌కు పగలు, రాత్రి సెకన్లలో జవాబు",
+  "Your team steps in only when a person is needed":
+    "మనిషి అవసరమైనప్పుడే మీ టీమ్ మాట్లాడుతుంది",
+  "Every enquiry saved with its source":
+    "ప్రతి ఎంక్వైరీ ఎక్కడి నుంచి వచ్చిందో దానితో సేవ్",
+  "Reminders and follow-ups go out on time":
+    "రిమైండర్‌లు, ఫాలో-అప్‌లు సమయానికి వెళ్తాయి",
+  "What we set up for you":
+    "మీ కోసం మేము సెట్ చేసేవి",
+  "WhatsApp AI assistant":
+    "WhatsApp AI అసిస్టెంట్",
+  "Answers questions, shares your prices and books appointments on the official WhatsApp Business Platform.":
+    "ప్రశ్నలకు జవాబిస్తుంది, మీ ధరలు చెబుతుంది, అధికారిక WhatsApp Business Platform పై అపాయింట్‌మెంట్‌లు బుక్ చేస్తుంది.",
+  "AI voice agent for calls":
+    "కాల్స్ కోసం AI వాయిస్ ఏజెంట్",
+  "Talks to callers in Telugu, English or Hindi and passes the details to your team.":
+    "కాల్ చేసినవారితో తెలుగు, ఇంగ్లీష్ లేదా హిందీలో మాట్లాడి, వివరాలు మీ టీమ్‌కు ఇస్తుంది.",
+  "Workflow automation & CRM":
+    "వర్క్‌ఫ్లో ఆటోమేషన్ & CRM",
+  "Connects your forms, sheets, WhatsApp and CRM so nothing is copied by hand.":
+    "మీ ఫారమ్‌లు, షీట్‌లు, WhatsApp, CRM ని కలుపుతుంది – చేత్తో కాపీ చేసే పని ఉండదు.",
+  "Websites & AI video ads":
+    "వెబ్‌సైట్‌లు & AI వీడియో యాడ్స్",
+  "Business websites with an AI chat, and short video ads that bring people to your WhatsApp.":
+    "AI చాట్ ఉన్న బిజినెస్ వెబ్‌సైట్‌లు, కస్టమర్‌లను మీ WhatsApp కి తెచ్చే చిన్న వీడియో యాడ్స్.",
+  "An automation connecting enquiries to the CRM":
+    "ఎంక్వైరీలను CRM కి కలిపే ఆటోమేషన్",
+  "See each service and industry":
+    "ఒక్కో సర్వీస్, ఇండస్ట్రీ చూడండి",
+  "AI for salons":
+    "సెలూన్‌ల కోసం AI",
+  "What does an AI automation agency do?":
+    "AI ఆటోమేషన్ ఏజెన్సీ ఏం చేస్తుంది?",
+  "It finds the repeated work in your business – replies, bookings, reminders, data entry – and sets up AI tools to do it, connected to the apps you already use.":
+    "మీ బిజినెస్‌లో మళ్లీ మళ్లీ చేసే పనులను – జవాబులు, బుకింగ్‌లు, రిమైండర్‌లు, డేటా ఎంట్రీ – గుర్తించి, మీరు ఇప్పటికే వాడే యాప్‌లతో కలిపి AI టూల్స్‌తో చేయిస్తుంది.",
+  "Do you work only in Hyderabad?":
+    "మీరు హైదరాబాద్‌లో మాత్రమే పని చేస్తారా?",
+  "We are based in Hyderabad and work with businesses across India. Setup, testing and support are done online, on WhatsApp and on calls.":
+    "మేము హైదరాబాద్‌లో ఉంటాం, భారతదేశం అంతటా ఉన్న బిజినెస్‌లకు పని చేస్తాం. సెటప్, టెస్టింగ్, సపోర్ట్ అన్నీ ఆన్‌లైన్‌లో, WhatsApp లో, కాల్స్‌లో జరుగుతాయి.",
+  "How long does the setup take?":
+    "సెటప్‌కు ఎంత సమయం పడుతుంది?",
+  "Starter and Growth plans usually go live in 7–14 days. Voice agents and custom integrations take 2–4 weeks.":
+    "Starter, Growth ప్లాన్‌లు సాధారణంగా 7–14 రోజుల్లో లైవ్ అవుతాయి. వాయిస్ ఏజెంట్‌లు, కస్టమ్ ఇంటిగ్రేషన్‌లకు 2–4 వారాలు పడుతుంది.",
+  "Salon & Spa AI WhatsApp Chatbot Hyderabad | Visionary AI":
+    "హైదరాబాద్ సెలూన్ & స్పా AI WhatsApp చాట్‌బాట్ | Visionary AI",
+  "AI WhatsApp assistant for Hyderabad salons, spas & beauty parlours: shares service prices, books appointments, sends reminders in Telugu, English & Hindi.":
+    "హైదరాబాద్ సెలూన్‌లు, స్పాలు & బ్యూటీ పార్లర్‌ల కోసం AI WhatsApp అసిస్టెంట్: సర్వీస్ ధరలు చెబుతుంది, అపాయింట్‌మెంట్ బుక్ చేస్తుంది, రిమైండర్ పంపుతుంది.",
+  "For salons · spas · beauty parlours · bridal studios":
+    "సెలూన్‌లు · స్పాలు · బ్యూటీ పార్లర్‌లు · బ్రైడల్ స్టూడియోల కోసం",
+  "Fill your salon chairs from WhatsApp – while your hands are busy":
+    "మీరు పనిలో ఉన్నా, WhatsApp నుంచే మీ సెలూన్ బుకింగ్‌లు నిండాలి",
+  "Customers ask for prices, timings and free slots while you are with a client. Your AI assistant replies in Telugu, English or Hindi, books the appointment and sends a reminder.":
+    "మీరు ఒక కస్టమర్‌తో ఉన్నప్పుడే మరొకరు ధరలు, టైమింగ్‌లు, ఖాళీ స్లాట్‌లు అడుగుతారు. మీ AI అసిస్టెంట్ తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిచ్చి, అపాయింట్‌మెంట్ బుక్ చేసి, రిమైండర్ పంపుతుంది.",
+  "Messages unanswered while you are with a client":
+    "మీరు కస్టమర్‌తో ఉన్నప్పుడు మెసేజ్‌లకు జవాబు ఉండదు",
+  "Price list sent by hand many times a day":
+    "రోజుకు చాలాసార్లు ధరల లిస్ట్ చేత్తో పంపడం",
+  "Two people booked for the same time":
+    "ఒకే టైమ్‌కు ఇద్దరికి బుకింగ్",
+  "Empty chairs when customers forget to come":
+    "కస్టమర్‌లు రావడం మర్చిపోతే ఖాళీ కుర్చీలు",
+  "Services, prices, timings & location answered automatically":
+    "సర్వీస్‌లు, ధరలు, టైమింగ్‌లు, లొకేషన్ ఆటోమేటిక్‌గా",
+  "Only free slots are offered":
+    "ఖాళీగా ఉన్న స్లాట్‌లే చూపిస్తుంది",
+  "Customer picks the service, day and time on WhatsApp and gets a confirmation at once.":
+    "కస్టమర్ WhatsApp లో సర్వీస్, రోజు, టైమ్ ఎంచుకుంటారు, వెంటనే కన్ఫర్మేషన్ వస్తుంది.",
+  "Service & price list":
+    "సర్వీస్ & ధరల లిస్ట్",
+  "Shares hair, skin, nail and bridal service prices exactly as you set them.":
+    "హెయిర్, స్కిన్, నెయిల్, బ్రైడల్ సర్వీస్ ధరలను మీరు ఇచ్చినట్లే చెబుతుంది.",
+  "Bridal & party enquiries":
+    "బ్రైడల్ & పార్టీ ఎంక్వైరీలు",
+  "Collects the date, place and number of people, then passes the lead to you to close.":
+    "తేదీ, ప్రదేశం, ఎంతమంది అనే వివరాలు తీసుకుని, లీడ్‌ను మీకు అందిస్తుంది.",
+  "Sample WhatsApp chat that ends in a booking":
+    "బుకింగ్‌తో ముగిసే శాంపిల్ WhatsApp చాట్",
+  "Can customers choose their stylist?":
+    "కస్టమర్ తమ స్టైలిస్ట్‌ను ఎంచుకోవచ్చా?",
+  "The assistant can note the preferred stylist with the booking. Separate calendars for each stylist are scoped in your quotation.":
+    "బుకింగ్‌తో పాటు నచ్చిన స్టైలిస్ట్ పేరును అసిస్టెంట్ నోట్ చేస్తుంది. ఒక్కో స్టైలిస్ట్‌కు వేర్వేరు క్యాలెండర్ కావాలంటే కొటేషన్‌లో విడిగా చెబుతాం.",
+  "Will it give discounts on its own?":
+    "ఇది సొంతంగా డిస్కౌంట్‌లు ఇస్తుందా?",
+  "No. It only shares the prices and offers you approve; anything else comes to you.":
+    "లేదు. మీరు ఒప్పుకున్న ధరలు, ఆఫర్‌లు మాత్రమే చెబుతుంది; మిగతావి మీ దగ్గరికే వస్తాయి.",
+  "Setup starts at {starter} one-time. Automatic follow-ups and review requests are part of the {growth} plan. A small monthly support plan is shared in your personalised quotation.":
+    "సెటప్ {starter} (ఒక్కసారి) నుంచి మొదలు. ఆటోమేటిక్ ఫాలో-అప్‌లు, రివ్యూ రిక్వెస్ట్‌లు {growth} ప్లాన్‌లో ఉంటాయి. చిన్న నెలవారీ సపోర్ట్ ప్లాన్ మీ కొటేషన్‌లో చెబుతాం.",
+  "AI automation agency Hyderabad":
+    "AI ఆటోమేషన్ ఏజెన్సీ హైదరాబాద్",
 };

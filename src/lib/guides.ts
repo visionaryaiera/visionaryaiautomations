@@ -1,5 +1,7 @@
 // Guides (blog). Plain, practical answers for business owners. Rules: no invented statistics,
 // no client names or results we cannot show, no Meta prices (they change – we link to Meta's own pages).
+import { price } from "./pricing.ts";
+
 export type Guide = {
   slug: string;
   title: string;
@@ -193,6 +195,91 @@ export const GUIDES: Guide[] = [
       {
         q: "Is a free trial really free?",
         a: "Yes. The 3-day trial runs on our demo number with your business details. No card is needed.",
+      },
+    ],
+    cta: { text: "Start the free 3-day trial", to: "/trial" },
+  },
+  {
+    slug: "whatsapp-chatbot-price-in-india",
+    tag: "Prices",
+    icon: "list",
+    note: "Ask for three numbers before you compare: one-time setup, monthly support, and Meta's message charges.",
+    related: { text: "Full price list and quote builder", to: "/pricing" },
+    seoTitle: "WhatsApp Chatbot Price in India | Visionary AI",
+    title: "WhatsApp chatbot price in India: what you pay for, and what we charge",
+    description:
+      "What a WhatsApp AI chatbot costs in India: setup, monthly support and Meta's message charges in plain words, with our own published setup prices.",
+    published: "2026-12-31",
+    minutes: 5,
+    intro:
+      "\"How much is a WhatsApp chatbot?\" has no single answer, because a price can hide very different things. Here are the parts of the cost, our own published prices, and what to check before you pay anyone.",
+    sections: [
+      {
+        h: "The three parts of the cost",
+        p: ["Almost every offer is made of the same three parts. Ask for each one separately."],
+        list: [
+          "Setup (one time): connecting your number, teaching the assistant your services and prices, and testing it.",
+          "Monthly support: hosting, AI usage, updates and help when something changes.",
+          "Meta's message charges: paid for some messages on the official WhatsApp Business Platform. Meta publishes the current rates and changes them from time to time.",
+        ],
+      },
+      {
+        h: "Our setup prices",
+        p: ["These are our published one-time setup prices. They exclude GST (18% is added on the invoice)."],
+        list: [
+          `Starter – ${price("starter")}: WhatsApp AI agent 24/7, replies in Telugu, English and Hindi, FAQs and prices, appointment booking, monthly report.`,
+          `Growth – ${price("growth")}: everything in Starter, plus a CRM dashboard, lead scoring, automatic follow-ups, Instagram and Messenger, and review requests.`,
+          `Pro – ${price("pro")}: everything in Growth, plus an AI voice agent, sales routing to your team and custom integrations.`,
+          "Enterprise: a custom quotation for large teams with many locations.",
+        ],
+      },
+      {
+        h: "What is paid monthly?",
+        p: [
+          "A small monthly support plan covers hosting, updates and AI usage. The exact amount depends on how many chats you get, so it is written in your quotation before you decide.",
+          "Meta's message charges are passed through at cost, without markup.",
+        ],
+      },
+      {
+        h: "What makes the price go up?",
+        p: ["The number of things the assistant has to do matters more than the size of your business."],
+        list: [
+          "Connecting to other software, such as your CRM, billing or booking system.",
+          "Phone calls answered by an AI voice agent, not only chat.",
+          "Several branches with different prices, staff or timings.",
+          "Automatic follow-ups and offers that your business sends first.",
+        ],
+      },
+      {
+        h: "When is a chatbot not worth it?",
+        p: [
+          "If you get only a few messages a day and answer them quickly yourself, the free WhatsApp Business app with quick replies is enough. A chatbot pays off when enquiries wait, get lost, or arrive while you sleep.",
+        ],
+      },
+      {
+        h: "How to compare two offers",
+        p: ["Put the offers side by side and check these points."],
+        list: [
+          "Does it use Meta's official WhatsApp Business Platform?",
+          "Is the monthly amount written down, with what it includes?",
+          "Are Meta's charges marked up?",
+          "Can you test it with your own business details before paying?",
+          "Who keeps the chats and leads if you stop?",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What is the lowest price for a WhatsApp AI chatbot?",
+        a: `Our Starter setup is ${price("starter")} one-time, excluding GST, plus a small monthly support plan shown in your quotation.`,
+      },
+      {
+        q: "How do I pay?",
+        a: "50% advance to start and 50% when it goes live.",
+      },
+      {
+        q: "Can I try it before paying?",
+        a: "Yes. The 3-day trial is free, runs on our demo number with your business details, and needs no card.",
       },
     ],
     cta: { text: "Start the free 3-day trial", to: "/trial" },

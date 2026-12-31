@@ -52,6 +52,7 @@ const REDIRECTS: Record<string, string> = {
   "services/facebook-instagram-ads": "/services",
   "services/branding-logo-design": "/services",
   quote: "/trial",
+  "ai-advisor": "/book",
   "services/video-editing": "/services/ai-video-ads",
   "services/social-media-management": "/services",
   "services/business-websites": "/services/ai-business-website",
