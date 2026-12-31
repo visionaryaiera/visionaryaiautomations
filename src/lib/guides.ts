@@ -284,6 +284,88 @@ export const GUIDES: Guide[] = [
     ],
     cta: { text: "Start the free 3-day trial", to: "/trial" },
   },
+  {
+    slug: "whatsapp-lead-follow-up-for-real-estate",
+    tag: "Real estate",
+    icon: "message",
+    note: "Answer first, ask four questions, offer a visit. Everything else is a job for your sales person.",
+    related: {
+      text: "AI chatbot for real estate in Hyderabad",
+      to: "/ai-chatbot-for-real-estate-hyderabad",
+    },
+    seoTitle: "WhatsApp Lead Follow-up for Real Estate | Visionary AI",
+    title: "How builders and agents can follow up property leads on WhatsApp",
+    description:
+      "A simple WhatsApp follow-up plan for property leads: the first reply, four questions to ask, booking the site visit, reminders and when a person takes over.",
+    published: "2026-12-31",
+    minutes: 5,
+    intro:
+      "A buyer who asks about a flat usually asks more than one builder. The enquiry is lost when the reply comes late, or when nobody writes again after the brochure. Here is a plan you can follow by hand today, and the parts an AI assistant can do for you.",
+    sections: [
+      {
+        h: "1. Reply first, brochure second",
+        p: [
+          "Answer the question the buyer asked. If they ask the price of a 2BHK, give the starting price and the location in two lines, then offer the brochure. A PDF with no answer often ends the chat.",
+        ],
+      },
+      {
+        h: "2. Ask four things, one at a time",
+        p: [
+          "Four answers tell you whether to call now or later. Ask them in the chat, one per message, not as a form.",
+        ],
+        list: [
+          "Budget: a range is enough.",
+          "Size: 2BHK, 3BHK, villa or plot.",
+          "Area: where they want to live, or are they investing?",
+          "Time: do they want to buy now, in a few months, or are they only looking?",
+        ],
+      },
+      {
+        h: "3. Offer a site visit with a time",
+        p: [
+          "\"Come any time\" rarely brings anyone. Offer two times, such as Saturday 11 AM or Sunday 4 PM. When they pick one, send the location pin, the name of the person they will meet, and a reminder before the visit.",
+        ],
+      },
+      {
+        h: "4. Follow up, then stop",
+        p: [
+          "If the buyer goes quiet, write again with something useful: a unit that fits their budget, a price list, or a new visit time. \"Any update?\" gives them no reason to answer.",
+          "On the official WhatsApp Business Platform, a message you send more than 24 hours after the buyer last wrote must use a template approved by Meta. Write only to people who contacted you or agreed to hear from you, and stop when they ask you to.",
+        ],
+      },
+      {
+        h: "What an AI assistant can do",
+        p: ["The same plan, at any hour, in Telugu, English or Hindi:"],
+        list: [
+          "Answers from the project details, prices and floor plans you give us.",
+          "Asks budget, size, area and time, and marks the lead hot, warm or cold.",
+          "Offers visit times, confirms the booking and sends reminders.",
+          "Saves the lead with its source, so you see which ad brought it.",
+        ],
+      },
+      {
+        h: "What should stay with a person",
+        p: [
+          "Price negotiation, loan advice, legal and approval questions, and the visit itself. The assistant passes these to your sales team with the full chat, so the buyer does not have to repeat anything.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can it answer leads from Facebook and Instagram ads?",
+        a: "Yes. When someone opens WhatsApp from your ad, the assistant answers and the lead is saved with the ad it came from.",
+      },
+      {
+        q: "Which package includes follow-ups and lead scoring?",
+        a: `Growth. Its setup is ${price("growth")} one-time, excluding GST, plus a monthly support plan shown in your quotation.`,
+      },
+      {
+        q: "Can I try it with my own project?",
+        a: "Yes. The 3-day trial is free, runs on our demo number with your project details, and needs no card.",
+      },
+    ],
+    cta: { text: "Start the free 3-day trial", to: "/trial" },
+  },
 ];
 
 export const getGuide = (slug: string) => GUIDES.find((g) => g.slug === slug);

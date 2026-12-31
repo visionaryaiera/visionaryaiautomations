@@ -459,7 +459,11 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
 
       <GuideLinks
         show={[
-          data.slug.includes("clinics") ? "ai-whatsapp-appointment-booking-for-clinics" : "whatsapp-business-app-vs-api",
+          data.slug.includes("clinics")
+            ? "ai-whatsapp-appointment-booking-for-clinics"
+            : data.slug.includes("real-estate")
+              ? "whatsapp-lead-follow-up-for-real-estate"
+              : "whatsapp-business-app-vs-api",
           "whatsapp-chatbot-price-in-india",
           "questions-before-buying-a-whatsapp-chatbot",
         ]}

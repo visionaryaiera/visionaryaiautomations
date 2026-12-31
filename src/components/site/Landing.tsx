@@ -1051,7 +1051,7 @@ export default function Landing() {
           desc="Plain-language answers before you invest in AI."
         >
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {GUIDES.map((g) => (
+            {GUIDES.slice(-4).map((g) => (
               <a
                 key={g.slug}
                 href={`/guides/${g.slug}`}
