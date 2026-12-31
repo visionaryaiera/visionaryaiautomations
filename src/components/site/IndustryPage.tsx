@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, Check, X, Sparkles } from "lucide-react";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { BookCallLink } from "./BookCallLink";
+import { GuideLinks } from "./GuideLinks";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { price } from "@/lib/pricing";
 import { m, useLang, useT } from "@/i18n";
@@ -455,6 +456,14 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
           </ul>
         </section>
       )}
+
+      <GuideLinks
+        show={[
+          data.slug.includes("clinics") ? "ai-whatsapp-appointment-booking-for-clinics" : "whatsapp-business-app-vs-api",
+          "whatsapp-chatbot-price-in-india",
+          "questions-before-buying-a-whatsapp-chatbot",
+        ]}
+      />
 
       <section className="mx-auto max-w-3xl px-6 py-12">
         <h2 className="text-3xl font-semibold tracking-tight text-white">{t("FAQ")}</h2>

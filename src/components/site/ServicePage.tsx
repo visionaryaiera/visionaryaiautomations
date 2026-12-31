@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { WhatsAppButton } from "./WhatsAppButton";
 import { BookCallLink } from "./BookCallLink";
+import { GuideLinks } from "./GuideLinks";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { realFormUrl, trackFormClick } from "@/lib/forms";
 import { buildWhatsAppUrl, trackWhatsAppClick } from "@/lib/whatsapp";
@@ -526,6 +527,16 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
             </p>
           </section>
         </>
+      )}
+
+      {["whatsapp-chatbot", "ai-automation"].includes(service.slug) && (
+        <GuideLinks
+          show={[
+            "whatsapp-chatbot-price-in-india",
+            "whatsapp-business-app-vs-api",
+            "questions-before-buying-a-whatsapp-chatbot",
+          ]}
+        />
       )}
 
       {/* FAQ */}

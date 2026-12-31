@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Pricing } from "@/components/site/Pricing";
 import { QuoteBuilder } from "@/components/site/QuoteBuilder";
+import { GuideLinks } from "@/components/site/GuideLinks";
 import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { LocaleRedirect } from "@/components/site/LocaleRedirect";
 import { useLang, useT } from "@/i18n";
@@ -43,6 +44,13 @@ export function PricingPage() {
       </div>
       <div className="mx-auto max-w-6xl px-6 py-12" data-track-section="pricing"><Pricing /></div>
       <QuoteBuilder />
+      <GuideLinks
+        show={[
+          "whatsapp-chatbot-price-in-india",
+          "questions-before-buying-a-whatsapp-chatbot",
+          "whatsapp-business-app-vs-api",
+        ]}
+      />
     </main>
   );
 }
