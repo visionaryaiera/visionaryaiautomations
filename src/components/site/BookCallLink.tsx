@@ -10,9 +10,9 @@ export function BookCallLink({ className = "" }: { className?: string }) {
   return (
     <Link
       to={LOCALE_PATHS.book[lang]}
-      className={`inline-flex items-center gap-2 py-1 text-sm font-medium text-accent-cyan underline-offset-4 hover:underline ${className}`}
+      className={`inline-flex max-w-[13rem] items-center gap-2 py-1 text-sm sm:max-w-none font-medium text-accent-cyan underline-offset-4 hover:underline ${className}`}
     >
-      <CalendarCheck className="size-4" /> {t("Or pick a time for a free 10-minute call")}
+      <CalendarCheck className="size-4 shrink-0" /> {t("Or pick a time for a free 10-minute call")}
     </Link>
   );
 }
