@@ -18,7 +18,7 @@ export function GuideLayout({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 border-b border-white/5 bg-canvas/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4">
           <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white">
-            <img src="/logo.png" alt="Visionary AI Automations" className="size-7 rounded-md object-cover ring-1 ring-white/10" />
+            <img src="/logo.png" alt="Visionary AI Automations" className="size-8 rounded-md object-cover ring-1 ring-white/10" />
             Visionary AI
           </Link>
           <nav className="flex items-center gap-4 text-xs text-zinc-400">

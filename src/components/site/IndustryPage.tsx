@@ -325,7 +325,7 @@ export function IndustryPage({ data }: { data: IndustryMeta }) {
             <img
               src="/logo.png"
               alt="Visionary AI Automations"
-              className="size-7 rounded-md object-cover ring-1 ring-white/10"
+              className="size-8 rounded-md object-cover ring-1 ring-white/10"
             />
             Visionary AI
           </Link>

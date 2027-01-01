@@ -436,7 +436,7 @@ export default function Landing() {
             <img
               src="/logo.png"
               alt="Visionary AI Automations"
-              className="size-7 shrink-0 rounded-md object-cover ring-1 ring-white/10"
+              className="size-8 shrink-0 rounded-md object-cover ring-1 ring-white/10"
             />
             <span className="text-sm font-semibold tracking-tight truncate">Visionary AI</span>
           </a>
@@ -1328,14 +1328,15 @@ export default function Landing() {
       <footer className="border-t border-white/5 px-6 py-16">
         <div className="mx-auto flex max-w-6xl flex-col gap-12 lg:flex-row lg:justify-between">
           <div className="max-w-xs">
-            <div className="flex items-center gap-2">
-              <img
-                src="/logo.png"
-                alt="Visionary AI Automations"
-                className="size-6 rounded-md object-cover ring-1 ring-white/10"
-              />
-              <span className="text-sm font-semibold">Visionary AI Automations</span>
-            </div>
+            <img
+              src="/logo-full.webp"
+              alt="Visionary AI Automations"
+              width={144}
+              height={144}
+              loading="lazy"
+              className="size-36 rounded-full ring-1 ring-white/10"
+            />
+            <p className="mt-4 text-sm font-semibold">Visionary AI Automations</p>
             <p className="mt-4 text-sm text-zinc-500">
               {t("Architecting the future of autonomous business operations.")}
             </p>
