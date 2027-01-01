@@ -89,3 +89,12 @@ test("guides: unique slugs, short titles, descriptions ≤ 160, all in the sitem
     assert.ok(g.faq.length > 0 && g.sections.length > 0);
   }
 });
+
+test("old addresses go straight to the final page, never to another redirect", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../src/routes/$.tsx", import.meta.url), "utf8");
+  const map = [...src.matchAll(/^\s+"?([\w/-]+)"?: "(\/[^"]*)",/gm)].map((m) => [m[1], m[2]]);
+  assert.ok(map.length > 25);
+  const keys = new Set(map.map(([k]) => "/" + k));
+  for (const [k, to] of map) assert.ok(to !== "/services" && !keys.has(to), `${k} -> ${to}`);
+});

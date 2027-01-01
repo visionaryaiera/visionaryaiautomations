@@ -48,13 +48,13 @@ const REDIRECTS: Record<string, string> = {
   "services/crm-automation": "/services/ai-automation",
   "services/ecommerce-websites": "/services/ai-business-website",
   "services/ai-video-creation": "/services/ai-video-ads",
-  "services/google-business-profile": "/services",
-  "services/facebook-instagram-ads": "/services",
-  "services/branding-logo-design": "/services",
+  "services/google-business-profile": "/#services",
+  "services/facebook-instagram-ads": "/#services",
+  "services/branding-logo-design": "/#services",
   quote: "/trial",
   "ai-advisor": "/book",
   "services/video-editing": "/services/ai-video-ads",
-  "services/social-media-management": "/services",
+  "services/social-media-management": "/#services",
   "services/business-websites": "/services/ai-business-website",
 };
 
