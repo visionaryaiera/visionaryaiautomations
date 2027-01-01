@@ -112,3 +112,10 @@ test("the share image is our own file, no dead '#' links, and services we do not
 test("the form pages use one API address, so they can be tried against a local test bot", () => {
   for (const f of ["trial", "book"]) assert.match(readFileSync(new URL(`../src/routes/${f}.tsx`, import.meta.url), "utf8"), /VITE_API_BASE \|\| "https:\/\/api\.visionaryaiautomations\.com"/, f);
 });
+
+test("system fonts are resized to Inter, so the page does not jump when Inter arrives", () => {
+  const css = readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
+  assert.match(css, /--font-sans: "Inter", "Inter Fallback", "Inter Fallback Android"/);
+  for (const fam of ["Inter Fallback", "Inter Fallback Android"])
+    for (const w of [400, 500, 600, 700, 800]) assert.match(css, new RegExp(`font-family: "${fam}"; font-weight: ${w};.*size-adjust: 1\\d\\d`), `${fam} ${w}`);
+});
