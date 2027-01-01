@@ -159,7 +159,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
             className="inline-flex items-center gap-2 text-sm font-semibold text-neutral-200 hover:text-white"
           >
             <img
-              src="/logo.png"
+              src="/logo-mark.png"
               alt="Visionary AI Automations"
               className="size-8 rounded-md object-cover ring-1 ring-white/10"
             />

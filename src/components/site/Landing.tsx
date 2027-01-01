@@ -434,7 +434,7 @@ export default function Landing() {
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-3 rounded-full border border-white/10 bg-canvas/70 px-3 sm:px-4 backdrop-blur-xl ring-1 ring-black/5">
           <a href="#top" className="flex items-center gap-2 min-w-0">
             <img
-              src="/logo.png"
+              src="/logo-mark.png"
               alt="Visionary AI Automations"
               className="size-8 shrink-0 rounded-md object-cover ring-1 ring-white/10"
             />
