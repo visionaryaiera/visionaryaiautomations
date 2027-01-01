@@ -433,7 +433,7 @@ export const te: Record<string, string> = {
   "AI WhatsApp Chatbot for Clinics in Hyderabad | Visionary AI":
     "హైదరాబాద్ క్లినిక్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
   "AI WhatsApp assistant for Hyderabad clinics & hospitals: answers fees and timings in Telugu, English & Hindi, books appointments, sends reminders. Free trial.":
-    "హైదరాబాద్ క్లినిక్‌లు, డెంటల్, హాస్పిటల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, టైమింగ్‌లు తెలుగు, ఇంగ్లీష్ & హిందీలో చెబుతుంది, అపాయింట్‌మెంట్‌లు బుక్ చేసి 24/7 రిమైండర్‌లు పంపుతుంది. 3 రోజుల ఉచిత ట్రయల్.",
+    "హైదరాబాద్ క్లినిక్‌లు, హాస్పిటల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, టైమింగ్‌లు చెబుతుంది, అపాయింట్‌మెంట్‌లు బుక్ చేస్తుంది, 24/7. 3 రోజుల ఉచిత ట్రయల్.",
   "For clinics · dental · hospitals · diagnostics":
     "క్లినిక్‌లు · డెంటల్ · హాస్పిటల్‌లు · డయాగ్నస్టిక్స్ కోసం",
   "An AI front desk for your clinic – on WhatsApp, 24/7":
@@ -475,7 +475,7 @@ export const te: Record<string, string> = {
   "Real Estate AI WhatsApp Chatbot Hyderabad | Visionary AI":
     "హైదరాబాద్ రియల్ ఎస్టేట్ AI WhatsApp చాట్‌బాట్ | Visionary AI",
   "AI WhatsApp assistant for Hyderabad builders & agents: replies to ad leads in seconds, qualifies budget & BHK, books site visits. Free 3-day trial.":
-    "హైదరాబాద్ బిల్డర్‌లు, రియల్ ఎస్టేట్ ఏజెంట్‌ల కోసం AI WhatsApp అసిస్టెంట్: యాడ్ లీడ్‌లకు సెకన్లలో జవాబు, బడ్జెట్ & BHK క్వాలిఫై, సైట్ విజిట్ బుకింగ్, హాట్ బయ్యర్‌లను మీ సేల్స్ టీమ్‌కు పంపుతుంది. 3 రోజుల ఉచిత ట్రయల్.",
+    "హైదరాబాద్ బిల్డర్‌లు, ఏజెంట్‌ల కోసం AI WhatsApp అసిస్టెంట్: యాడ్ లీడ్‌లకు సెకన్లలో జవాబు, బడ్జెట్ వివరాలు, సైట్ విజిట్ బుకింగ్. 3 రోజుల ఉచిత ట్రయల్.",
   "For builders · developers · real estate agents":
     "బిల్డర్‌లు · డెవలపర్‌లు · రియల్ ఎస్టేట్ ఏజెంట్‌ల కోసం",
   "Turn every property enquiry into a site visit – automatically":
@@ -1119,7 +1119,7 @@ export const te: Record<string, string> = {
   "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI":
     "హైదరాబాద్ రెస్టారెంట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
   "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.":
-    "హైదరాబాద్ రెస్టారెంట్‌లు & కేఫ్‌ల కోసం AI WhatsApp అసిస్టెంట్: మెనూ, ధరలు చెబుతుంది, టేబుల్ బుకింగ్ తీసుకుంటుంది, టైమింగ్‌లు, లొకేషన్ తెలుగు, ఇంగ్లీష్ & హిందీలో చెబుతుంది. ఉచిత ట్రయల్.",
+    "హైదరాబాద్ రెస్టారెంట్‌లు, కేఫ్‌ల కోసం AI WhatsApp అసిస్టెంట్: మెనూ, ధరలు, టైమింగ్‌లు చెబుతుంది, టేబుల్ బుకింగ్ తీసుకుంటుంది. ఉచిత ట్రయల్.",
   "For restaurants · cafes · cloud kitchens · caterers":
     "రెస్టారెంట్‌లు · కేఫ్‌లు · క్లౌడ్ కిచెన్‌లు · క్యాటరర్‌ల కోసం",
   "Answer every food enquiry on WhatsApp – even at peak hours":
@@ -1159,9 +1159,9 @@ export const te: Record<string, string> = {
     "అవును – కస్టమర్ ఏ భాషలో రాస్తే ఆ భాషలో, తెలుగు, ఇంగ్లీష్ లేదా హిందీలో జవాబిస్తుంది.",
   "AI for restaurants": "రెస్టారెంట్‌ల కోసం AI",
   "Coaching Institute AI WhatsApp Chatbot | Visionary AI":
-    "హైదరాబాద్ కోచింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం AI WhatsApp చాట్‌బాట్ | Visionary AI",
+    "హైదరాబాద్ కోచింగ్ సెంటర్‌ల AI WhatsApp చాట్‌బాట్ | Visionary AI",
   "AI WhatsApp assistant for Hyderabad coaching centres: answers fees and batch timings, books demo classes, follows up admissions in Telugu, English & Hindi.":
-    "హైదరాబాద్ కోచింగ్ సెంటర్‌లు & స్కూల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, బ్యాచ్ టైమింగ్‌లు చెబుతుంది, డెమో క్లాస్ బుక్ చేస్తుంది, అడ్మిషన్ ఫాలో-అప్ తెలుగు, ఇంగ్లీష్ & హిందీలో.",
+    "హైదరాబాద్ కోచింగ్ సెంటర్‌లు, స్కూల్‌ల కోసం AI WhatsApp అసిస్టెంట్: ఫీజులు, బ్యాచ్ టైమింగ్‌లు చెబుతుంది, డెమో క్లాస్ బుక్ చేస్తుంది.",
   "For coaching · tuition · schools · training institutes":
     "కోచింగ్ · ట్యూషన్ · స్కూల్‌లు · ట్రైనింగ్ ఇన్‌స్టిట్యూట్‌ల కోసం",
   "Turn every course enquiry into a demo class – on WhatsApp":

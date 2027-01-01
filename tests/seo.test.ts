@@ -108,3 +108,7 @@ test("the share image is our own file, no dead '#' links, and services we do not
   for (const f of ["components/site/Landing.tsx", "lib/serviceExtras.ts", "lib/demo/vaiServices.ts", "routes/demo.index.tsx"])
     assert.doesNotMatch(read(f), /local seo|social media/i, f);
 });
+
+test("the form pages use one API address, so they can be tried against a local test bot", () => {
+  for (const f of ["trial", "book"]) assert.match(readFileSync(new URL(`../src/routes/${f}.tsx`, import.meta.url), "utf8"), /VITE_API_BASE \|\| "https:\/\/api\.visionaryaiautomations\.com"/, f);
+});

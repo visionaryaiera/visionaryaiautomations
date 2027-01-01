@@ -434,7 +434,7 @@ export const hi: Record<string, string> = {
   "AI WhatsApp Chatbot for Clinics in Hyderabad | Visionary AI":
     "हैदराबाद क्लिनिक के लिए AI WhatsApp चैटबॉट | Visionary AI",
   "AI WhatsApp assistant for Hyderabad clinics & hospitals: answers fees and timings in Telugu, English & Hindi, books appointments, sends reminders. Free trial.":
-    "हैदराबाद के क्लिनिक, डेंटल और हॉस्पिटल के लिए AI WhatsApp असिस्टेंट: तेलुगु, अंग्रेज़ी और हिंदी में फ़ीस और टाइमिंग बताता है, अपॉइंटमेंट बुक करता है और 24/7 रिमाइंडर भेजता है। 3 दिन का फ्री ट्रायल।",
+    "हैदराबाद के क्लिनिक और हॉस्पिटल के लिए AI WhatsApp असिस्टेंट: फ़ीस और टाइमिंग बताता है, अपॉइंटमेंट बुक करता है, 24/7। 3 दिन का फ्री ट्रायल।",
   "For clinics · dental · hospitals · diagnostics":
     "क्लिनिक · डेंटल · हॉस्पिटल · डायग्नोस्टिक्स के लिए",
   "An AI front desk for your clinic – on WhatsApp, 24/7":
@@ -477,7 +477,7 @@ export const hi: Record<string, string> = {
   "Real Estate AI WhatsApp Chatbot Hyderabad | Visionary AI":
     "हैदराबाद रियल एस्टेट AI WhatsApp चैटबॉट | Visionary AI",
   "AI WhatsApp assistant for Hyderabad builders & agents: replies to ad leads in seconds, qualifies budget & BHK, books site visits. Free 3-day trial.":
-    "हैदराबाद के बिल्डर और रियल एस्टेट एजेंट के लिए AI WhatsApp असिस्टेंट: ऐड लीड को सेकंडों में जवाब, बजट और BHK क्वालिफ़ाई, साइट विज़िट बुकिंग और हॉट बायर आपकी सेल्स टीम तक। 3 दिन का फ्री ट्रायल।",
+    "हैदराबाद के बिल्डर और एजेंट के लिए AI WhatsApp असिस्टेंट: ऐड लीड को सेकंडों में जवाब, बजट की जानकारी, साइट विज़िट बुकिंग। 3 दिन का फ्री ट्रायल।",
   "For builders · developers · real estate agents": "बिल्डर · डेवलपर · रियल एस्टेट एजेंट के लिए",
   "Turn every property enquiry into a site visit – automatically":
     "हर प्रॉपर्टी पूछताछ को साइट विज़िट में बदलें – अपने-आप",
@@ -1116,7 +1116,7 @@ export const hi: Record<string, string> = {
   "Restaurant AI WhatsApp Chatbot Hyderabad | Visionary AI":
     "हैदराबाद रेस्टोरेंट के लिए AI WhatsApp चैटबॉट | Visionary AI",
   "AI WhatsApp assistant for Hyderabad restaurants & cafes: shares menu and prices, takes table bookings, answers in Telugu, English & Hindi. Free trial.":
-    "हैदराबाद के रेस्टोरेंट और कैफ़े के लिए AI WhatsApp असिस्टेंट: मेन्यू और दाम बताता है, टेबल बुकिंग लेता है, टाइमिंग और लोकेशन तेलुगु, अंग्रेज़ी और हिंदी में बताता है। फ्री ट्रायल।",
+    "हैदराबाद के रेस्टोरेंट और कैफ़े के लिए AI WhatsApp असिस्टेंट: मेन्यू, दाम और टाइमिंग बताता है, टेबल बुकिंग लेता है। फ्री ट्रायल।",
   "For restaurants · cafes · cloud kitchens · caterers":
     "रेस्टोरेंट · कैफ़े · क्लाउड किचन · कैटरर के लिए",
   "Answer every food enquiry on WhatsApp – even at peak hours":

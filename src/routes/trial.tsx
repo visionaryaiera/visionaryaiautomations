@@ -7,7 +7,7 @@ import { LanguageSwitcher } from "@/components/site/LanguageSwitcher";
 import { LocaleRedirect } from "@/components/site/LocaleRedirect";
 import { LOCALE_PATHS, localeLinks } from "@/lib/seo";
 
-const API = "https://api.visionaryaiautomations.com/api/trial";
+const API = `${import.meta.env.VITE_API_BASE || "https://api.visionaryaiautomations.com"}/api/trial`;
 
 type TrackingWindow = Window & {
   fbq?: (...args: unknown[]) => void;
