@@ -7,9 +7,9 @@ import { captureAttribution, trackDemo } from "@/lib/demo/attribution";
 import { ShareBar } from "@/components/demo/ShareBar";
 import { SimBadge } from "@/components/demo/DemoShell";
 
-const TITLE = "Free Interactive AI Demos — WhatsApp, Voice, CRM & more | Visionary AI Automations";
+const TITLE = "Free AI Demos: WhatsApp, Voice & CRM | Visionary AI";
 const DESC =
-  "Try our AI services in your browser, free and without sign-up: WhatsApp chatbot, voice agent, website chatbot, booking, CRM, automation, websites, social media and ads.";
+  "Try our AI services in your browser, free and without sign-up: WhatsApp chatbot, voice agent, website chatbot, booking, CRM, automation, websites and ads.";
 
 export const Route = createFileRoute("/demo/")({
   head: () => ({

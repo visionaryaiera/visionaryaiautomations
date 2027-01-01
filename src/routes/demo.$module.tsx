@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import { lazy, Suspense, type ComponentType } from "react";
 import { getDemoService } from "@/lib/demo/registry";
 import { SITE_URL } from "@/lib/demo/flags";
@@ -23,6 +23,7 @@ const SIMS: Record<string, Sim> = {
 
 export const Route = createFileRoute("/demo/$module")({
   beforeLoad: ({ params }) => {
+    if (params.module === "social-media") throw redirect({ href: "/demo", statusCode: 301 }); // not offered any more
     if (!getDemoService(params.module) || !SIMS[params.module]) throw notFound();
   },
   head: ({ params }) => {

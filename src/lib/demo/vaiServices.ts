@@ -385,47 +385,6 @@ export const VAI_SERVICES: VaiService[] = [
     },
     demo: "/demo/ads",
   },
-  {
-    id: "social",
-    name: {
-      en: "Social media automation",
-      te: "Social media automation",
-      hi: "Social media automation",
-    },
-    aliases: [
-      "social media",
-      "social",
-      "instagram",
-      "facebook page",
-      "comments",
-      "dms",
-      "dm",
-      "సోషల్",
-      "ఇన్‌స్టాగ్రామ్",
-      "सोशल",
-      "इंस्टाग्राम",
-    ],
-    pitch: {
-      en: "Comments and DMs on Facebook and Instagram get answered automatically, and the enquiry moves to WhatsApp so it is never missed.",
-      te: "Facebook, Instagram లో comments, DMs కి ఆటోమేటిక్‌గా సమాధానం వెళ్తుంది; enquiry WhatsApp కి వస్తుంది, కాబట్టి ఏదీ మిస్ అవ్వదు.",
-      hi: "Facebook और Instagram पर comments और DMs का अपने-आप जवाब जाता है, और enquiry WhatsApp पर आ जाती है, ताकि कोई छूटे नहीं।",
-    },
-    questions: {
-      en: [
-        "Which platforms do you use — Instagram, Facebook or both?",
-        "Roughly how many comments and DMs do you get per day?",
-      ],
-      te: [
-        "మీరు ఏ platforms వాడుతున్నారు — Instagram, Facebook, లేదా రెండూ?",
-        "రోజుకు సుమారు ఎన్ని comments, DMs వస్తాయి?",
-      ],
-      hi: [
-        "आप कौन-से platforms इस्तेमाल करते हैं — Instagram, Facebook या दोनों?",
-        "रोज़ लगभग कितने comments और DMs आते हैं?",
-      ],
-    },
-    demo: "/demo/social-media",
-  },
 ];
 
 export const getVaiService = (id?: string | null) => VAI_SERVICES.find((s) => s.id === id);

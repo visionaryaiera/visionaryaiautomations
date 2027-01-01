@@ -105,8 +105,8 @@ export const te: Record<string, string> = {
     "కొత్త లీడ్‌కు 2 నిమిషాల్లోపే తెలుగు లేదా ఇంగ్లీష్‌లో కాల్ చేస్తుంది",
   Website: "వెబ్‌సైట్",
   "Mobile-first site with AI chat": "AI చాట్‌తో మొబైల్‌కు తగ్గ వెబ్‌సైట్",
-  "Local SEO, WhatsApp button, enquiries straight to CRM":
-    "లోకల్ SEO, WhatsApp బటన్, ఎంక్వైరీలు నేరుగా CRM కు",
+  "WhatsApp button, enquiries straight to CRM":
+    "WhatsApp బటన్, ఎంక్వైరీలు నేరుగా CRM కు",
   "Video ads": "వీడియో యాడ్స్",
   "Telugu AI video ads": "తెలుగు AI వీడియో యాడ్స్",
   "Reels & Shorts variants for A/B testing, delivered in 5 days":
@@ -923,7 +923,7 @@ export const te: Record<string, string> = {
   "Fast, mobile-first site in 7–14 days": "7–14 రోజుల్లో వేగవంతమైన, మొబైల్-ఫస్ట్ సైట్",
   "AI chat + WhatsApp button convert visitors":
     "AI చాట్ + WhatsApp బటన్ విజిటర్‌లను కస్టమర్‌లుగా మారుస్తాయి",
-  "Local SEO and Google Business setup": "లోకల్ SEO & Google Business సెటప్",
+  "Clear pages that Google can read": "Google చదవగలిగే స్పష్టమైన పేజీలు",
   "Every enquiry tracked to its source": "ప్రతి ఎంక్వయిరీ సోర్స్ ట్రాక్",
   "Share your details": "మీ వివరాలు పంపండి",
   "Services, photos, prices – we do the writing.": "సేవలు, ఫోటోలు, ధరలు – రాసే పని మాది.",
@@ -943,8 +943,8 @@ export const te: Record<string, string> = {
     "విజిటర్‌లు ఎంక్వయిరీ, బుకింగ్ చేయకుండా వెళ్లిపోతారు.",
   "Slow & not mobile-friendly": "నెమ్మదిగా, మొబైల్‌కు సరిపోకుండా",
   "Most of your visitors are on phones.": "మీ విజిటర్‌లలో చాలామంది ఫోన్‌లోనే ఉంటారు.",
-  "No local SEO, no reviews, no structured data.":
-    "లోకల్ SEO లేదు, రివ్యూలు లేవు, structured data లేదు.",
+  "No clear pages for your services and location.":
+    "మీ సేవలు, ప్రాంతం గురించి స్పష్టమైన పేజీలు లేవు.",
   "Real estate projects": "రియల్ ఎస్టేట్ ప్రాజెక్ట్‌లు",
   "Restaurants & cafés": "రెస్టారెంట్‌లు & కేఫ్‌లు",
   "Local services": "లోకల్ సేవలు",
@@ -954,7 +954,6 @@ export const te: Record<string, string> = {
   "AI chat": "AI చాట్",
   "Built in, 24/7": "అంతర్నిర్మితం, 24/7",
   "Business website": "బిజినెస్ వెబ్‌సైట్",
-  "Local SEO & Google setup": "లోకల్ SEO & Google సెటప్",
   "Booking & lead forms to CRM": "బుకింగ్ & లీడ్ ఫామ్‌లు CRM కి",
   "Expensive shoots for every ad": "ప్రతి యాడ్‌కు ఖరీదైన షూట్‌లు",
   "Same creative runs for months": "అదే క్రియేటివ్ నెలల తరబడి",

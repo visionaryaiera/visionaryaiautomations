@@ -98,3 +98,13 @@ test("old addresses go straight to the final page, never to another redirect", a
   const keys = new Set(map.map(([k]) => "/" + k));
   for (const [k, to] of map) assert.ok(to !== "/services" && !keys.has(to), `${k} -> ${to}`);
 });
+
+test("the share image is our own file, no dead '#' links, and services we do not sell are not shown", () => {
+  const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), "utf8");
+  const root = read("routes/__root.tsx");
+  assert.ok(root.includes("https://www.visionaryaiautomations.com/social-card.png") && !/gpt-engineer|lovable\.app/.test(root));
+  assert.ok(existsSync(new URL("../public/social-card.png", import.meta.url)));
+  assert.doesNotMatch(read("components/site/Landing.tsx"), /href="#"/);
+  for (const f of ["components/site/Landing.tsx", "lib/serviceExtras.ts", "lib/demo/vaiServices.ts", "routes/demo.index.tsx"])
+    assert.doesNotMatch(read(f), /local seo|social media/i, f);
+});

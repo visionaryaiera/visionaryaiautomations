@@ -103,8 +103,8 @@ export const hi: Record<string, string> = {
     "नई लीड को 2 मिनट के अंदर तेलुगु या अंग्रेज़ी में कॉल करता है",
   Website: "वेबसाइट",
   "Mobile-first site with AI chat": "AI चैट वाली मोबाइल-फ्रेंडली साइट",
-  "Local SEO, WhatsApp button, enquiries straight to CRM":
-    "लोकल SEO, WhatsApp बटन, पूछताछ सीधे CRM में",
+  "WhatsApp button, enquiries straight to CRM":
+    "WhatsApp बटन, पूछताछ सीधे CRM में",
   "Video ads": "वीडियो विज्ञापन",
   "Telugu AI video ads": "तेलुगु AI वीडियो विज्ञापन",
   "Reels & Shorts variants for A/B testing, delivered in 5 days":
@@ -923,7 +923,7 @@ export const hi: Record<string, string> = {
   "No way to know where leads come from": "पता नहीं लीड कहाँ से आती हैं",
   "Fast, mobile-first site in 7–14 days": "7–14 दिन में तेज़, मोबाइल-फ़र्स्ट साइट",
   "AI chat + WhatsApp button convert visitors": "AI चैट + WhatsApp बटन विज़िटर को कस्टमर बनाते हैं",
-  "Local SEO and Google Business setup": "लोकल SEO और Google Business सेटअप",
+  "Clear pages that Google can read": "साफ़ पेज जिन्हें Google पढ़ सके",
   "Every enquiry tracked to its source": "हर पूछताछ का सोर्स ट्रैक",
   "Share your details": "अपनी जानकारी भेजें",
   "Services, photos, prices – we do the writing.": "सेवाएँ, फ़ोटो, कीमतें – लिखने का काम हमारा।",
@@ -942,7 +942,7 @@ export const hi: Record<string, string> = {
   "Visitors leave without enquiring or booking.": "विज़िटर बिना पूछताछ या बुकिंग के चले जाते हैं।",
   "Slow & not mobile-friendly": "धीमी और मोबाइल के लिए ठीक नहीं",
   "Most of your visitors are on phones.": "आपके ज़्यादातर विज़िटर फ़ोन पर होते हैं।",
-  "No local SEO, no reviews, no structured data.": "न लोकल SEO, न रिव्यू, न structured data।",
+  "No clear pages for your services and location.": "आपकी सेवाओं और इलाके के लिए साफ़ पेज नहीं।",
   "Real estate projects": "रियल एस्टेट प्रोजेक्ट",
   "Restaurants & cafés": "रेस्टोरेंट और कैफ़े",
   "Local services": "लोकल सेवाएँ",
@@ -952,7 +952,6 @@ export const hi: Record<string, string> = {
   "AI chat": "AI चैट",
   "Built in, 24/7": "बिल्ट-इन, 24/7",
   "Business website": "बिज़नेस वेबसाइट",
-  "Local SEO & Google setup": "लोकल SEO और Google सेटअप",
   "Booking & lead forms to CRM": "बुकिंग और लीड फ़ॉर्म CRM तक",
   "Expensive shoots for every ad": "हर ऐड के लिए महँगे शूट",
   "Same creative runs for months": "वही क्रिएटिव महीनों तक",

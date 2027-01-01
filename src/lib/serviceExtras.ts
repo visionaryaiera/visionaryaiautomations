@@ -328,7 +328,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
     after: [
       m("Fast, mobile-first site in 7–14 days"),
       m("AI chat + WhatsApp button convert visitors"),
-      m("Local SEO and Google Business setup"),
+      m("Clear pages that Google can read"),
       m("Every enquiry tracked to its source"),
     ],
     journey: [
@@ -355,7 +355,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
         desc: m("Visitors leave without enquiring or booking."),
       },
       { title: m("Slow & not mobile-friendly"), desc: m("Most of your visitors are on phones.") },
-      { title: m("Not found on Google"), desc: m("No local SEO, no reviews, no structured data.") },
+      { title: m("Not found on Google"), desc: m("No clear pages for your services and location.") },
     ],
     industries: [
       m("Clinics"),
@@ -404,7 +404,7 @@ export const SERVICE_EXTRAS: Record<string, ServiceExtra> = {
         perks: [
           m("AI chat that answers visitors 24/7"),
           m("Booking & lead forms to CRM"),
-          m("Local SEO & Google setup"),
+          m("Clear pages that Google can read"),
           m("More pages, blog or online shop"),
         ],
       },

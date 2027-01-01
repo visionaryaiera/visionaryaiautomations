@@ -5,8 +5,21 @@ import { localeLinks } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    meta: [{ property: "og:url", content: "https://www.visionaryaiautomations.com/" }],
     links: localeLinks("home", "en"),
     scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "https://www.visionaryaiautomations.com/#website",
+          name: "Visionary AI Automations",
+          alternateName: "Visionary AI",
+          url: "https://www.visionaryaiautomations.com/",
+          publisher: { "@id": "https://www.visionaryaiautomations.com/#business" },
+        }),
+      },
       {
         type: "application/ld+json",
         children: JSON.stringify({
@@ -17,6 +30,8 @@ export const Route = createFileRoute("/")({
           description:
             "Hyderabad-based AI automation agency: WhatsApp & website AI chatbots, AI voice agents, appointment booking automation, CRM, n8n workflows, websites and video.",
           url: "https://www.visionaryaiautomations.com/",
+          logo: "https://www.visionaryaiautomations.com/logo-mark.png",
+          image: "https://www.visionaryaiautomations.com/social-card.png",
           telephone: "+91-9491071248",
           priceRange: "₹₹",
           address: {

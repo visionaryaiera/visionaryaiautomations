@@ -176,7 +176,6 @@ test("sales assistant: flow, one question at a time, no repeated intro, prices o
     "crm",
     "automation",
     "website",
-    "social-media",
     "ads",
   ])
     assert.ok(routes.includes(`id: "${id}"`));

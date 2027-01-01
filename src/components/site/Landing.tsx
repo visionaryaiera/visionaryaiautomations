@@ -276,7 +276,7 @@ const portfolio = [
   {
     tag: m("Website"),
     title: m("Mobile-first site with AI chat"),
-    metric: m("Local SEO, WhatsApp button, enquiries straight to CRM"),
+    metric: m("WhatsApp button, enquiries straight to CRM"),
   },
   {
     tag: m("Video ads"),
@@ -1404,12 +1404,6 @@ export default function Landing() {
               className="hover:text-zinc-300"
             >
               LinkedIn
-            </a>
-            <a href="#" className="hover:text-zinc-300">
-              X
-            </a>
-            <a href="#" className="hover:text-zinc-300">
-              YouTube
             </a>
           </div>
         </div>

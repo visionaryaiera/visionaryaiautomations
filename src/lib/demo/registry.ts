@@ -168,7 +168,7 @@ export const DEMO_SERVICES: DemoService[] = [
       serviceKey: "website",
       servicePage: "/services/ai-business-website",
     },
-    livePaidOnly: ["Custom design and domain", "Hosting, SEO and analytics setup"],
+    livePaidOnly: ["Custom design and domain", "Hosting and analytics setup"],
   },
   {
     id: "social-media",
@@ -180,7 +180,7 @@ export const DEMO_SERVICES: DemoService[] = [
     route: "/demo/social-media",
     permissions: "None",
     cost: "free-browser",
-    status: "available",
+    status: "disabled", // owner, 1 Jan 2027: social media services are not shown
     upgrade: {
       label: "Automate my social media",
       serviceKey: "ai-automation",

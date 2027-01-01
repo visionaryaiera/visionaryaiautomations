@@ -480,7 +480,7 @@ export function ServicePage({ service }: { service: ServiceMeta }) {
               {extra.pricing.map((p) => (
                 <div
                   key={p.name}
-                  className={`flex flex-col rounded-3xl border p-6 ${p.featured ? "border-accent-blue/40 bg-gradient-to-b from-accent-blue/10 to-surface" : "border-white/5 bg-surface"}`}
+                  className={`flex min-w-0 flex-col break-words rounded-3xl border p-6 ${p.featured ? "border-accent-blue/40 bg-gradient-to-b from-accent-blue/10 to-surface" : "border-white/5 bg-surface"}`}
                 >
                   <div className="text-lg font-semibold text-white">{t(p.name)}</div>
                   <div className="mt-3 text-3xl font-semibold tracking-tight">

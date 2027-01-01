@@ -105,25 +105,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "Visionary AI Automations" },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content: "WhatsApp AI Chatbot Agency in Hyderabad | Visionary AI",
-      },
-      {
-        name: "twitter:description",
-        content:
-          "Hyderabad-based AI automation agency for Telangana & Andhra Pradesh businesses: WhatsApp & website AI chatbots, AI voice agents, booking automation, CRM and websites.",
-      },
-      {
-        property: "og:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp",
-      },
-      {
-        name: "twitter:image",
-        content:
-          "https://storage.googleapis.com/gpt-engineer-file-uploads/Et2MrIYkmcZvSAZzXAbwIsNACJr2/social-images/social-1784552588569-176691.webp",
-      },
+      // X / Twitter falls back to each page's og:title and og:description when twitter:* is absent.
+      { property: "og:image", content: "https://www.visionaryaiautomations.com/social-card.png" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Visionary AI Automations" },
     ],
     links: [
       {
